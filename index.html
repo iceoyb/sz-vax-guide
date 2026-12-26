@@ -1,213 +1,604 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="description" content="给深圳新手爸妈的疫苗手册。按月龄查接种时间，比较常规、四联和五联方案，查看 16 类疫苗的接种说明。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8fbf7">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="深圳宝宝疫苗接种指南 · 0–3岁">
-<meta property="og:description" content="按月龄查时间，点疫苗看详情，帮新手爸妈弄懂常规接种和自费选择。">
-<meta name="format-detection" content="telephone=no">
-<style>#static{display:none}</style><noscript><style>#static{display:block}</style></noscript>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e2f6ee"><title>深圳宝宝疫苗接种指南 · 0–3岁</title>
-<style>*{box-sizing:border-box}
-:root{--ink:#104548;--green:#08776a;--mint:#e4f6ef;--soft:#526d6d;--line:#dce9e5;--amber:#924710;--paper:#f7faf7;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
-body,h1,h2,h3,p{margin:0}
-body{line-height:1.6}
-button,a,input{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
-button{cursor:pointer;border:0;background:transparent;padding:0;touch-action:manipulation}
-a{color:var(--green);text-underline-offset:4px}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d47700;outline-offset:2px}
-button:active{transform:scale(.98)}
-[hidden]{display:none!important}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<meta name="description" content="新手爸妈的深圳疫苗手册。查 0 至 36 月龄接种时间，对比联合疫苗、估算费用、生成个人日历。">
+<meta property="og:title" content="深圳宝宝疫苗接种指南 · 0–3 岁">
+<meta property="og:description" content="看懂每一剂，按宝宝的出生日期生成家庭接种计划。">
+<title>深圳宝宝疫苗接种指南 · 0–3 岁</title>
+<style>:root{--green:#107864;--muted:#546e68;--rule:#dfebe5;--mint:#e4f5ed;--paper:#f7f9f6;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#173f38;background:var(--paper);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;margin:0}
+[hidden],dialog:not([open]){display:none!important}
+button,input,fieldset{border:none;padding:0;background:none;color:inherit;font:inherit;min-width:0}
+button,a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{opacity:.77}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #389d94;outline-offset:2px}
+a{text-decoration:none;color:var(--green)}
 svg{vertical-align:middle;flex-shrink:0}
-.wrap{width:min(92%,980px);margin:auto}
-header{background:radial-gradient(ellipse at 78% 88%,#c6edda,transparent 52%),linear-gradient(115deg,#f4fbef,#d9f5ed);overflow:hidden}
-.bar,.brand,.title,.small,.tabs,.tabs button,.link,.row,.group-head,.modalTop,.search,.next,.save,.eyebrow,.split{display:flex;align-items:center}
-.bar,.title,.modalTop,.next,.split{justify-content:space-between}
-.bar{padding-top:18px;position:relative;z-index:1}
-.brand,.small,.link,.tabs button,.save{font-weight:650;gap:7px}
-.small{background:#ffffffc9;border:1px solid #badfd5;border-radius:30px;padding:7px 14px;color:#08675a;font-size:14px;min-height:38px}
-.hero{position:relative;display:flex;align-items:center;min-height:238px;padding:18px 0 36px}
-.copy{position:relative;z-index:1}
-.edition{display:flex;align-items:center;gap:10px;color:#196a5d;font-size:15px;font-weight:700;letter-spacing:1px}
-.edition span{width:20px;height:2px;background:#5ba896}
-h1{font-size:clamp(36px,5vw,55px);letter-spacing:.035em;line-height:1.22;margin:8px 0 18px;font-weight:850}
-h1 span{display:inline-block;position:relative;white-space:nowrap}
-h1 svg{width:100%;height:.25em;position:absolute;bottom:-.13em;left:0}
-.hero p{font-size:17px;color:#355e56}
-.baby{width:305px;max-width:42%;position:absolute;right:5%;bottom:0}
-nav{background:#fff;box-shadow:0 2px 6px #123d3109;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
-.tabs button{position:relative;color:#587170;justify-content:center;text-align:center;flex:1;height:62px;font-size:17px}
-.tabs [aria-pressed=true]{color:var(--green)}
-.tabs [aria-pressed=true]:after{content:'';width:75px;height:4px;background:var(--green);border-radius:5px;position:absolute;bottom:0}
-main{padding:28px 0 22px;min-height:370px}
-h2{font-size:24px;letter-spacing:.01em;line-height:1.4}
-.link{color:var(--green);font-size:15px;min-height:42px}
-.ages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:12px 0 24px}
-.ages button,.switch button{font-size:16px;font-weight:600;border-radius:13px;min-height:45px}
-.ages button{border:1px solid #d4e5df;background:white}
-.ages button[aria-pressed=true],.switch button[aria-pressed=true],.save{background:var(--green);color:white;border-color:var(--green);box-shadow:0 4px 9px #00574922}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.panel{background:white;border-radius:22px;border:1px solid var(--line);overflow:hidden;box-shadow:0 5px 20px #193c3605}
-.group-head{gap:8px;font-weight:700;padding:15px 19px;background:#e0f4ea;color:#076151;font-size:17px}
-.group-head.opt{background:#fff1d9;color:var(--amber)}
-.row{gap:12px;text-align:left;width:100%;padding:16px 19px;min-height:72px;line-height:1.5}
-.row+.row{border-top:1px solid #eaf0ed}
-.row .label{flex:1}
-.row strong{display:block;font-size:17px}
-.row small{display:block;color:var(--soft);font-size:14px;margin-top:3px}
-.row .arrow{color:#6b9189}
-.badge{background:#edf8f4;color:#08776a;width:42px;height:42px;border-radius:15px;display:grid;place-items:center;flex-shrink:0}
-.opt~.row .badge,.badge.warm{background:#fff4df;color:#a05316}
-.help,.sub,.hint{color:var(--soft);font-size:15px}
-.sub{margin-top:8px}
-.help{margin:14px 18px 18px}
-.hint{margin:16px 0;display:flex;gap:10px;padding:0 3px}
-.hint svg{margin-top:3px;color:var(--green)}
-.next{background:#e2f3ec;color:#076657;border-radius:15px;padding:14px 18px;font-size:16px;text-align:left;font-weight:650;width:100%;gap:10px}
-.next svg:last-child{margin-left:auto}
-.endline{margin-top:18px;text-align:right}
-.endline button{display:inline-flex}
-.switch{display:flex;gap:5px;background:#e7eeea;padding:5px;border-radius:17px;margin:20px 0 15px}
-.switch button{flex:1}
-.diagram{padding:22px;color:#144c47;background:linear-gradient(160deg,#e2f6ee,#f6fbef)}
-.diagram p{font-size:14px;color:#426b61}
-.diagram h3{font-size:21px;margin:2px 0 14px}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.pills b{background:#fff;border-radius:12px;padding:8px 13px;box-shadow:0 2px 4px #17413a0b}
-.pad{padding:19px 22px}
-.pad p+p{margin-top:10px}
-.pad b{color:var(--green)}
-.search{margin:17px 0;background:white;border-radius:16px;border:1px solid #cddfd9;gap:9px;padding:0 15px}
-.search input{width:100%;min-width:0;border:0;background:none;height:52px}
-.search:focus-within{outline:2px solid var(--green)}
-.search input:focus{outline:none}
-#list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#list .row{border:1px solid var(--line);border-radius:16px;background:white}
-footer{color:#5b7271;font-size:13px;border-top:1px solid #d9e5df;padding:19px 0 32px}
-footer .link{display:inline-flex;font-size:13px}
-dialog{width:min(500px,94vw);max-height:86vh;max-height:86dvh;overflow:auto;border-radius:24px;background:#fff;padding:0;border:0;color:var(--ink);box-shadow:0 15px 65px #002a2940}
-dialog::backdrop{background:#052d31a6;backdrop-filter:blur(3px)}
-body:has(dialog[open]){overflow:hidden}
-.modalTop{background:white;position:sticky;top:0;padding:15px 19px;gap:10px;border-bottom:1px solid var(--line);z-index:2}
-.modalTop strong{font-size:20px}
-.close{flex-shrink:0;width:40px;height:40px;border-radius:100%;background:#edf4f0}
-#inside{padding:20px 21px 26px;font-size:16px;line-height:1.75}
-#inside h3{color:var(--green);font-size:16px;margin:16px 0 3px}
-#inside h3:first-child{margin:0 0 3px}
-#inside a:not(.save){display:block;font-size:14px;margin-top:12px}
-#inside .note{background:#fff5e2;color:#67451a;padding:14px 16px;margin:18px 0;border-radius:14px}
-#inside .note strong{display:block;margin-bottom:3px}
-#inside input{display:block;width:100%;min-height:50px;margin:12px 0 4px;border:1px solid #a3bcb4;border-radius:12px;background:#fff;padding:9px}
-.save{width:100%;text-align:center;justify-content:center;min-height:48px;border-radius:13px;margin:15px 0 0;text-decoration:none}
-.eyebrow{font-size:18px;font-weight:700;margin-bottom:13px;gap:10px}
-.eyebrow span{height:1px;flex:1;background:var(--line)}
-@media(hover:hover){.row:hover,#list .row:hover{background:#f4faf8}.ages button:hover{border-color:var(--green)}.link:hover{text-decoration:underline}}
-@media(max-width:760px){
-.wrap{width:calc(100% - 36px)}
-.hero{min-height:200px;padding:15px 0 24px}
-.baby{right:3%;width:220px;bottom:0}
-.hero p{font-size:14px;max-width:275px}
-.bar{padding-top:12px}
-.brand,.small{font-size:14px}
-.brand svg{width:25px}
-.small{padding:6px 11px;font-size:13px;gap:5px}
-h1{font-size:36px;max-width:5em;letter-spacing:.05em;margin:5px 0 13px;line-height:1.18}
-.edition{font-size:13px}
-.tabs{width:100%}
-.tabs button{font-size:15px;gap:5px;height:54px}
-.tabs svg{width:19px}
-main{padding:19px 0}
-h2{font-size:21px}
-.ages{gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin:9px 0 19px}
-.ages button{font-size:15px;min-height:43px;border-radius:12px}
-.cols,#list{grid-template-columns:1fr;gap:14px}
-.panel{border-radius:18px}
-.row{padding:14px;gap:10px}
-.group-head{font-size:16px;padding:12px 15px}
-.badge{width:38px;height:38px;border-radius:12px}
-.row strong{font-size:16px}
-.row small{font-size:14px}
-#list{gap:8px}
-.help,.hint,.sub{font-size:14px}
-.diagram,.pad{padding:17px}
+h2{font-size:21px;line-height:1.4;letter-spacing:-.02em}
+h3{font-size:17px}
+small{display:block;color:var(--muted);font-size:13px}
+.shell{max-width:940px;width:calc(100% - 32px);margin-inline:auto}
+.bar,.mast,.brand,.primary,.prompt,.item,.dose,.check,.search,.status,.stats,.optional,.vlink{display:flex;align-items:center;gap:10px}
+.bar,.mast,.status{justify-content:space-between}
+.mast{height:70px}
+.brand{font-size:19px;letter-spacing:.03em;font-weight:750;gap:7px}
+.brand span{color:var(--green);margin-left:-5px}
+.soft,.mini,.chip,.tag{border-radius:24px;padding:8px 14px;background:var(--mint);font-size:14px;color:#0b6b59;font-weight:600}
+.soft{border:1px solid #c5e4d8;background:white}
+.hero{position:relative;background:linear-gradient(110deg,#e1f6eb 5%,#e2f6ef 58%,#fef5d9);isolation:isolate;overflow:hidden;border-radius:26px}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.copy{padding:32px 5%}
+.kicker{display:flex;align-items:center;gap:9px;font-size:14px;color:#30695a;font-weight:650}
+.kicker span{border-radius:9px;background:#fff9;padding:2px 9px;color:var(--green)}
+h1{font-size:clamp(37px,5.8vw,54px);line-height:1.18;margin:13px 0 10px;letter-spacing:-.035em}
+h1 span{position:relative;color:var(--green);display:inline-block}
+h1 svg{position:absolute;bottom:-7px;left:0;width:100%;height:16px;z-index:-1}
+#intro{color:#3b635b;font-size:16px;margin:14px 0 18px}
+.primary{display:inline-flex;justify-content:center;gap:7px;border-radius:13px;background:var(--green);color:white;font-weight:650;padding:11px 17px;min-height:44px}
+#heroArt{position:absolute;z-index:-1;right:3%;top:1%;bottom:0;width:42%}
+#heroArt img{width:100%;height:100%;object-fit:contain;object-position:center}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);margin-top:8px;border-bottom:1px solid var(--rule)}
+#tabs,.stages,.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#tabs button{height:55px;display:flex;gap:7px;align-items:center;justify-content:center;font-size:16px;position:relative;font-weight:600;color:var(--muted)}
+#tabs button[aria-pressed=true]{color:var(--green)}
+#tabs button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;background:var(--green);width:55px;height:4px;border-radius:5px}
+#main{padding-top:22px;scroll-margin-top:53px}
+.title{margin-bottom:12px;flex-wrap:wrap;gap:2px}
+.link,.danger,.vlink{font-size:14px;font-weight:650;color:var(--green);padding:6px 0;min-height:36px}
+.danger,#error{color:#ac3b20}
+.stages{background:#e6eee9;border-radius:14px;padding:4px;gap:2px}
+.stages button{font-size:14px;color:#49635d;font-weight:600;min-height:38px;border-radius:11px}
+.stages button[aria-pressed=true]{background:#fff;box-shadow:0 1px 6px #16433813;color:var(--green)}
+.months{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:13px 0 18px}
+.months button{position:relative;border:1px solid var(--rule);border-radius:13px;font-size:16px;font-weight:650;background:white;line-height:1;padding:10px 0 16px;min-height:46px}
+.months button:after{position:absolute;bottom:6px;left:50%;transform:translateX(-50%)}
+.months button.dot:after{content:"";width:5px;height:5px;border-radius:100%;background:#2e9a83}
+.months button.ok:after{content:"✓";font-size:11px;bottom:3px}
+.months button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.months button.dot[aria-pressed=true]:after{background:#ffcf75}
+.subhead{margin:15px 0 9px;flex-wrap:wrap;gap:3px}
+.list,.stats,.optional,.search{background:white;border:1px solid var(--rule);border-radius:19px;overflow:hidden}
+.dose,.item{padding:16px 20px;width:100%;text-align:left;gap:14px}
+.item+.item,.dose+.dose{border-top:1px solid var(--rule)}
+.grow{flex:1;min-width:0}
+.vlink{font-size:16px;padding:0;text-align:left;line-height:1.45;min-height:28px;gap:3px}
+.dose .vlink{color:#17473e}
+.vlink svg{color:#598979}
+.dose p{color:#46665e;margin-top:3px;font-size:14px}
+.symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;color:var(--green);background:var(--mint);flex:none}
+.mini,.tag{flex-shrink:0;font-size:13px;padding:8px 13px}
+.tag{padding:4px 10px;font-size:12px}
+.gold,.notice,.prompt{background:#fff2d9;color:#825117}
+.notice,.prompt,.status,.empty,.optional{padding:14px 17px;border-radius:15px;font-size:14px}
+.prompt,.notice,.optional{margin-top:13px}
+.prompt{padding-block:10px}
+.prompt .vlink{font-size:14px;color:inherit;flex:1;justify-content:space-between}
+.optional{flex-wrap:wrap;gap:5px 16px}
+.optional small{width:100%}
+.optional .vlink{font-size:14px}
+.status{background:#dff2e9;margin-bottom:16px}
+.status button{flex-shrink:0}
+.status small{margin-top:4px}
+.more{margin:13px 0;flex-wrap:wrap}
+.stats{padding:18px 8px;text-align:center;gap:0}
+.stats div{flex:1}
+.stats b{font-size:20px;color:var(--green);overflow-wrap:anywhere}
+.stats div+div{border-left:1px solid var(--rule)}
+.logtabs{margin:18px 0 12px}
+.search{padding:11px 15px;color:var(--muted);border-radius:14px}
+.search input{flex:1;font-size:16px;color:#173f38}
+#cats{margin:14px 0}
+.chip{padding:7px 15px;margin-right:6px;font-weight:550}
+.item small{margin-top:4px}
+footer{color:var(--muted);font-size:13px;padding:20px 0 calc(30px + env(safe-area-inset-bottom));margin-top:24px;border-top:1px solid var(--rule)}
+footer .bar{flex-wrap:wrap;gap:3px 15px}
+footer button{color:var(--green);min-height:42px;font-weight:600}
+footer span{margin-left:auto}
+.locked{overflow:hidden}
+dialog::backdrop{background:#0a302b83}
+#mask{position:fixed;inset:0;background:#0a302b83;z-index:10}
+dialog[open]{position:fixed;inset:0;z-index:11;display:flex;flex-direction:column;width:calc(100% - 24px);max-width:510px;max-height:86vh;max-height:86dvh;margin:auto;height:fit-content;border:0;border-radius:23px;color:inherit;background:#fff;overflow:hidden;padding:0}
+.modal-head{padding:14px 16px 14px 21px;border-bottom:1px solid var(--rule);flex-shrink:0}
+.modal-head h2{font-size:18px;flex:1}
+.modal-head button{width:36px;height:36px;background:#f0f5f2;border-radius:50%;flex-shrink:0}
+#back{transform:rotate(180deg)}
+#content{overflow:auto;overscroll-behavior:contain;padding:18px 21px calc(24px + env(safe-area-inset-bottom))}
+#content p{margin:0 0 14px;line-height:1.8;font-size:14px}
+#content p:empty{margin:0}
+#content h3{margin:13px 0 5px}
+#content h3:first-child{margin-top:0}
+#content .tag{display:inline-block;margin-bottom:10px}
+.ref{display:block;font-weight:600;font-size:14px;padding:11px 0;border-bottom:1px solid var(--rule)}
+#content input:not([type=checkbox]){display:block;width:100%;height:46px;border:1px solid #aacdc0;border-radius:11px;font-size:16px;min-width:0;padding:8px;background:#f5faf6;margin:6px 0 12px;appearance:none}
+.check{align-items:flex-start;margin:14px 0;font-size:14px}
+.check input{accent-color:var(--green);height:19px;width:19px;margin-top:2px;flex-shrink:0}
+fieldset:disabled{opacity:.5}
+.wide{width:100%;margin:14px 0}
+.sheet{display:block;width:100%;border-radius:12px}
+#toast{position:fixed;z-index:15;bottom:12vh;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;background:#163f38;color:white;padding:11px 19px;border-radius:15px;pointer-events:none;font-size:14px}
+@media(min-width:740px){
+ .months:has(button:nth-child(7)){grid-template-columns:repeat(12,minmax(0,1fr))}
+ .months.last:has(button:nth-child(13)){grid-template-columns:repeat(13,minmax(0,1fr))}
+ #hits{display:grid;grid-template-columns:repeat(2,1fr)}
+ #hits .item:nth-child(even){border-left:1px solid var(--rule)}
+ #hits .item:nth-child(2){border-top:0}
 }
-@media(max-width:545px){
-.baby{max-width:55%;right:-4%;bottom:0}
-.hero{min-height:186px}
-.hero p{max-width:13em;font-size:13px;line-height:1.5}
+@media(max-width:650px){
+ .mast{height:57px}.brand{font-size:16px}.brand svg{width:25px}.soft{font-size:13px;padding:6px 12px}
+ .hero{border-radius:21px}.copy{padding:19px 17px}.kicker{font-size:12px;gap:5px}.kicker span{padding:1px 6px}
+ h1{font-size:34px;line-height:1.1;margin:10px 0 8px}
+ h1 span{display:block;width:max-content}h1 svg{bottom:-8px}
+ #intro{font-size:13px;margin:12px 0}#heroArt{width:49%;right:-1%;top:0;bottom:9%}
+ #birthCtl .primary{padding:9px 14px;min-height:40px;font-size:14px}
+ #tabs button{gap:5px;font-size:14px;height:54px;flex-direction:column;line-height:1.1}
+ nav{margin-top:5px}#main{padding-top:15px}
+ h2{font-size:19px}.link{font-size:13px}.title{margin-bottom:7px}
+ .months{gap:6px;margin:10px 0 13px}.months.last{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .dose,.item{padding:13px;gap:9px}.symbol{height:34px;width:34px;border-radius:12px}
+ .symbol svg{width:19px}.vlink{font-size:15px}.mini{padding:8px 10px}
+ .dose{align-items:flex-start}.mini,.symbol{margin-top:4px}
+ .stages button{font-size:13px}
+ .modal-head{padding:11px 14px}.modal-head h2{font-size:17px}
+ #content{padding-inline:16px}
 }
 @media(max-width:370px){
-.wrap{width:calc(100% - 26px)}.tabs{width:100%}.tabs button{font-size:14px}
-.brand{font-size:13px}.hero p{max-width:11em}.small{font-size:12px}
-h1{font-size:32px}.badge{width:32px;height:34px}.row{gap:8px;padding:12px}
-.ages{gap:6px}.ages button{font-size:14px}.pills b{padding:6px 9px}
+ .symbol{display:none}.copy{padding:16px 13px}.stages button{font-size:12px}
+ #heroArt{right:-3%;width:46%}#intro{font-size:12px}
+ .months button{font-size:14px}.stats b{font-size:17px}
+ .brand{font-size:15px}.brand svg{width:22px}.kicker{font-size:11px}
 }
-main,section,#result{scroll-margin-top:64px}
-.hero p{text-wrap:balance}
-.rail{display:flex;gap:4px;justify-content:space-between;position:relative;isolation:isolate;margin:8px 0 10px}
-.rail:before{content:'';position:absolute;left:7%;right:7%;top:16px;height:2px;background:#dfe9e6;z-index:-1}
-.rail span{display:flex;align-items:center;flex-direction:column;flex:1;color:#536e69;font-size:13px}
-.rail i{width:33px;height:33px;background:#f1f5f3;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:15px;font-weight:600;margin-bottom:4px}
-.rail .mark{font-weight:650;color:#076352}
-.rail .mark i{background:var(--green);color:#fff}
-.rail .boost i{background:#ffce81;color:#65330c}
-.rail-label{font-size:14px;color:var(--soft);margin-top:4px}
-.diagram+.pad{padding-top:15px}
-@media(max-width:545px){.hero p{max-width:10em;font-size:14px}}
-@media(max-width:359px){.pills{gap:4px}.pills b{font-size:14px}.diagram,.pad{padding:14px}}
-@media(prefers-reduced-motion:no-preference){
-@keyframes slide{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
-section:not([hidden]),.enter,dialog[open],.pills b{animation:slide .24s ease-out both}
-.pills b:nth-child(2){animation-delay:.045s}.pills b:nth-child(3){animation-delay:.09s}
-button{transition:background .16s,color .16s,transform .16s}
-}
-@media print{.bar button,nav,.title,.ages,.next,.endline,footer .link{display:none}header{background:white}.hero{min-height:120px}.baby{max-height:130px}.panel,.row{break-inside:avoid}main{min-height:0}}
+@media(prefers-reduced-motion:no-preference){#view,dialog[open]{animation:appear .18s ease-out}@keyframes appear{from{opacity:.65;transform:translateY(3px)}}}
 
-dialog:not([open]){display:none}
-.modal-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:#052d31a6;z-index:10}
-dialog.fallback[open]{position:fixed;display:block;top:8%;left:3%;right:3%;z-index:11;margin:0 auto}
-@supports not (width:min(90%,300px)){.wrap{max-width:980px;width:92%}dialog{width:94%;max-width:500px}}
+.plans { --plan-muted:#516f68; --plan-green:#107864; --plan-rule:#e0eae3; line-height:1.6; font-variant-numeric:tabular-nums }
+.plans h2 { font-size:19px; letter-spacing:.01em; line-height:1.45 }
+.plans > h2, .plans > .p-head:not(:first-child) { margin-top:28px }
+.plans > .p-head, .plans > h2 { margin-bottom:6px }
+.plans .p-head, .plans .p-dock, .plans .p-calc { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.plans .p-head { flex-wrap:wrap }
+.plans .p-muted, .plans .p-notes { font-size:13px; color:var(--plan-muted) }
+.plans strong { color:var(--plan-green); font-size:18px; line-height:1.3; overflow-wrap:anywhere }
+.plans .p-box, .plans .p-presets button { background:#fff; border:1px solid var(--plan-rule); border-radius:18px }
+.plans .p-box { margin-top:12px; padding:15px }
+.plans .p-presets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:15px 0 12px }
+.plans .p-presets button { position:relative; text-align:left; padding:13px; line-height:1.4; isolation:isolate }
+.plans .p-presets b { font-size:16px }
+.plans .p-presets span { display:block; margin:4px 0 9px }
+.plans .p-presets strong { display:block; max-width:calc(100% - 39px) }
+.plans .p-presets img { width:46px; height:44px; object-fit:contain; position:absolute; right:5px; bottom:4px; z-index:-1 }
+.plans .p-presets button[aria-pressed=true], .plans .p-choices button[aria-pressed=true] {
+  background:#e8f7ef; border-color:var(--plan-green); box-shadow:inset 0 0 0 1px var(--plan-green)
+}
+.plans .p-presets button[aria-pressed=true]::after, .plans .p-choices button::before {
+  content:"✓"; display:grid; place-items:center; background:var(--plan-green); color:white; width:19px; height:19px;
+  border-radius:50%; font-size:13px; font-weight:bold
+}
+.plans .p-presets button[aria-pressed=true]::after { position:absolute; right:10px; top:12px }
+.plans .p-explain, .plans .p-warning { padding:13px 15px; margin:10px 0; background:#fff1da; color:#71451c; border-radius:14px; font-size:14px }
+.plans .p-explain p { margin-top:3px }
+.plans .p-choices { display:grid; gap:7px }
+.plans .p-choices button { display:grid; grid-template-columns:19px 1fr auto; gap:0 10px; align-items:center; text-align:left; padding:9px 12px; border-radius:13px; border:1px solid #d7e5df }
+.plans .p-choices button::before { grid-row:1/3 }
+.plans .p-choices button[aria-pressed=false]::before { content:""; background:white; box-shadow:inset 0 0 0 1.5px #78938a }
+.plans .p-choices strong { grid-column:3; grid-row:1/3; font-size:16px; max-width:8em }
+.plans .p-combo-note { margin-top:14px; font-size:14px }
+.plans .p-more { display:flex; gap:17px }
+.plans .p-link { color:var(--plan-green); font-weight:600; font-size:14px; min-height:34px }
+.plans .p-field + .p-field, .plans .p-hib { margin-top:13px; border-top:1px solid var(--plan-rule); padding-top:9px }
+.plans .p-switch { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; padding:4px; background:#f2f6f3; border-radius:13px; margin-top:5px }
+.plans .p-switch button { border-radius:10px; font-size:14px; min-height:38px; padding:6px 1px; line-height:1.35 }
+.plans .p-switch button[aria-pressed=true], .plans .p-apply { background:var(--plan-green); color:#fff; font-weight:600 }
+.plans .p-fee { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px 15px }
+.plans .p-fee + .p-fee { margin-top:15px; border-top:1px solid var(--plan-rule); padding-top:15px }
+.plans .p-calc { justify-content:flex-start; flex:1 1 255px; max-width:310px; font-size:14px; gap:6px; flex-wrap:wrap }
+.plans .p-calc strong { margin-left:auto; font-size:16px }
+.plans input { background:#f9fcfa; color:inherit; font:inherit; font-size:16px; width:93px; min-height:40px; padding:6px; text-align:right; border:1px solid #829f95; border-radius:9px }
+.plans input::placeholder { color:#577069; opacity:1 }
+.plans input:invalid { border-color:#ad4222; background:#fff1e9 }
+.plans input, .plans button, .plans summary { scroll-margin-block:75px 118px }
+.plans .p-preview summary { cursor:pointer; font-weight:bold }
+.plans .p-rows > div { display:grid; grid-template-columns:4.5em 1fr max-content; gap:7px; padding:10px 0; font-size:14px; border-bottom:1px solid var(--plan-rule) }
+.plans .p-rows small { display:block; font-size:13px; color:#8a4514 }
+.plans .p-notes { margin:17px 0 }
+.plans .p-notes p + p { margin-top:6px }
+.plans .p-dock {
+  position:sticky; z-index:2; bottom:0; padding:12px 15px calc(12px + env(safe-area-inset-bottom));
+  background:#fff; border:1px solid #d3e6dc; border-radius:18px 18px 0 0; box-shadow:0 -6px 24px #1545360d
+}
+.plans .p-result { font-weight:600; font-size:14px; min-width:0 }
+.plans .p-result strong { display:inline-block; max-width:100% }
+.plans .p-apply { padding:12px 18px; border-radius:13px; flex-shrink:0 }
+@media (min-width:640px) {
+  .plans .p-presets { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .plans .p-box, .plans .p-dock { padding-inline:21px }
+  .plans .p-choices button { grid-template-columns:19px 7em 1fr auto; padding:14px }
+  .plans .p-choices button::before, .plans .p-choices strong { grid-row:1 }
+  .plans .p-choices strong { grid-column:4 }
+  .plans .p-field { display:grid; grid-template-columns:minmax(175px,1fr) 2fr; gap:22px; align-items:center }
+  .plans .p-switch { margin:0 }
+  .plans .p-result { display:flex; flex-direction:row-reverse; align-items:baseline; gap:16px; font-size:16px }
+  .plans .p-result strong { margin-left:10px; font-size:21px }
+  .plans .p-apply { padding-inline:32px }
+}
+@media (max-width:360px) {
+  .plans .p-presets button, .plans .p-box, .plans .p-choices button, .plans .p-dock { padding-inline:10px }
+  .plans .p-presets img { width:32px; height:31px }
+  .plans .p-presets strong { max-width:calc(100% - 24px); font-size:16px }
+  .plans .p-choices button { column-gap:6px }
+  .plans .p-apply { padding-inline:12px }
+}
 </style>
 </head>
 <body>
-<div id="static" style="max-width:620px;margin:0 auto">
-<p style="padding:14px;background:#fff1d9;color:#694112">这里是速查图。想按月龄查询或比较方案，请在右上角选择用浏览器打开。</p>
-<img id="poster" loading="lazy" width="1080" height="2882" style="display:block;width:100%;height:auto" src="poster.png" alt="深圳宝宝疫苗速查图，含免费接种安排和常见自费选择">
+<header class="shell mast">
+<div class="brand"><svg width="31" height="34" viewBox="0 0 32 34" aria-hidden="true"><path d="M16 1Q24 6 30 6v9Q30 27 16 33Q2 27 2 15V6Q9 6 16 1" fill="#107864"/><path d="M16 24C13 21 7 17 7 13C7 8 14 7 16 12C19 7 25 8 25 13Q25 17 16 24" fill="#fff"/></svg>深圳宝宝<span>疫苗手册</span></div>
+<button class="soft" data-act="share" id="share">分享手册</button>
+</header>
+<article class="shell hero" id="hero">
+<svg class="sky" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+<path d="M-50 275 Q220 228 508 290T990 233Q1080 201 1200 197V330H0Z" fill="#bedfca" opacity=".37"/>
+<path d="M534 334 Q766 223 948 276T1250 162V320Z" fill="#83cbb4" opacity=".28"/>
+<path d="M560 29C668 1 733 45 704 81C669 119 630 40 747 61S935 182 1180 28" fill="none" stroke="#33947f" opacity=".34" stroke-width="2.5" stroke-dasharray="6 10" stroke-linecap="round"/>
+</svg>
+<div class="copy">
+<div class="kicker"><span>0–3 岁</span>深圳 · 新手爸妈指南</div>
+<h1>宝宝疫苗<wbr><span>接种指南<svg viewBox="0 0 224 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12Q100 -3 220 9" stroke="#ffbc55" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span></h1>
+<p id="intro">按月龄看时间，按需选疫苗。</p>
+<div id="birthCtl"></div>
 </div>
-<noscript><style>header,nav,main,footer,dialog{display:none}</style></noscript>
-<header><div class="wrap">
-<div class="bar"><div class="brand"><svg width="30" height="32" viewBox="0 0 32 34" aria-hidden="true"><path d="M16 1Q24 6 30 6v9Q30 27 16 33Q2 27 2 15V6Q9 6 16 1" fill="#08796c"/><path d="M16 24C13 21 7 17 7 13C7 8 14 7 16 12C19 7 25 8 25 13Q25 17 16 24" fill="#fff"/></svg>深圳 · 新手爸妈手册</div><button id="sheet" class="small" hidden>速查长图</button></div>
-<div class="hero"><div class="copy"><div class="edition">0–3 岁<span></span>2026 年版</div>
-<h1>宝宝疫苗<wbr><span>接种指南<svg viewBox="0 0 220 16" preserveAspectRatio="none"><path d="M4 12Q100 -3 216 9" stroke="#ffbf55" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span></h1>
-<p>按月龄查时间，<wbr>点疫苗看详情。</p></div>
-<img class="baby" alt="抱着防护盾牌的宝宝" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImJiLXRpdGxlIj4KICA8dGl0bGUgaWQ9ImJiLXRpdGxlIj7nqb/nnYDpu4ToibLmnaHnurnooavnmoTlrp3lrp3mirHnnYDluKbnmb3oibLlr7nli77nmoTnu7/oibLnm77niYzvvIzlvIDlv4PlnLDnrJHnnYA8L3RpdGxlPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiYi1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJiLWJsdXNoIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmODg3NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmOTE3MyIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYi1oYWlyIiB4MT0iLjIiIHgyPSIuNiIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMjY0YzUwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTEyZjM1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYi1zaGlydCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmItc2hpZWxkIiB4MT0iLjIiIHgyPSIuODUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzUwZDJhZiIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjMWFiMzk0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDk4NDc1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdGggaWQ9ImJiLXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgICA8cGF0aCBpZD0iYmItdG9wIiBkPSJNMTQ1IDE2NlE3OCAxNzUgNjAgMjI1QzUyIDI1MyA3NSAyNzUgMTAzIDI2NEwxMDYgMjg1UTE1NyAzMDcgMjM1IDI4M0wyNTIgMjUyUTI5MyAyNDggMjgxIDIxNUMyNzQgMTg1IDIxNSAxNjEgMTQ1IDE2NloiLz4KICAgIDxjbGlwUGF0aCBpZD0iYmItdG9wY2xpcCI+PHVzZSBocmVmPSIjYmItdG9wIi8+PC9jbGlwUGF0aD4KICAgIDxwYXRoIGlkPSJiYi1ndWFyZCIgZD0iTTAtNjlDMTktNTcgNDEtNTEgNjItNDhRNzAtNDcgNjktMzhMNjctMTRDNjQgMjQgNDIgNTQgNSA3MVEwIDc0LTUgNzFDLTQyIDU0LTY0IDI0LTY3LTE0TC02OS0zOFEtNzAtNDctNjItNDhDLTQxLTUxLTE5LTU3IDAtNjlaIi8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNiOWVkZGEiIGQ9Ik02NCAyNDJDMTYgMjE0IDEzIDE1MiA1MyAxMTVDOTAgODAgMTU3IDEzMSAyMzAgNzRDMjgzIDMzIDM0OSA5MCAzMTUgMTUyQzI5MiAxOTUgMzYzIDIzNSAzMDIgMjY1QzI0MSAyOTQgMTM1IDI5MiA2NCAyNDJaIi8+CiAgPHVzZSBocmVmPSIjYmItc3BhcmsiIHg9IjQ4IiB5PSI4MiIgZmlsbD0iI2ZmYjMzOSIvPgogIDx1c2UgaHJlZj0iI2JiLXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODIgNDUpIHNjYWxlKDEuNDUpIiBmaWxsPSIjZmZiYTQwIi8+CiAgPHVzZSBocmVmPSIjYmItc3BhcmsiIHg9IjMyMiIgeT0iMTY4IiBmaWxsPSIjZmZmIi8+CiAgPHVzZSBocmVmPSIjYmItc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzIDIwNSkgc2NhbGUoLjcpIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMzE4IiBjeT0iNjMiIHI9IjUiIGZpbGw9IiM0MmI2OWUiLz4KICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjI1NiIgcj0iNiIgZmlsbD0iI2ZmYmE0NSIvPgogIDxlbGxpcHNlIGN4PSIxODYiIGN5PSIyOTYiIHJ4PSIxMTMiIHJ5PSIxMiIgZmlsbD0iIzE2ODg3NCIgb3BhY2l0eT0iLjEzIi8+CiAgPHVzZSBocmVmPSIjYmItdG9wIiBmaWxsPSJ1cmwoI2JiLXNoaXJ0KSIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNiYi10b3BjbGlwKSIgc3Ryb2tlPSIjZmZmNWQ1IiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGQ9Ik01NSAxNzZRMTA5IDIxNCAxODYgMjEzTTQ5IDIwMVExMTIgMjM3IDE5NCAyMzVNNDggMjI0UTExMCAyNTkgMTk0IDI1N001NyAyNTBRMTE3IDI3OSAxODIgMjc5TTIzNSAyMDNMMjg0IDE3N00yNTYgMjE5TDI5MSAyMDAiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iI2U2OTYyNyIgZD0iTTk0IDI2NlExMDAgMjQ5IDExOSAyMzlMMTY1IDIzMEwxNTQgMjg1UTExNCAyODMgMTAzIDI2NFoiIG9wYWNpdHk9Ii41Ii8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTggMTYxIDExMSkiPgogICAgPGVsbGlwc2UgY3g9IjE1NyIgY3k9IjE4MiIgcng9IjQwIiByeT0iMTgiIGZpbGw9IiNmZmY1ZDUiLz4KICAgIDxlbGxpcHNlIGN4PSIxNTciIGN5PSIxNzkiIHJ4PSIzMCIgcnk9IjE1IiBmaWxsPSIjZTk5NDZhIi8+CiAgICA8Y2lyY2xlIGN4PSI3MyIgY3k9IjExNyIgcj0iMjAiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxjaXJjbGUgY3g9IjI0OSIgY3k9IjExNyIgcj0iMjAiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxwYXRoIHN0cm9rZT0iI2U3OGM2OCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiIGQ9Ik02NCAxMTlRNjYgMTA2IDc4IDExOE0yNTggMTE5UTI1NSAxMDYgMjQ1IDExOCIvPgogICAgPHBhdGggZmlsbD0idXJsKCNiYi1za2luKSIgZD0iTTc1IDk5Qzc2IDUwIDExNCAyNSAxNjAgMjVTMjQ2IDU0IDI0NiA5OUMyNDYgMTEzIDI1NSAxMjMgMjQ4IDE0M0MyMzggMTc2IDE5NiAxODcgMTYwIDE4N0MxMjEgMTg3IDc4IDE3NSA3MSAxNDRDNjcgMTI2IDc1IDExNiA3NSA5OVoiLz4KICAgIDxwYXRoIGZpbGw9InVybCgjYmItaGFpcikiIGQ9Ik03NSAxMTBRNjIgOTMgNzIgNzNDNjQgNTUgODIgMzUgOTggMzVRMTA4IDExIDE0MiAxN0MxNTgtMyAxODkgNSAxOTQgMTlDMjE5IDEyIDI0MCAzNiAyMzggNDdDMjU3IDU3IDI1OSA4NSAyNDYgMTA3QzI0MSAxMDUgMjM4IDg5IDIzNiA3OFEyMjAgNzMgMjIwIDU3QzIwOSA2NyAxOTEgNjIgMTg3IDU0QzE3NSA4MyAxMzEgNzggMTM0IDUyUTEyMiA3MiAxMDIgNjRRMTAwIDgyIDg0IDg1TDgwIDEwNVoiLz4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3Njc2YSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0xMDQgNDNRMTE1IDI4IDEzMSAzMk0xNTEgMjhRMTY0IDE2IDE3NyAyNSIvPgogICAgPGcgZmlsbD0iIzQ5MzEyZCI+CiAgICAgIDxlbGxpcHNlIGN4PSIxMjIiIGN5PSIxMTIiIHJ4PSI4LjQiIHJ5PSIxMS40Ii8+CiAgICAgIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMTIiIHJ4PSI4LjQiIHJ5PSIxMS40Ii8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDgiIHI9IjMiLz48Y2lyY2xlIGN4PSIxOTgiIGN5PSIxMDgiIHI9IjMiLz48L2c+CiAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3OTQzMzgiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTEwIDkxUTExOCA4NCAxMjggODhNMTk0IDg4UTIwNCA4NCAyMTIgOTEiLz4KICAgIDxlbGxpcHNlIGN4PSIxMDMiIGN5PSIxMzUiIHJ4PSIyNyIgcnk9IjIwIiBmaWxsPSJ1cmwoI2JiLWJsdXNoKSIvPgogICAgPGVsbGlwc2UgY3g9IjIxOSIgY3k9IjEzNSIgcng9IjI3IiByeT0iMjAiIGZpbGw9InVybCgjYmItYmx1c2gpIi8+CiAgICA8cGF0aCBkPSJNMTU2IDEyNlExNjEgMTMwIDE2NiAxMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VhOTU2OSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGZpbGw9IiM3OTM4MzAiIGQ9Ik0xNDAgMTM5UTE2MSAxNDIgMTgyIDEzOUMxODEgMTY2IDE0MiAxNjYgMTQwIDEzOSIvPgogICAgPHBhdGggZmlsbD0iI2ZmN2E2ZSIgZD0iTTE0NyAxNTRRMTYwIDE0MiAxNzUgMTU0UTE2MSAxNjUgMTQ3IDE1NCIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE1MyAxNDBIMTY5VjE0M1ExNjggMTQ3IDE2MSAxNDVRMTU0IDE0NyAxNTMgMTQzWiIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSIjZjZhNzc4IiBkPSJNMjUyIDIyMkMyNjkgMjM2IDI3OCAyMTkgMjc5IDIwNVEzMDIgMjIxIDI5NCAyNDFRMjg2IDI2MiAyNTUgMjYwWiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwNyAyMzYpIHJvdGF0ZSg4KSI+CiAgICA8dXNlIGhyZWY9IiNiYi1ndWFyZCIgeT0iNiIgZmlsbD0iIzBhNzM2OSIvPgogICAgPHVzZSBocmVmPSIjYmItZ3VhcmQiIGZpbGw9InVybCgjYmItc2hpZWxkKSIgc3Ryb2tlPSIjMGQ5MDdkIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHVzZSBocmVmPSIjYmItZ3VhcmQiIHRyYW5zZm9ybT0ic2NhbGUoLjg0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTVmOWRjIiBzdHJva2Utd2lkdGg9IjMuNSIgb3BhY2l0eT0iLjgyIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMSIgZD0iTTAtNTZRLTI3LTQzLTU3LTM5US01OSAyNSAwIDYwWiIvPgogICAgPHBhdGggZD0iTS0yNy00TC03IDE2TDI5LTIyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSJ1cmwoI2JiLXNraW4pIiBkPSJNOTYgMjIyUTEwOSAyMjcgMTI2IDIxN0MxMzEgMjA4IDEzNCAyMDMgMTQwIDIwMlExNTEgMjAwIDE0NSAyMTJMMTU4IDIxMUMxNzAgMjEwIDE3MSAyMjIgMTY0IDIyNEMxNzEgMjI5IDE2OSAyMzcgMTYyIDIzOEMxNjYgMjQ1IDE1OSAyNTEgMTUwIDI1MEMxMzUgMjUxIDExOSAyNjYgMTAxIDI2NkM3NSAyNjUgNzcgMjI2IDk2IDIyMloiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlNjk5NmUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTY0IDIyNEwxNTEgMjI1TTE2MiAyMzhMMTUxIDIzOCIvPgogIDxwYXRoIGZpbGw9InVybCgjYmItc2tpbikiIGQ9Ik0yODggMjEwQzI4NCAyMDMgMjgyIDE5OCAyNzYgMjAxTDI3NSAyMTFMMjY1IDIwOUMyNTUgMjA3IDI1MSAyMTYgMjU4IDIyMlEyNDYgMjI4IDI1NSAyMzVDMjQ4IDI0MiAyNTkgMjUxIDI3MyAyNTJDMzAwIDI1NSAzMDYgMjI0IDI4OCAyMTBaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTY5OTZlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI1OCAyMjJMMjY5IDIyNE0yNTUgMjM1TDI2NiAyMzciLz4KPC9zdmc+Cg==">
-</div>
-</div></header>
-<nav aria-label="手册栏目"><div class="wrap tabs"></div></nav>
-<main class="wrap">
-<section id="age">
-<div class="title"><h2>宝宝多大了？</h2><button class="link" id="birth">按生日查</button></div>
-<div class="ages" aria-label="选择接种节点"></div>
-<div id="result" aria-live="polite"></div>
-</section>
-<section id="compare" hidden>
-<h2>四联、五联，差在哪？</h2>
-<p class="sub">点选一种方案，看哪些疫苗可以合在一起打。</p>
-<div class="switch" aria-label="比较联合疫苗"></div>
-<div id="combo" aria-live="polite"></div>
-</section>
-<section id="library" hidden>
-<h2>想了解哪种疫苗？</h2>
-<label class="search"><span id="glass"></span><input type="search" id="query" aria-label="搜索疫苗或疾病" placeholder="搜疫苗或疾病，如五轮、肺炎、手足口"></label>
-<div id="list" aria-live="polite"></div>
-</section>
-</main>
-<footer class="wrap"><div>本手册供家长了解常规接种安排。补种、换苗或有特殊健康情况时，请带接种证到社康核对。</div>
-<button class="link" id="sources">资料来源与使用说明</button> <span>· 2026 年 12 月核对</span></footer>
-<dialog id="popup" aria-labelledby="modalTitle"><div class="modalTop"><strong id="modalTitle"></strong><button class="close" aria-label="关闭"></button></div><div id="inside"></div></dialog>
-<script>window.VAX = {
+<div id="heroArt"></div>
+</article>
+<nav aria-label="手册导航"><div id="tabs" class="shell"></div></nav>
+<main class="shell" id="main"></main>
+<noscript><div class="shell">请开启 JavaScript 使用交互手册，或直接浏览速查图。<img style="width:100%" src="poster.png" alt="深圳宝宝疫苗速查"></div></noscript>
+<footer class="shell"><p>供家庭了解常规接种安排。实际剂次、接种间隔和补种方案，请带接种证到社康核对。</p>
+<div class="bar"><button data-act="poster">速查长图</button><a href="guide.pdf" target="_blank" rel="noopener">两页手册 PDF ↗</a></div>
+<div class="bar"><button data-act="refs">资料来源</button><button data-act="privacy">本机数据</button><button data-act="care">接种前后</button><span>2026 年 12 月版</span></div></footer>
+<div id="mask" hidden></div>
+<dialog id="popup" aria-labelledby="popupTitle"><div class="bar modal-head"><button id="back" aria-label="返回" hidden></button><h2 id="popupTitle"></h2><button class="square" id="close" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>(function(){
+'use strict';
+;
+const db={};
+db['./engine']=((module,require)=>{
+'use strict'
+
+// 从出生按时开始的示例。有 week 时按出生后整周算日期，month 只用于分组和排序。
+function makePlan(opts = {}) {
+  const rows = []
+  function series(key, ages, details, settings = {}) {
+    const { paid = false, label, priceKey, weeks, oral = false } = settings
+    ages.forEach((month, i) => {
+      const row = {
+        // 身份与其他选项及列表位置无关，不同产品的接种记录不自动互认。
+        id: (priceKey || key) + '-' + (i + 1),
+        key,
+        dose: i + 1,
+        month,
+        route: (Array.isArray(oral) ? oral[i] : oral) ? '口服' : '注射',
+        paid,
+        detail: details[i]
+      }
+      if (label) row.label = label
+      if (priceKey) row.priceKey = priceKey
+      if (weeks) row.week = weeks[i]
+      rows.push(row)
+    })
+  }
+
+  series('hb', [0, 1, 6], ['出生后24小时内尽早接种', '满1个月接种', '满6个月接种，核对前两剂记录'])
+  series('bcg', [0], ['出生时接种，出院前核对接种证'])
+  if (opts.combo === 'penta') {
+    series('penta', [2, 3, 4, 18], [
+      '含百白破、灭活脊灰和Hib', '按同一产品程序接种', '完成3剂基础接种', '满18个月加强'
+    ], { paid: true })
+  } else {
+    series('polio', [2, 3, 4], [
+      '灭活脊灰疫苗（IPV）', '灭活脊灰疫苗（IPV）', '口服脊灰减毒活疫苗（bOPV）'
+    ], { oral: [false, false, true] })
+    if (opts.combo === 'quad') {
+      series('quad', [3, 4, 5, 18], [
+        '含百白破和Hib，脊灰另接种', '按同一产品程序接种', '完成3剂基础接种', '满18个月加强'
+      ], { paid: true })
+    } else {
+      series('dtp', [2, 4, 6, 18], [
+        '预防百日咳、白喉、破伤风', '满4个月接种', '完成3剂基础接种', '满18个月加强'
+      ])
+      if (opts.hib) {
+        series('hib', [3, 4, 5, 18], [
+          '以3月龄开始的单独接种程序为例', '基础接种，间隔1个月', '基础接种，间隔1个月', '按产品说明书加强'
+        ], { paid: true })
+      }
+    }
+  }
+
+  // 婴儿期按说明书完成结合疫苗程序，可替代两剂A群。满3岁仍需核对A+C群剂次。
+  if (opts.men === 'ac') {
+    series('men', [6, 7], ['以6月龄起接种2剂的产品为例', '本例与首剂间隔1个月'], {
+      paid: true, label: 'AC群流脑结合疫苗', priceKey: 'ac'
+    })
+  } else if (opts.men === 'acwy') {
+    series('men', [6, 9], ['四价结合疫苗，按6月龄起种举例', '两剂间隔1～3个月，本例取3个月'], {
+      paid: true, label: '四价流脑结合疫苗', priceKey: 'acwy'
+    })
+  } else {
+    series('men', [6, 9], ['满6个月开始接种', '与首剂间隔至少3个月'], { label: 'A群流脑多糖疫苗' })
+  }
+  rows.push({
+    id: 'men-ac-polysaccharide-1', key: 'men', dose: 1, month: 36,
+    route: '注射', paid: false, label: 'A+C群流脑多糖疫苗',
+    detail: '婴儿期打过流脑结合疫苗，满3岁仍要请社康核对这一阶段的剂次。'
+  })
+
+  series('mmr', [8, 18], ['预防麻疹、腮腺炎、风疹', '满18个月接种第2剂'])
+  series('je', [8, 24], ['满8个月开始，预防乙脑', '满2岁接种第2剂'], { label: '乙脑减毒活疫苗' })
+  if (opts.ha === 'inactive') {
+    series('ha', [18, 24], ['选择灭活程序，共2剂', '与首剂间隔至少6个月'], {
+      paid: true, label: '甲肝灭活疫苗', priceKey: 'inactive'
+    })
+  } else {
+    series('ha', [18], ['减毒活疫苗程序共1剂'], { label: '甲肝减毒活疫苗' })
+  }
+  if (opts.rota === 'mono') {
+    series('rota', [2, 14, 26], ['适用于2月龄～3岁，每年口服1剂', '与上次间隔1年', '与上次间隔1年，本例共3剂'], {
+      paid: true, oral: true, label: '单价轮状病毒疫苗', priceKey: 'mono'
+    })
+  } else if (opts.rota === 'tri') {
+    series('rota', [2, 3, 4], ['首剂限6～13周龄，本例从2月龄开始', '相邻两剂间隔1个月', '与上剂间隔1个月，最迟32周龄完成'], {
+      paid: true, oral: true, label: '三价轮状病毒疫苗', priceKey: 'tri'
+    })
+  } else if (opts.rota === true) {
+    series('rota', [1.5, 2.5, 3.5], ['首剂限6～12周龄', '相邻两剂间隔4～10周', '与上剂间隔4～10周，最迟32周龄完成'], {
+      paid: true, oral: true, label: '五价轮状病毒疫苗', weeks: [6, 10, 14]
+    })
+  }
+  if (opts.pcv === 'domestic' || opts.pcv === 'import') {
+    series('pcv', [2, 4, 6, 12], [
+      '以2月龄起的3剂基础加1剂加强程序为例', '本例与首剂间隔2个月', '完成3剂基础接种', '12～15月龄加强，本例取12月龄'
+    ], {
+      paid: true, priceKey: opts.pcv,
+      label: (opts.pcv === 'domestic' ? '国产' : '进口') + '13价肺炎球菌结合疫苗'
+    })
+  }
+  if (opts.ev) {
+    series('ev', [6, 7], ['满6个月可开始，预防EV71引起的手足口病', '与首剂间隔1个月，尽量在1岁前完成'], { paid: true })
+  }
+  if (opts.flu) {
+    series('flu', [6, 7, 18, 30], [
+      '满6个月可开始，首次接种灭活疫苗需2剂',
+      '同厂家同种灭活疫苗，间隔至少4周',
+      '下一流感季示例，按当季安排接种1剂',
+      '再下一流感季示例，按当季安排接种1剂'
+    ], { paid: true, label: '流感灭活疫苗' })
+  }
+  if (opts.var) {
+    series('var', [12], ['深圳适龄儿童免费项目。未患过水痘的孩子首剂建议在12～24月龄接种，请向社康核对资格与供应。'])
+  }
+  return rows.sort((a, b) => a.month - b.month || Number(a.paid) - Number(b.paid))
+}
+
+function planNotes(opts = {}) {
+  const notes = [
+    '从出生按时接种举例，含满3岁这一剂。同月项目可分次安排，具体日期由社康结合接种证和产品说明书确定。',
+    '如已接种过、推迟过或准备换产品，请先让门诊核对记录，避免重复接种。'
+  ]
+  if (opts.combo === 'penta') {
+    notes.push('五联已含百白破、灭活脊灰和Hib，表中已去掉对应单苗。')
+  } else if (opts.combo === 'quad') {
+    notes.push('四联含百白破和Hib，脊灰仍要单独接种。满2个月先向门诊确认所选产品的时间。')
+  } else if (opts.hib) {
+    notes.push('单独接种Hib以3月龄开始的4剂程序为例，剂数随产品和起始年龄变化。')
+  }
+  if (opts.men === 'ac' || opts.men === 'acwy') {
+    notes.push('流脑结合疫苗以满6个月起种为例。按说明书完成后可替代婴儿期两剂A群疫苗，3岁时仍需核对A+C群剂次。')
+  }
+  if (opts.rota === 'mono') notes.push('单价轮状适用于2月龄～3岁，每年1剂。本例从满2个月开始，共列3剂。')
+  if (opts.rota === 'tri') notes.push('三价轮状首剂限6～13周龄，间隔1个月，最迟32周龄完成3剂。')
+  if (opts.rota === true) notes.push('五价轮状首剂限6～12周龄，间隔4～10周，最迟32周龄完成3剂。请按周龄看日期。')
+  if (opts.pcv === 'domestic' || opts.pcv === 'import') {
+    notes.push('13价肺炎球菌疫苗选用2月龄起的4剂程序举例。换产品或晚开始，剂次和时间可能不同。')
+  }
+  if (opts.flu) notes.push('流感按满6个月首次接种举例，后续每个流感季接种。18、30月龄仅为示意，实际日期随流感季调整。')
+  return notes
+}
+
+const planSources = [
+  { title: '国家疾控局 · 国家免疫规划疫苗儿童免疫程序（2026年版）', url: 'https://www.ndcpa.gov.cn/jbkzzx/c100014/2073005020766703616/BXZA3kH5.pdf' },
+  { title: '深圳盐田区卫健局 · 广东省非免疫规划疫苗接种方案（2024年版，产品程序参考）', url: 'https://www.yantian.gov.cn/cn/service/yljk/jbyf/ymjzymygh/content/post_11087138.html' },
+  { title: '深圳市疾控中心 · 水痘接种年龄', url: 'https://wjw.sz.gov.cn/szcdc/ywdt/jcxx/content/post_13061417.html' },
+  { title: '深圳罗湖区卫健局 · EV71疫苗接种', url: 'https://www.sz.gov.cn/ztfw/ylws/wyw_183957/ywzsk_184570/content/post_10845725.html' },
+  { title: '广东连州市卫健局 · 三种口服轮状病毒疫苗的年龄和间隔', url: 'https://www.lianzhou.gov.cn/qylzwsj/gkmlpt/content/1/1960/post_1960272.html' },
+  { title: '东莞市疾控中心 · 单独接种Hib的剂次示例', url: 'https://dghb.dg.gov.cn/zsjg/dzsjbyfkzzx/jkzt/mygh/etymjz/content/post_498334.html' },
+  { title: '东莞市疾控中心 · 四联和五联的接种程序示例', url: 'https://dghb.dg.gov.cn/zsjg/dzsjbyfkzzx/jkzt/mygh/ymjzxgzs/content/post_4015130.html' },
+  { title: '临沭县政府 · AC群流脑结合疫苗两剂程序示例', url: 'https://www.linshu.gov.cn/info/4867/209652.htm' },
+  { title: '重庆市政府 · 四价流脑结合疫苗各年龄接种程序', url: 'https://www.cq.gov.cn/ywdt/bmts/202603/t20260318_15543121.html' },
+  { title: '中国疾控中心 · 流感疫苗预防接种指南（2026—2027）', url: 'https://ivdc.chinacdc.cn/cnic/zxhd/202609/t20260903_1839793.htm' }
+]
+
+module.exports = { makePlan, planSources, planNotes }
+
+return module.exports})({},name=>db[name]);
+db['./prices']=((module,require)=>{
+// 广州市天河区兴华街社区卫生服务中心 2024-03-29 公示。
+// amount 为每剂公示总额（元），已经含该次服务费。历史样例与门诊实价分开保存。
+const url = 'https://xinghuachc.cn/vaccine-price/'
+const scope = '广州兴华街 · 2024年3月 · 含21元服务费'
+
+function example(title, maker, amount, note) {
+  return { title, maker, amount, scope, url, note }
+}
+
+module.exports = {
+  penta: example('五联疫苗', '赛诺菲巴斯德', 631,
+    '含百白破、脊灰和 Hib。按程序完成的对应剂次，无需再单独接种。'),
+  quad: example('四联疫苗', '北京民海', 404,
+    '含百白破和 Hib，脊灰需另按程序接种。'),
+  hib: example('Hib 单苗', '智飞绿竹', 135,
+    '预防 b 型流感嗜血杆菌感染。打过四联或五联，先核对其中已有的 Hib 剂次。'),
+  mono: example('单价轮状病毒疫苗', '兰州生物', 174,
+    '口服，满 2 月龄可咨询。按年接种，和三价、五价的时间安排不同。'),
+  tri: example('三价轮状病毒疫苗', '兰州生物', 254,
+    '口服 3 剂，首剂在 6–13 周龄，末剂不晚于 32 周龄。'),
+  rota: example('五价轮状病毒疫苗', '默沙东', 314,
+    '口服 3 剂，首剂在 6–12 周龄，末剂不晚于 32 周龄。'),
+  domestic: example('国产 13 价肺炎球菌结合疫苗', '玉溪沃森', 634,
+    '同表北京民海为 494 元/剂。选定产品后，请按首剂月龄核对剂数并改价。'),
+  import: example('进口 13 价肺炎球菌结合疫苗', '辉瑞制药', 729,
+    '婴儿早期开始的常见方案含 3 剂基础免疫和 1 剂加强。起种较晚时需另核对。'),
+  ac: example('A+C 群流脑结合疫苗', '两剂程序，向门诊询价', null,
+    '覆盖 A、C 群。起种月龄和产品不同，剂数也可能不同。'),
+  acwy: example('四价流脑结合疫苗', '康希诺', 451,
+    '覆盖 A、C、Y、W135 群。核对包装上的“结合”字样，四价多糖疫苗的适用年龄不同。'),
+  inactive: example('甲肝灭活疫苗', '北京科兴', 174,
+    '常规安排为 2 剂。若已接种甲肝减毒活疫苗，请先让社康核对。'),
+  ev: example('EV71 手足口病疫苗', '北京科兴', 224,
+    '满 6 月龄可接种，主要预防 EV71 引起的手足口病，不能覆盖所有病原。'),
+  flu: example('流感灭活疫苗', '上海生物（四价历史样例）', 124,
+    '满 6 月龄可选适龄灭活疫苗。每季产品和价格会变，请改填当季社康每剂总价。'),
+  var: example('水痘疫苗', '长春百克', 191,
+    '深圳建议未患过水痘的儿童在 12–24 月龄接种首剂，4–6 岁再接种第 2 剂。')
+}
+
+return module.exports})({},name=>db[name]);
+db['./model']=((module,require)=>{
+'use strict'
+const {makePlan, planNotes}=require('./engine')
+const prices=require('./prices')
+
+const basic={combo:'basic',hib:false,rota:false,pcv:'no',men:'basic',ha:'live',ev:false,flu:false,var:true}
+const presets=[
+  {title:'免费基础',icon:'newborn',options:basic,why:'国家常规程序加深圳水痘免费项目，资格及供应请向社康核对。',limit:'未列入轮状、肺炎球菌、Hib 等自费防护。'},
+  {title:'经济实用',icon:'duck',options:{...basic,ev:true,flu:true,var:true},why:'保留免费基础，增加 EV71 和流感，方便控制预算。',limit:'未包含轮状、肺炎球菌和 Hib。想选轮状请尽早核对首剂窗口。'},
+  {title:'均衡防护',icon:'sitter',options:{...basic,combo:'penta',rota:true,ev:true,var:true,flu:true,pcv:'domestic'},why:'五联合并相应剂次，再考虑五价轮状、国产 13 价、EV71、流感和水痘。',limit:'支出较高。流脑和甲肝沿用免费程序。'},
+  {title:'更多自费',icon:'toddler',options:{...basic,combo:'penta',rota:true,pcv:'import',men:'acwy',ha:'inactive',ev:true,var:true,flu:true},why:'在相近组合上选择四价流脑结合、灭活甲肝和进口 13 价作为预算示例。',limit:'价高不代表更适合。甲肝需要两剂，产品和间隔须与社康确认。'}
+]
+const groups=[
+ {key:'combo',name:'百白破与脊灰',link:'penta',values:['basic','quad','penta'],labels:['常规分开','四联','五联']},
+ {key:'hib',name:'Hib 单苗',link:'hib',values:[false,true],labels:['不选','单独接种']},
+ {key:'rota',name:'口服轮状病毒',link:'rota',values:[false,'mono','tri',true],labels:['不选','单价','三价','五价']},
+ {key:'pcv',name:'13 价肺炎球菌',link:'pcv',values:['no','domestic','import'],labels:['不选','国产示例','进口示例']},
+ {key:'men',name:'婴儿期流脑',link:'men',values:['basic','ac','acwy'],labels:['常规 A 群','AC 结合','四价结合']},
+ {key:'ha',name:'甲肝',link:'ha',values:['live','inactive'],labels:['减毒活疫苗','灭活疫苗']},
+ {key:'ev',name:'手足口病 EV71',link:'ev',values:[false,true],labels:['不选','加入']},
+ {key:'flu',name:'季节性流感',link:'flu',values:[false,true],labels:['不选','加入']},
+ {key:'var',name:'水痘 · 深圳免费项目',link:'var',values:[false,true],labels:['不选','加入']}
+]
+const defaults=()=>({birth:'',opts:{...basic},costs:{},records:{}})
+const shortNames={hb:'乙肝疫苗',bcg:'卡介苗',dtp:'百白破疫苗',polio:'脊灰疫苗',mmr:'麻腮风疫苗',penta:'五联疫苗',quad:'四联疫苗',hib:'Hib 单苗',ev:'EV71 手足口病疫苗',var:'水痘疫苗',rota:'五价轮状病毒疫苗'}
+function title(opts) {
+ const i=presets.findIndex(p=>groups.every(g=>p.options[g.key]===opts[g.key]))
+ return i<0?'我的搭配':presets[i].title
+}
+function pad(n){return String(n).padStart(2,'0')}
+function date(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return date(new Date())}
+function at(s,month=0,week=0){
+ if(!s)return ''
+ const [y,m,d]=s.split('-').map(Number)
+ if(week)return date(new Date(y,m-1,d+week*7))
+ return date(new Date(y,m-1+month,Math.min(d,new Date(y,m+month,0).getDate())))
+}
+function age(b,t=today()){
+ if(!b)return 0
+ let n=(+t.slice(0,4)- +b.slice(0,4))*12+ +t.slice(5,7)- +b.slice(5,7)
+ return Math.max(0,n-(at(b,n)>t?1:0))
+}
+function label(m){return !m?'出生时':m%12===0?m/12+' 岁':m+' 月龄'}
+function art(m){return m<2?'newborn':m<6?'baby':m<15?'sitter':'toddler'}
+function money(cents){return (cents/100).toFixed(2).replace(/\.00$/,'')}
+function summarize(opts,costs={}){
+ const charges={}
+ let shots=0,oral=0,cents=0,needPrice=false
+ const plan=makePlan(opts)
+ for(const d of plan){
+  if(d.review)continue
+  if(d.route==='口服')oral++;else shots++
+  if(!d.paid)continue
+  const key=d.priceKey||d.key
+  const p=prices[key]
+  const edited=Object.prototype.hasOwnProperty.call(costs,key)
+  const price=edited?costs[key]:p.amount
+  if(price==null)needPrice=true
+  const cell=charges[key]||(charges[key]={...p,key,edited,price,count:0,subtotal:'0'})
+  cell.count++
+  const fee=Math.round((price||0)*100)
+  cell.subtotal=price==null?'待填':money(fee*cell.count)
+  cents+=fee
+ }
+ return {scheme:title(opts),shots,oral,total:money(cents),needPrice,charges:Object.values(charges),notes:planNotes(opts)}
+}
+// 同系列日期只按原始产品和剂号核对。3 岁流脑单独成组，不与婴儿期的第 1 剂混用。
+function seriesId(id){return id.replace(/-\d+$/,'')}
+function orderWarning(records,row,actual){
+ const id=Object.keys(records).find(id=>{
+  if(id===row.id||seriesId(id)!==seriesId(row.id))return false
+  const other=records[id]
+  return other.dose<row.dose?other.date>=actual:other.date<=actual
+ })
+ if(!id)return ''
+ const other=records[id]
+ return '同系列第 '+other.dose+' 剂记为 '+other.date+'，日期相同或顺序有误。请先核对接种证上的剂号与日期。'
+}
+
+// 成分相交仅提示核对，不能据此认定已完成、欠种或自动折算剂号。
+function components(row){
+ if(row.key==='penta')return ['dtp','hib','polio']
+ if(row.key==='quad')return ['dtp','hib']
+ if(row.id==='men-ac-polysaccharide-1')return ['men-age3']
+ return [row.key]
+}
+function reviewReason(row,rows,orphan,t){
+ if(row.done)return ''
+ const parts=components(row)
+ const prior=orphan.find(old=>components(old).some(part=>parts.includes(part)))
+ if(prior)return '旧方案已有 '+prior.date+' 的'+prior.name+'第 '+prior.dose+' 剂，防护可能重叠。请带接种证让社康核对，不要据此重复接种。'
+ const series=rows.filter(r=>seriesId(r.id)===seriesId(row.id))
+ const later=series.find(r=>r.dose>row.dose&&r.done)
+ if(later)return '同系列第 '+later.dose+' 剂已登记。请先核对接种证和剂号，未登记不代表漏种。'
+ const previous=series.find(r=>r.dose===row.dose-1)
+ if(!previous||!previous.date)return ''
+ if(previous.done&&previous.actual>previous.date){
+  return '上一剂实际接种日为 '+previous.actual+'，晚于参考日。请让社康核对接种间隔，原日期仅供对照。'
+ }
+ if(!previous.done&&previous.date<t)return '上一剂的参考日已过，暂未登记。请先核对接种证和实际间隔，未登记不代表漏种。'
+ return ''
+}
+function snapshot(profile,t=today()){
+ const {opts,costs,birth,records}=profile
+ const summary=summarize(opts,costs),months=age(birth,t)
+ const rows=makePlan(opts).map(d=>{
+  const done=!!records[d.id]
+  const target=at(birth,d.month,d.week)
+  const fee=d.paid?summary.charges.find(x=>x.key===(d.priceKey||d.key)):null
+  return {...d,name:d.label||shortNames[d.key],age:d.week?d.week+' 周龄':label(d.month),bucket:Math.floor(d.month),price:fee&&fee.price!=null?'¥'+fee.price:'',date:target,done,actual:done?records[d.id].date:'',past:!!(target&&!done&&target<t)}
+ })
+ const orphan=Object.keys(records).filter(id=>!rows.some(r=>r.id===id)).map(id=>({...records[id],id}))
+ for(const row of rows){
+  row.reviewReason=reviewReason(row,rows,orphan,t)
+  row.needsReview=!!row.reviewReason
+ }
+ const upcoming=rows.filter(r=>!r.done&&!r.past&&!r.needsReview&&
+  !rows.some(earlier=>seriesId(earlier.id)===seriesId(r.id)&&earlier.dose<r.dose&&!earlier.done))
+ const past=rows.filter(r=>r.past)
+ const next=upcoming[0]||null
+ const finished=rows.filter(r=>r.done).length
+ return {...summary,birth,months,rows,orphan,past,next,finished,count:rows.length,percent:Math.round(100*finished/rows.length)}
+}
+module.exports={presets,groups,defaults,title,date,today,at,age,label,art,summarize,snapshot,planNotes,orderWarning}
+
+
+return module.exports})({},name=>db[name]);
+db['./vaccines']=((module,require)=>{
+module.exports = {
   hb: {
     name: '乙肝疫苗',
     protect: '预防乙型肝炎病毒感染，降低宝宝日后发生慢性乙肝的风险。',
@@ -275,7 +666,7 @@ dialog.fallback[open]{position:fixed;display:block;top:8%;left:3%;right:3%;z-ind
   hib: {
     name: 'Hib疫苗',
     protect: '预防b型流感嗜血杆菌引起的脑膜炎、肺炎等疾病。',
-    timing: '有的产品从2月龄起可接种。婴儿期开始通常先打2～3剂，第二年再加强，具体随产品和起始年龄变化。',
+    timing: '以3月龄开始的单苗为例，3、4、5月龄各1剂，18月龄加强。具体剂数随产品和起始年龄变化。',
     note: 'Hib是一种细菌。四联、五联已含Hib成分，季节性流感疫苗则需另行安排。',
     url: 'https://www.guanganqu.gov.cn/gaqrmzf/c114835/pc/content/content_1717584732968923136.html',
     source: '广安区政府 · 常用自费疫苗'
@@ -297,12 +688,12 @@ dialog.fallback[open]{position:fixed;display:block;top:8%;left:3%;right:3%;z-ind
     source: '福州市疾控中心 · 联合疫苗接种'
   },
   rota: {
-    name: '五价轮状病毒疫苗',
-    protect: '预防轮状病毒引起的胃肠炎，尤其是严重腹泻和脱水。',
-    timing: '口服3剂。第1剂在6～12周龄，各剂至少间隔4周，第3剂最迟在32周龄完成。',
-    note: '要按周龄看时间。若已超过首剂年龄，可咨询门诊是否还有其他适龄的轮状病毒疫苗。',
-    url: 'https://www.yantian.gov.cn/cn/service/yljk/jbyf/ymjzymygh/content/post_11087138.html',
-    source: '广东省非免疫规划疫苗方案 · 2024 年版'
+    name: '轮状病毒疫苗',
+    protect: '口服接种，可降低轮状病毒引起的重症腹泻风险。其他病原也可能引起腹泻。',
+    timing: '单价从2月龄起可咨询。三价和五价按周龄算首剂时间，均需在32周龄内完成3剂。',
+    note: '选一种适龄产品即可。错过首剂时间或中途换产品，请先让门诊核对。五价轮状与五联疫苗不能互相替代。',
+    url: 'https://www.lianzhou.gov.cn/qylzwsj/gkmlpt/content/1/1960/post_1960272.html',
+    source: '广东连州市卫健局 · 轮状病毒疫苗'
   },
   pcv: {
     name: '13价肺炎球菌结合疫苗',
@@ -310,7 +701,7 @@ dialog.fallback[open]{position:fixed;display:block;top:8%;left:3%;right:3%;z-ind
     timing: '婴儿早期开始的常见程序为2、4、6月龄各1剂，12～15月龄再加强1剂。',
     note: '“13价”指覆盖的肺炎球菌类型数。不同产品和开始接种的年龄会影响总剂次。',
     url: 'https://www.yantian.gov.cn/gkmlpt/content/11/11224/post_11224327.html?jump=true',
-    source: '广东省非免疫规划疫苗方案 · 2024 年版'
+    source: '广东省卫健委 · 2024年非免疫规划疫苗方案'
   },
   ev: {
     name: 'EV71疫苗（手足口病）',
@@ -337,10 +728,94 @@ dialog.fallback[open]{position:fixed;display:block;top:8%;left:3%;right:3%;z-ind
     source: '深圳市疾控中心 · 水痘预防'
   }
 };
-</script>
-<script>const sheetSrc=document.getElementById('poster').src;</script>
-<script>'use strict';
-const $=s=>document.querySelector(s);
+
+return module.exports})({},name=>db[name]);
+const model=db['./model'], vaccines=db['./vaccines'], prices=db['./prices'], engine=db['./engine'];
+const entries = [
+  ['penta', '自费', '一针包含哪些疫苗？', '5联 五连 联合 dtap ipv hib 百白破 脊灰 巴斯德'],
+  ['quad', '自费', '打四联还要单独接种脊灰吗？', '4联 四连 联合 dtap hib 百白破 民海'],
+  ['rota', '自费', '常见口服选择，首剂别错过周龄', '五轮 5轮 五价 5价 单价 1价 三价 3价 兰州 默沙东 腹泻 拉肚子 rv5'],
+  ['pcv', '自费', '为什么满周岁后还要看接种证？', '肺炎 十三价 13价 pcv13 辉瑞 民海 沃森 肺炎球菌'],
+  ['hb', '免费', '出生后第一天就要留意', '乙型肝炎 hbv hepb'],
+  ['bcg', '免费', '出生时接种，预防儿童重症结核', '结核 肺结核 bcg'],
+  ['polio', '免费', '有的要打针，有的要口服', '小儿麻痹 脊髓灰质炎 ipv bopv'],
+  ['dtp', '免费', '百日咳、白喉、破伤风', '白百破 dtap dtp 百日咳 白喉 破伤风'],
+  ['hib', '自费', 'Hib 和季节性流感有什么区别？', '嗜血杆菌 流感嗜血杆菌 b型 hib'],
+  ['men', '两种', '多糖和结合疫苗怎么区分？', 'ac结合 a群 ac群 四价 4价 流行性脑脊髓膜炎 acyw135 acwy 康希诺 脑膜炎'],
+  ['flu', '自费', '首次接种和以后每年有区别', '流行性感冒 灭活 三价 四价'],
+  ['ev', '自费', '打完还会得手足口病吗？', 'ev-71 手足口 肠道病毒'],
+  ['mmr', '免费', '麻疹、腮腺炎、风疹', '麻风 麻疹 腮腺炎 风疹 mmr'],
+  ['je', '两种', '乙脑和流脑能互相替代吗？', '乙型脑炎 蚊子 减毒 灭活'],
+  ['var', '免费', '记住首剂和第二剂的年龄', '水豆 水痘'],
+  ['ha', '两种', '减毒和灭活的接种次数不同', '甲型肝炎 减毒 灭活']
+].map(([id, type, hint, aliases]) => {
+  const name = vaccines[id].name
+  return { id, name, type, hint, words: (name + ' ' + aliases + ' ' + vaccines[id].protect).toLowerCase() }
+})
+
+function findEntries(query, group) {
+  const term = query.trim().toLowerCase()
+  return entries.filter(row =>
+    (group === '全部' || group === row.type || row.type === '两种') && row.words.includes(term)
+  ).map(({id, name, type, hint}) => ({id, name, type, hint}))
+}
+
+
+const priceKeys = {
+  men: ['ac', 'acwy'], ha: ['inactive'], hib: ['hib'], penta: ['penta'], quad: ['quad'],
+  rota: ['mono', 'tri', 'rota'], pcv: ['domestic', 'import'], ev: ['ev'], flu: ['flu'], var: ['var']
+}
+const variants = { ac: 'men', acwy: 'men', inactive: 'ha', mono: 'rota', tri: 'rota', domestic: 'pcv', import: 'pcv' }
+const careSources = [
+  { source: '深圳市卫健委 · 深小苗与接种服务', url: 'https://wjw.sz.gov.cn/ztzl/ymjz/xgzc/content/post_12771097.html' },
+  { source: '深圳市卫健委 · 接种机构查询', url: 'https://wjw.sz.gov.cn/bmfw/wycx/ggws/ymjzjg/' },
+  { source: '深圳市疾控中心 · 门诊咨询电话', url: 'https://wjw.sz.gov.cn/szcdc/zwfw/zxdh/content/post_12375779.html' },
+  { source: '深圳市卫健委 · 带娃接种注意事项', url: 'https://wjw.sz.gov.cn/gkmlpt/content/5/5541/post_5541836.html' },
+  { source: '烟台市政府 · 儿童接种后护理', url: 'https://www.yantai.gov.cn/col/col95873/art/2026/art_8b1a836ddd934476b1d216d0091cda5a.html' }
+]
+const priceSource = {
+  source: '广州兴华街社卫中心 · 2024年3月价目表', url: prices.penta.url
+}
+const related = {
+  penta: 'rota', quad: 'polio', hib: 'penta', polio: 'penta', dtp: 'quad',
+  men: 'je', je: 'men', rota: 'penta', flu: 'hib', ha: 'hb', hb: 'ha'
+}
+const rotaOptions = [
+  { name: '单价', start: '2月龄起', schedule: '2月龄至3岁，每年口服1剂。' },
+  { name: '三价', start: '6–13周龄首剂', schedule: '共3剂，相邻两剂间隔1个月，最迟32周龄完成。' },
+  { name: '五价', start: '6–12周龄首剂', schedule: '共3剂，相邻两剂间隔4–10周，最迟32周龄完成。' }
+]
+const packList = [
+  '带好宝宝的预防接种证，核对预约地点和时间。',
+  '记下近期身体情况、用药、过敏史及以往接种后的异常反应，主动告诉医生。',
+  '和医生核对疫苗全名、第几剂、是否收费及下次接种时间。'
+]
+const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key)
+
+function references() {
+  const byURL = {}
+  Object.keys(vaccines).forEach(key => {
+    const { source, url } = vaccines[key]
+    if (!byURL[url]) byURL[url] = { source, url }
+  })
+  return Object.keys(byURL).map(url => byURL[url])
+}
+
+function vaccinePage(key) {
+  const item = vaccines[key]
+  const also = related[key]
+  const keys = priceKeys[key] || []
+  const options = keys.map(k => prices[k])
+  const type = ['men', 'je', 'ha'].includes(key) ? '免费 / 自费可选' : options.length ? '自费选择' : '常规免费'
+  return {
+    key, title: item.name, intro: item.protect, item, type, options,
+    combo: key === 'quad' || key === 'penta',
+    also: also ? { key: also, name: vaccines[also].name } : null,
+    sourceGroups: [{ name: '资料依据', refs: [{ source: item.source, url: item.url }].concat(options.length ? [priceSource] : []) }]
+  }
+}
+
+
 const icons={
 calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4M8 15h2m4 0h2"/>',
 compare:'<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M6 9h1m10 0h1M6 13h1m10 0h1"/>',
@@ -357,156 +832,599 @@ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/>',
 download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>'
 };
 function icon(k,n=21){return '<svg viewBox="0 0 24 24" width="'+n+'" height="'+n+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>'}
-const months=[0,1,2,3,4,6,8,9,12,18,24,36];
-const labels=['出生','1个月','2个月','3个月','4个月','6个月','8个月','9个月','1岁','1岁半','2岁','3岁'];
-// 每个节点分别列出免费程序、可选品种和家长提示。不要把替代方案叠加进常规剂次。
-const schedule=[
-[[['hb','第 1 剂 · 出生后 24 小时内尽早接种'],['bcg','出生时接种，预防儿童重症结核病']],[],
-'出院前看一眼接种证，确认两种疫苗是否已有记录。把接种证收好，每次去社康都带上。'],
-[[['hb','第 2 剂 · 满 1 个月']],[['rota','提前了解 · 满 6 周后才进入首剂窗口']],
-'五价轮状要按周龄算。首剂在 6～12 周龄口服，别等到满 3 个月才问。'],
-[[['polio','第 1 剂 · 注射灭活疫苗'],['dtp','第 1 剂 · 预防百日咳、白喉、破伤风']],[['pcv','常见程序从 2 月龄开始'],['rota','首剂限 6～12 周龄，注意核对周龄'],['hib','可单独接种，四联和五联已包含']],
-'准备选四联或五联？接种前先和门诊确认，不用重复打已覆盖的对应剂次。'],
-[[['polio','第 2 剂 · 注射灭活疫苗']],[['rota','已开始口服的宝宝，核对下次日期']],
-'五联里有脊灰成分，四联里没有。先核对用的是哪种方案。'],
-[[['polio','第 3 剂 · 常规为口服减毒活疫苗'],['dtp','第 2 剂']],[['pcv','若按 2、4、6 月龄程序，这是第 2 剂'],['rota','已开始口服的宝宝，核对下次日期']],
-'已经接种联合疫苗的宝宝，请按接种证和门诊安排核对剂次。'],
-[[['hb','第 3 剂'],['dtp','第 3 剂'],['men','A 群多糖疫苗 · 第 1 剂']],[['ev','满 6 个月可开始，2 剂间隔 1 个月'],['flu','每年接种，初次接种灭活疫苗需 2 剂'],['pcv','若按 2、4、6 月龄程序，这是第 3 剂'],['rota','已开始口服的宝宝，最迟 32 周龄完成']],
-'如果打过 AC 或四价流脑结合疫苗，请门诊先核对。自费疫苗的时间可以不同，无需都挤在同一天。'],
-[[['mmr','第 1 剂 · 预防麻疹、腮腺炎和风疹'],['je','减毒活疫苗 · 第 1 剂']],[['ev','若还未接种，可向社康了解'],['flu','满 6 个月起，每个流感季核对一次']],
-'乙脑和流脑是两种不同的疾病。打过流脑疫苗，仍需另行安排乙脑疫苗。'],
-[[['men','A 群多糖疫苗 · 第 2 剂']],[['ev','建议尽量在满 1 岁前完成 2 剂']],
-'若用的是流脑结合疫苗，剂次和间隔会随产品而变，带接种证请门诊核对。'],
-[[],[['pcv','早期开始接种的常见程序在 12～15 月龄加强'],['var','未患过水痘，建议在 12～24 月龄接种首剂']],
-'本页的 1 岁指满 12 个月。留意流感疫苗的年度接种安排，下一个免费常规节点是 18 月龄。'],
-[[['dtp','第 4 剂 · 加强接种'],['mmr','第 2 剂'],['ha','减毒活疫苗 · 1 剂']],[['var','如未接种，仍在首剂建议年龄内'],['ha','替代选择 · 灭活疫苗通常需 2 剂']],
-'接种四联或五联的宝宝，通常在 18 月龄加强。甲肝减毒与灭活选一种程序即可。'],
-[[['je','减毒活疫苗 · 第 2 剂']],[['ha','只适用于选择灭活甲肝程序的宝宝，通常为第 2 剂'],['flu','每个流感季核对一次']],
-'看看接种证上甲肝疫苗的全名。如果 18 月龄打的是减毒活疫苗，通常无需再打灭活甲肝。'],
-[[['men','A+C 群多糖疫苗 · 第 1 剂']],[['flu','每个流感季核对一次']],
-'准备入园时，可请社康对照接种证核对有没有漏种。之前用过流脑结合疫苗，也请核对后续安排。']
-];
-const tabs=[['age','calendar','按月龄查'],['compare','compare','方案对比'],['library','book','疫苗百科']];
-const modal=$('#popup');
-function clearBirthday(){const input=$('#birthdayInput');if(input)input.value=''}
-modal.addEventListener('close',clearBirthday);
-window.addEventListener('pagehide',clearBirthday);
-if(typeof modal.showModal!=='function'){
-  const mask=document.createElement('div');
-  mask.className='modal-mask';mask.hidden=true;
-  document.body.insertBefore(mask,modal);
-  modal.classList.add('fallback');
-  modal.showModal=()=>{mask.hidden=false;modal.setAttribute('open','');document.body.style.overflow='hidden'};
-  modal.close=()=>{clearBirthday();mask.hidden=true;modal.removeAttribute('open');document.body.style.overflow=''};
-  mask.onclick=()=>modal.close();
+
+delete priceKeys.var; delete prices.var;
+const artMap={"newborn":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9Im5ldy10aXRsZSI+CiAgPHRpdGxlIGlkPSJuZXctdGl0bGUiPuaciOS6ruWSjOaYn+aYn+S4i++8jOWuneWuneijueWcqOiWhOiNt+e7v+ilgeikk+mHjOWuiemdmeWcsOedoeedgOS6hjwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im5ldy1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im5ldy1ibHVzaCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjg4NzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkxNzMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibmV3LWhhaXIiIHgxPSIuMiIgeDI9Ii42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNjRjNTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTJmMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im5ldy1zdW4iIHgyPSIuMTUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibmV3LW1pbnQiIHgxPSIuMiIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNTBkMmFmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxYWIzOTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTg0NzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cGF0aCBpZD0ibmV3LXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNiOWVkZGEiIGQ9Ik0yOCAxNTNDNDMgMTIyIDc1IDExOSA5MiA3OEMxMTkgMTIgMjA5IDUyIDIzOCA5OEMyNjIgMTM2IDMyMCA5OSAzMzcgMTcyQzM1OCAyNjYgMjQ5IDMwOSAxNTUgMjc4QzExMCAyNjMgMTA1IDIzNiA1OCAyMzFDMjIgMjI3IDEyIDE4MyAyOCAxNTNaIi8+CiAgPGVsbGlwc2UgY3g9IjE5OSIgY3k9IjI5NiIgcng9IjExMCIgcnk9IjEyIiBmaWxsPSIjMTY4ODc0IiBvcGFjaXR5PSIuMTMiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI25ldy1zdW4pIiBkPSJNMjYzIDIyQzI0NiA1NyAyODMgOTQgMzIwIDcyQzMxNCAxMDAgMjc4IDExMSAyNTIgOTJTMjI1IDMzIDI2MyAyMloiLz4KICA8dXNlIGhyZWY9IiNuZXctc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5MyA0MCkgc2NhbGUoMS4yMikiIGZpbGw9IiNmZmIzMzkiLz4KICA8dXNlIGhyZWY9IiNuZXctc3BhcmsiIHg9IjQ0IiB5PSI1OCIgZmlsbD0iI2ZmYjMzOSIvPgogIDx1c2UgaHJlZj0iI25ldy1zcGFyayIgeD0iNjEiIHk9IjI1MiIgZmlsbD0iI2ZmYjMzOSIvPgogIDx1c2UgaHJlZj0iI25ldy1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE3IDE2Mikgc2NhbGUoLjg1KSIgZmlsbD0iI2ZmZiIvPgogIDx1c2UgaHJlZj0iI25ldy1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAgMTkzKSBzY2FsZSguNykiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSIyMTgiIGN5PSIyNSIgcj0iNSIgZmlsbD0iIzM3YjM5NiIvPgogIDxjaXJjbGUgY3g9Ijk5IiBjeT0iMjc3IiByPSI1IiBmaWxsPSIjMzdiMzk2Ii8+CiAgPGNpcmNsZSBjeD0iMzIyIiBjeT0iMjMzIiByPSI1IiBmaWxsPSIjZmZiMzM5Ii8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMwIDE4MCAxNjApIj4KICAgIDxwYXRoIGZpbGw9IiMwYjk1N2YiIGQ9Ik04MSAxMDFDNzcgNDcgMTI1IDMgMTgwIDNDMjM3IDMgMjc5IDQ0IDI3OSAxMDBMMjc0IDIxNUMyNzEgMjc2IDIzMiAzMTUgMTgwIDMxNVM4OCAyNzUgODYgMjE1WiIvPgogICAgPHBhdGggZmlsbD0iIzYwZDliYyIgZD0iTTgxIDEwNEM3NyA0NyAxMjUgMyAxODAgM0MyMzcgMyAyNzkgNDQgMjc5IDEwMFEyNjUgMTg0IDE4MCAxODFRODcgMTc5IDgxIDEwNFoiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmY2ZGMiIGQ9Ik05MCAxMTJDODMgNjEgMTIzIDEzIDE4MCAxM1MyNzYgNjAgMjcwIDExMUwyMzkgMTcySDEyMVoiLz4KICAgIDxjaXJjbGUgY3g9IjExMSIgY3k9IjExNCIgcj0iMTUiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxjaXJjbGUgY3g9IjI0OSIgY3k9IjExNCIgcj0iMTUiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxwYXRoIGQ9Ik0xMDQgMTE1UTEwNiAxMDUgMTE0IDExNE0yNTYgMTE1UTI1NCAxMDUgMjQ2IDExNCIgc3Ryb2tlPSIjZTc4YzY4IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZmlsbD0idXJsKCNuZXctc2tpbikiIGQ9Ik0xMDkgMTAyQzEwOSA1NSAxMzkgMzQgMTgwIDM0QzIyMSAzNCAyNTEgNTYgMjUxIDEwMkMyNTEgMTE1IDI1OSAxMjQgMjUwIDE0M0MyMzggMTY2IDIwOSAxNzIgMTgwIDE3MlMxMjAgMTY1IDExMCAxNDNDMTAyIDEyNyAxMDkgMTE5IDEwOSAxMDJaIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI25ldy1oYWlyKSIgZD0iTTEwOSAxMDFDMTA2IDg5IDExMCA3MSAxMTcgNjRRMTE5IDUwIDEzNiA0N1ExNDUgMjkgMTY4IDM0UTE5MCAyMSAyMDMgMzdRMjE2IDMzIDIyNSA0OEMyNDYgNTcgMjUzIDc3IDI1MSAxMDFRMjQyIDk0IDI0MSA3NlEyMjcgNzcgMjIyIDYwUTE5OSA2MiAxOTUgNTFDMTkyIDcyIDE2NiA3OCAxNjIgNjFRMTcyIDY1IDE3MSA1NEMxNTcgNjMgMTQ1IDYzIDE0MCA1OFExMzYgNjkgMTIxIDc0UTEyMCA5MyAxMDkgMTAxWiIvPgogICAgPHBhdGggZD0iTTE0NCA0NlExNTMgNDAgMTYzIDQzIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzY3NmEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8ZyBmaWxsPSJ1cmwoI25ldy1ibHVzaCkiPgogICAgICA8ZWxsaXBzZSBjeD0iMTMyIiBjeT0iMTI4IiByeD0iMjMiIHJ5PSIxNyIvPgogICAgICA8ZWxsaXBzZSBjeD0iMjI4IiBjeT0iMTI4IiByeD0iMjMiIHJ5PSIxNyIvPgogICAgPC9nPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPHBhdGggZD0iTTEzNiA5NlExNDIgOTEgMTUwIDkzTTIxMCA5M1EyMTggOTEgMjI0IDk2IiBzdHJva2U9IiM5YzVlNDUiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMzMgMTA5UTE0NSAxMjEgMTU3IDExME0yMDMgMTEwUTIxNSAxMjEgMjI3IDEwOSIgc3Ryb2tlPSIjNDkzMTJkIiBzdHJva2Utd2lkdGg9IjUuNSIvPgogICAgICA8cGF0aCBkPSJNMTc2IDEyMlExODAgMTI1IDE4NCAxMjIiIHN0cm9rZT0iI2VhOTU2OSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICAgICAgPHBhdGggZD0iTTE2OSAxMzRRMTgwIDE0MiAxOTEgMTM0IiBzdHJva2U9IiM5MDNmMzkiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPC9nPgogICAgPHBhdGggZmlsbD0idXJsKCNuZXctc3VuKSIgZD0iTTk1IDE0N1ExODAgMTgyIDI2NSAxNDdMMjU2IDI0MEgxMDFaIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZmM2M5IiBkPSJNMTE0IDE3MFExODAgMTk4IDI0NiAxNzBMMjM1IDE4NFExODAgMjA2IDEyNSAxODRaIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI25ldy1taW50KSIgZD0iTTgwIDExMlE3OCA5NyA5MiAxMDhRMTQ3IDE2MCAyNDEgMjE4TDI1OCAyNTZDMjM5IDMwMCAxOTYgMzIwIDE1MyAzMTBDMTA4IDI5OSA4NiAyNjIgODQgMjA4WiIvPgogICAgPHBhdGggZD0iTTgyIDExMlExMzAgMTY2IDIyMiAyMTgiIHN0cm9rZT0iIzkwZjFkNyIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBmaWxsPSIjMDg3ODY1IiBvcGFjaXR5PSIuMzYiIGQ9Ik04OSAyMzZRMTk4IDE4NyAyNzIgMTEyTDI3NyAxNDFRMTUyIDIzNyAxMDAgMjY3WiIvPgogICAgPHBhdGggZmlsbD0idXJsKCNuZXctbWludCkiIGQ9Ik05NCAyNDVRMjA1IDE5MSAyNzAgMTEwUTI4MSA5OCAyODEgMTE3TDI3OCAxOTNDMjc1IDI4MSAyMjcgMzIxIDE2MiAzMTJRMTEyIDMwNSA5NCAyNDVaIi8+CiAgICA8cGF0aCBkPSJNOTkgMjQ3UTIxMyAxOTQgMjc3IDExMyIgc3Ryb2tlPSIjOTRmMmRhIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmYyYzQiIGQ9Ik0xOTMgMjI4QzE4MyAyMTMgMTU5IDIyOSAxOTQgMjQ4QzIyNyAyMjYgMjAzIDIxMyAxOTMgMjI4WiIvPgogICAgPGcgZmlsbD0iIzk3ZWFjZiI+CiAgICAgIDx1c2UgaHJlZj0iI25ldy1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE4IDE4Nikgc2NhbGUoLjY1KSIvPgogICAgICA8dXNlIGhyZWY9IiNuZXctc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0NSAxOTkpIHNjYWxlKC42NSkiLz4KICAgICAgPHVzZSBocmVmPSIjbmV3LXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTkgMjc0KSBzY2FsZSguNikiLz4KICAgICAgPGNpcmNsZSBjeD0iMjM2IiBjeT0iMjU5IiByPSI1Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjEzOSIgY3k9IjI0OCIgcj0iNCIvPgogICAgICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIyMDIiIHI9IjQiLz4KICAgICAgPGNpcmNsZSBjeD0iMTk0IiBjeT0iMjg4IiByPSI0Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K","baby":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImJiLXRpdGxlIj4KICA8dGl0bGUgaWQ9ImJiLXRpdGxlIj7nqb/nnYDpu4ToibLmnaHnurnooavnmoTlrp3lrp3mirHnnYDluKbnmb3oibLlr7nli77nmoTnu7/oibLnm77niYzvvIzlvIDlv4PlnLDnrJHnnYA8L3RpdGxlPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiYi1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJiLWJsdXNoIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmODg3NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmOTE3MyIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYi1oYWlyIiB4MT0iLjIiIHgyPSIuNiIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMjY0YzUwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTEyZjM1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYi1zaGlydCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmItc2hpZWxkIiB4MT0iLjIiIHgyPSIuODUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzUwZDJhZiIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjMWFiMzk0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDk4NDc1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdGggaWQ9ImJiLXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgICA8cGF0aCBpZD0iYmItdG9wIiBkPSJNMTQ1IDE2NlE3OCAxNzUgNjAgMjI1QzUyIDI1MyA3NSAyNzUgMTAzIDI2NEwxMDYgMjg1UTE1NyAzMDcgMjM1IDI4M0wyNTIgMjUyUTI5MyAyNDggMjgxIDIxNUMyNzQgMTg1IDIxNSAxNjEgMTQ1IDE2NloiLz4KICAgIDxjbGlwUGF0aCBpZD0iYmItdG9wY2xpcCI+PHVzZSBocmVmPSIjYmItdG9wIi8+PC9jbGlwUGF0aD4KICAgIDxwYXRoIGlkPSJiYi1ndWFyZCIgZD0iTTAtNjlDMTktNTcgNDEtNTEgNjItNDhRNzAtNDcgNjktMzhMNjctMTRDNjQgMjQgNDIgNTQgNSA3MVEwIDc0LTUgNzFDLTQyIDU0LTY0IDI0LTY3LTE0TC02OS0zOFEtNzAtNDctNjItNDhDLTQxLTUxLTE5LTU3IDAtNjlaIi8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNiOWVkZGEiIGQ9Ik02NCAyNDJDMTYgMjE0IDEzIDE1MiA1MyAxMTVDOTAgODAgMTU3IDEzMSAyMzAgNzRDMjgzIDMzIDM0OSA5MCAzMTUgMTUyQzI5MiAxOTUgMzYzIDIzNSAzMDIgMjY1QzI0MSAyOTQgMTM1IDI5MiA2NCAyNDJaIi8+CiAgPHVzZSBocmVmPSIjYmItc3BhcmsiIHg9IjQ4IiB5PSI4MiIgZmlsbD0iI2ZmYjMzOSIvPgogIDx1c2UgaHJlZj0iI2JiLXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODIgNDUpIHNjYWxlKDEuNDUpIiBmaWxsPSIjZmZiYTQwIi8+CiAgPHVzZSBocmVmPSIjYmItc3BhcmsiIHg9IjMyMiIgeT0iMTY4IiBmaWxsPSIjZmZmIi8+CiAgPHVzZSBocmVmPSIjYmItc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzIDIwNSkgc2NhbGUoLjcpIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMzE4IiBjeT0iNjMiIHI9IjUiIGZpbGw9IiM0MmI2OWUiLz4KICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjI1NiIgcj0iNiIgZmlsbD0iI2ZmYmE0NSIvPgogIDxlbGxpcHNlIGN4PSIxODYiIGN5PSIyOTYiIHJ4PSIxMTMiIHJ5PSIxMiIgZmlsbD0iIzE2ODg3NCIgb3BhY2l0eT0iLjEzIi8+CiAgPHVzZSBocmVmPSIjYmItdG9wIiBmaWxsPSJ1cmwoI2JiLXNoaXJ0KSIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNiYi10b3BjbGlwKSIgc3Ryb2tlPSIjZmZmNWQ1IiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGQ9Ik01NSAxNzZRMTA5IDIxNCAxODYgMjEzTTQ5IDIwMVExMTIgMjM3IDE5NCAyMzVNNDggMjI0UTExMCAyNTkgMTk0IDI1N001NyAyNTBRMTE3IDI3OSAxODIgMjc5TTIzNSAyMDNMMjg0IDE3N00yNTYgMjE5TDI5MSAyMDAiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iI2U2OTYyNyIgZD0iTTk0IDI2NlExMDAgMjQ5IDExOSAyMzlMMTY1IDIzMEwxNTQgMjg1UTExNCAyODMgMTAzIDI2NFoiIG9wYWNpdHk9Ii41Ii8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTggMTYxIDExMSkiPgogICAgPGVsbGlwc2UgY3g9IjE1NyIgY3k9IjE4MiIgcng9IjQwIiByeT0iMTgiIGZpbGw9IiNmZmY1ZDUiLz4KICAgIDxlbGxpcHNlIGN4PSIxNTciIGN5PSIxNzkiIHJ4PSIzMCIgcnk9IjE1IiBmaWxsPSIjZTk5NDZhIi8+CiAgICA8Y2lyY2xlIGN4PSI3MyIgY3k9IjExNyIgcj0iMjAiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxjaXJjbGUgY3g9IjI0OSIgY3k9IjExNyIgcj0iMjAiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxwYXRoIHN0cm9rZT0iI2U3OGM2OCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiIGQ9Ik02NCAxMTlRNjYgMTA2IDc4IDExOE0yNTggMTE5UTI1NSAxMDYgMjQ1IDExOCIvPgogICAgPHBhdGggZmlsbD0idXJsKCNiYi1za2luKSIgZD0iTTc1IDk5Qzc2IDUwIDExNCAyNSAxNjAgMjVTMjQ2IDU0IDI0NiA5OUMyNDYgMTEzIDI1NSAxMjMgMjQ4IDE0M0MyMzggMTc2IDE5NiAxODcgMTYwIDE4N0MxMjEgMTg3IDc4IDE3NSA3MSAxNDRDNjcgMTI2IDc1IDExNiA3NSA5OVoiLz4KICAgIDxwYXRoIGZpbGw9InVybCgjYmItaGFpcikiIGQ9Ik03NSAxMTBRNjIgOTMgNzIgNzNDNjQgNTUgODIgMzUgOTggMzVRMTA4IDExIDE0MiAxN0MxNTgtMyAxODkgNSAxOTQgMTlDMjE5IDEyIDI0MCAzNiAyMzggNDdDMjU3IDU3IDI1OSA4NSAyNDYgMTA3QzI0MSAxMDUgMjM4IDg5IDIzNiA3OFEyMjAgNzMgMjIwIDU3QzIwOSA2NyAxOTEgNjIgMTg3IDU0QzE3NSA4MyAxMzEgNzggMTM0IDUyUTEyMiA3MiAxMDIgNjRRMTAwIDgyIDg0IDg1TDgwIDEwNVoiLz4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3Njc2YSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0xMDQgNDNRMTE1IDI4IDEzMSAzMk0xNTEgMjhRMTY0IDE2IDE3NyAyNSIvPgogICAgPGcgZmlsbD0iIzQ5MzEyZCI+CiAgICAgIDxlbGxpcHNlIGN4PSIxMjIiIGN5PSIxMTIiIHJ4PSI4LjQiIHJ5PSIxMS40Ii8+CiAgICAgIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMTIiIHJ4PSI4LjQiIHJ5PSIxMS40Ii8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDgiIHI9IjMiLz48Y2lyY2xlIGN4PSIxOTgiIGN5PSIxMDgiIHI9IjMiLz48L2c+CiAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3OTQzMzgiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTEwIDkxUTExOCA4NCAxMjggODhNMTk0IDg4UTIwNCA4NCAyMTIgOTEiLz4KICAgIDxlbGxpcHNlIGN4PSIxMDMiIGN5PSIxMzUiIHJ4PSIyNyIgcnk9IjIwIiBmaWxsPSJ1cmwoI2JiLWJsdXNoKSIvPgogICAgPGVsbGlwc2UgY3g9IjIxOSIgY3k9IjEzNSIgcng9IjI3IiByeT0iMjAiIGZpbGw9InVybCgjYmItYmx1c2gpIi8+CiAgICA8cGF0aCBkPSJNMTU2IDEyNlExNjEgMTMwIDE2NiAxMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VhOTU2OSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGZpbGw9IiM3OTM4MzAiIGQ9Ik0xNDAgMTM5UTE2MSAxNDIgMTgyIDEzOUMxODEgMTY2IDE0MiAxNjYgMTQwIDEzOSIvPgogICAgPHBhdGggZmlsbD0iI2ZmN2E2ZSIgZD0iTTE0NyAxNTRRMTYwIDE0MiAxNzUgMTU0UTE2MSAxNjUgMTQ3IDE1NCIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE1MyAxNDBIMTY5VjE0M1ExNjggMTQ3IDE2MSAxNDVRMTU0IDE0NyAxNTMgMTQzWiIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSIjZjZhNzc4IiBkPSJNMjUyIDIyMkMyNjkgMjM2IDI3OCAyMTkgMjc5IDIwNVEzMDIgMjIxIDI5NCAyNDFRMjg2IDI2MiAyNTUgMjYwWiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwNyAyMzYpIHJvdGF0ZSg4KSI+CiAgICA8dXNlIGhyZWY9IiNiYi1ndWFyZCIgeT0iNiIgZmlsbD0iIzBhNzM2OSIvPgogICAgPHVzZSBocmVmPSIjYmItZ3VhcmQiIGZpbGw9InVybCgjYmItc2hpZWxkKSIgc3Ryb2tlPSIjMGQ5MDdkIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHVzZSBocmVmPSIjYmItZ3VhcmQiIHRyYW5zZm9ybT0ic2NhbGUoLjg0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTVmOWRjIiBzdHJva2Utd2lkdGg9IjMuNSIgb3BhY2l0eT0iLjgyIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMSIgZD0iTTAtNTZRLTI3LTQzLTU3LTM5US01OSAyNSAwIDYwWiIvPgogICAgPHBhdGggZD0iTS0yNy00TC03IDE2TDI5LTIyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSJ1cmwoI2JiLXNraW4pIiBkPSJNOTYgMjIyUTEwOSAyMjcgMTI2IDIxN0MxMzEgMjA4IDEzNCAyMDMgMTQwIDIwMlExNTEgMjAwIDE0NSAyMTJMMTU4IDIxMUMxNzAgMjEwIDE3MSAyMjIgMTY0IDIyNEMxNzEgMjI5IDE2OSAyMzcgMTYyIDIzOEMxNjYgMjQ1IDE1OSAyNTEgMTUwIDI1MEMxMzUgMjUxIDExOSAyNjYgMTAxIDI2NkM3NSAyNjUgNzcgMjI2IDk2IDIyMloiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlNjk5NmUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTY0IDIyNEwxNTEgMjI1TTE2MiAyMzhMMTUxIDIzOCIvPgogIDxwYXRoIGZpbGw9InVybCgjYmItc2tpbikiIGQ9Ik0yODggMjEwQzI4NCAyMDMgMjgyIDE5OCAyNzYgMjAxTDI3NSAyMTFMMjY1IDIwOUMyNTUgMjA3IDI1MSAyMTYgMjU4IDIyMlEyNDYgMjI4IDI1NSAyMzVDMjQ4IDI0MiAyNTkgMjUxIDI3MyAyNTJDMzAwIDI1NSAzMDYgMjI0IDI4OCAyMTBaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTY5OTZlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI1OCAyMjJMMjY5IDIyNE0yNTUgMjM1TDI2NiAyMzciLz4KPC9zdmc+Cg==","sitter":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InNpdC10aXRsZSI+CiAgPHRpdGxlIGlkPSJzaXQtdGl0bGUiPuWuneWuneWdkOedgOe/u+eci+S4gOacrOacieWwj+m4reWtkOWbvuahiOeahOe7mOacrDwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InNpdC1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InNpdC1ibHVzaCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjg4NzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkxNzMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2l0LWhhaXIiIHgxPSIuMiIgeDI9Ii42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNjRjNTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTJmMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNpdC1zdW4iIHgyPSIuMTUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2l0LW1pbnQiIHgxPSIuMiIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNTBkMmFmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxYWIzOTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTg0NzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cGF0aCBpZD0ic2l0LXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNiOWVkZGEiIGQ9Ik00OCAyMjBDMjkgMTkxIDQ2IDE3NSAzMiAxNTFDOSAxMTEgNTEgNjEgOTggNzRDMTQ4IDg4IDE4OSAxMDMgMjI4IDczQzMwMSAxOCAzNTYgMTAxIDMxOSAxNTJRMjk0IDE4NCAzMTUgMjA5QzM1NSAyODAgMjU5IDI5NiAxOTggMjc1QzE0MiAyNTcgOTEgMjkwIDQ4IDIyMFoiLz4KICA8ZWxsaXBzZSBjeD0iMTgyIiBjeT0iMjkzIiByeD0iMTM1IiByeT0iMTQiIGZpbGw9IiMxNjg4NzQiIG9wYWNpdHk9Ii4xMyIvPgogIDx1c2UgaHJlZj0iI3NpdC1zcGFyayIgeD0iNjkiIHk9IjUxIiBmaWxsPSIjZmZiMzM5Ii8+CiAgPHVzZSBocmVmPSIjc2l0LXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODcgNTEpIHNjYWxlKDEuMTUpIiBmaWxsPSIjZmZiYTQwIi8+CiAgPHVzZSBocmVmPSIjc2l0LXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODkgMTQ4KSBzY2FsZSguOCkiIGZpbGw9IiNmZmYiLz4KICA8dXNlIGhyZWY9IiNzaXQtc3BhcmsiIHg9IjY1IiB5PSIxNzQiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSIzOSIgY3k9Ijg1IiByPSI1IiBmaWxsPSIjNDJiNjllIi8+CiAgPGNpcmNsZSBjeD0iMzIxIiBjeT0iMTgwIiByPSI1IiBmaWxsPSIjZmZiMzM5Ii8+CiAgPHBhdGggZmlsbD0iIzBiODg3NSIgZD0iTTEwMCAyMjdDNTQgMjA4IDM4IDI3MSA4NyAyODJRMTgwIDMwMCAyNzMgMjgyQzMxOSAyNzAgMzA4IDIwOCAyNjAgMjI3TDIyMiAyNDVIMTM4WiIvPgogIDxnIGlkPSJzaXQtZm9vdCI+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI3NpdC1taW50KSIgZD0iTTEwNSAyMzRRNTMgMjAxIDQ3IDIzOEM0MiAyNjUgNzUgMjc5IDEwNyAyNzhaIi8+CiAgICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMjIgODQgMjY5KSI+CiAgICAgIDxlbGxpcHNlIGN4PSI4NCIgY3k9IjI3MSIgcng9IjI2IiByeT0iMzQiIGZpbGw9IiNmZmY5ZTQiLz4KICAgICAgPGVsbGlwc2UgY3g9IjgxIiBjeT0iMjcxIiByeD0iMjEiIHJ5PSIzMCIgZmlsbD0iI2ZmZDlhNCIvPgogICAgICA8cGF0aCBkPSJNNjAgMjY3UTY0IDIzMyA5MSAyNDRRMTAxIDI0OCAxMDIgMjYwUTc5IDI1NCA2MCAyNjdaTTYzIDI4OFE4MiAyNzggMTAxIDI4N1E4MiAzMTYgNjMgMjg4IiBmaWxsPSIjZmZiNDM4Ii8+CiAgICA8L2c+CiAgPC9nPgogIDx1c2UgaHJlZj0iI3NpdC1mb290IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjApIHNjYWxlKC0xIDEpIi8+CiAgPHBhdGggZmlsbD0idXJsKCNzaXQtc3VuKSIgZD0iTTE3OCAxNDFDMTIxIDE0MSA5MSAxNjEgOTAgMjIxUTE3MyAyNjYgMjcyIDIyMUMyNzAgMTYzIDIzNiAxNDEgMTc4IDE0MVoiLz4KICA8cGF0aCBkPSJNMTA2IDE2NlExODAgMjE0IDI1NCAxNjZNOTQgMTkxUTE4MCAyMzggMjY2IDE5MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmMmNiIiBzdHJva2Utd2lkdGg9IjkiLz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSg1IDE4MCA5MykiPgogICAgPGVsbGlwc2UgY3g9IjE4MCIgY3k9IjE0OSIgcng9IjMzIiByeT0iMjAiIGZpbGw9IiNmZmY0ZDQiLz4KICAgIDxlbGxpcHNlIGN4PSIxODAiIGN5PSIxNDkiIHJ4PSIyNiIgcnk9IjE1IiBmaWxsPSIjZjU5MTYwIi8+CiAgICA8Y2lyY2xlIGN4PSIxMDYiIGN5PSIxMDIiIHI9IjE3IiBmaWxsPSIjZmZiZDkyIi8+CiAgICA8Y2lyY2xlIGN4PSIyNTQiIGN5PSIxMDIiIHI9IjE3IiBmaWxsPSIjZmZiZDkyIi8+CiAgICA8cGF0aCBkPSJNOTkgMTA0UTEwMCA5NCAxMTAgMTAxTTI2MSAxMDRRMjYwIDk0IDI1MCAxMDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U3OGM2OCIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZmlsbD0idXJsKCNzaXQtc2tpbikiIGQ9Ik0xMDkgODlDMTA5IDQ4IDEzOCAyNSAxODAgMjVTMjUxIDQ4IDI1MSA4OUMyNTEgMTAyIDI2MSAxMTcgMjQ3IDEzNUMyMjIgMTY4IDEzOCAxNjggMTEzIDEzNUM5OSAxMTcgMTA5IDEwMiAxMDkgODlaIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI3NpdC1oYWlyKSIgZD0iTTEwOCA5N1E5NSA4NCAxMDQgNjRDOTYgNDggMTEwIDMxIDEyNCAzMVExMzMgOSAxNTcgMTZDMTcwIDMgMTk0IDMgMjA1IDE4QzIyNSAxMiAyNDEgMzMgMjQwIDQwQzI2MCA0OCAyNjMgNzcgMjUxIDk2UTI0NCA5MiAyNDQgNzJRMjMwIDY3IDIyOSA1MlEyMTcgNjQgMjAxIDQ5QzE5MSA3MiAxNTEgNjIgMTU2IDQ0UTE0NiA2MCAxMzAgNTdRMTMxIDczIDExNCA3NFoiLz4KICAgIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICAgIDxwYXRoIHN0cm9rZT0iIzQ3Njc2YSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMTI4IDM4UTEzNyAyNCAxNTAgMjlNMTY1IDI2UTE3OCAxNiAxODggMjIiLz4KICAgICAgPHBhdGggc3Ryb2tlPSIjNzk0MzM4IiBzdHJva2Utd2lkdGg9IjMuNyIgZD0iTTEzNyA4MFExNDQgNzQgMTUyIDc3TTIwOCA3N1EyMTYgNzQgMjIzIDgwIi8+CiAgICAgIDxwYXRoIHN0cm9rZT0iI2VhOTU2OSIgc3Ryb2tlLXdpZHRoPSIzLjUiIGQ9Ik0xNzYgMTA4UTE4MCAxMTIgMTg0IDEwOCIvPgogICAgPC9nPgogICAgPGcgZmlsbD0iIzQ5MzEyZCI+PGVsbGlwc2UgY3g9IjE0OSIgY3k9IjEwMCIgcng9IjciIHJ5PSI5LjUiLz48ZWxsaXBzZSBjeD0iMjExIiBjeT0iMTAwIiByeD0iNyIgcnk9IjkuNSIvPjwvZz4KICAgIDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE0NyIgY3k9Ijk3IiByPSIyLjYiLz48Y2lyY2xlIGN4PSIyMDkiIGN5PSI5NyIgcj0iMi42Ii8+PC9nPgogICAgPGcgZmlsbD0idXJsKCNzaXQtYmx1c2gpIj48ZWxsaXBzZSBjeD0iMTMxIiBjeT0iMTE3IiByeD0iMjMiIHJ5PSIxNiIvPjxlbGxpcHNlIGN4PSIyMjkiIGN5PSIxMTciIHJ4PSIyMyIgcnk9IjE2Ii8+PC9nPgogICAgPHBhdGggZmlsbD0iIzc5MzgzMCIgZD0iTTE2NCAxMTlRMTgwIDEyMiAxOTYgMTE5QzE5NCAxMzkgMTY2IDEzOSAxNjQgMTE5WiIvPgogICAgPHBhdGggZmlsbD0iI2ZmN2E2ZSIgZD0iTTE2OSAxMzBRMTgwIDEyMSAxOTEgMTMwUTE4MCAxMzkgMTY5IDEzMCIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE3NCAxMjBIMTg2VjEyM1ExODAgMTI1IDE3NCAxMjNaIi8+CiAgPC9nPgogIDxwYXRoIGZpbGw9IiNmZmY0ZDQiIGQ9Ik0xMDQgMTY5UTE0NSAxNjUgMTgwIDE5MVEyMTUgMTY1IDI1NiAxNjlMMjQ2IDI0NEgxMTRaIi8+CiAgPHBhdGggZmlsbD0iI2ZmZmRmMiIgZD0iTTExMSAxNjFRMTUzIDE2MiAxODAgMTkxUTIwNyAxNjIgMjQ5IDE2MVYxOTVIMTExWiIvPgogIDxwYXRoIGZpbGw9IiMwZTcxNjYiIGQ9Ik0xODAgMTg2TDI1NyAxNzVRMjY2IDE3MyAyNjUgMTg0TDI1MyAyNjRMMTgxIDI4MkwxMDcgMjY0TDk1IDE4NFE5NCAxNzMgMTAzIDE3NVoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI3NpdC1taW50KSIgZD0iTTE4MCAxOTBMMjY0IDE3OEwyNTEgMjU5TDE4MCAyNzdMMTA5IDI1OUw5NiAxNzhaIi8+CiAgPHBhdGggZmlsbD0iIzE1OTc4NiIgZD0iTTE4MCAxOTBMMTgwIDI3N0wxMDkgMjU5TDk2IDE3OFoiLz4KICA8cGF0aCBkPSJNMTgwIDE5MFYyNzYiIHN0cm9rZT0iIzA4Njk1ZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMjE3IDIyMSkiPgogICAgPHBhdGggZmlsbD0idXJsKCNzaXQtc3VuKSIgZD0iTTE5NCAyMjFRMjA0IDIyNSAyMTMgMjIwQzE5NyAxOTAgMjQ1IDE5MSAyMzIgMjIwUTIzOCAyMzggMjE3IDI0MFExOTYgMjQxIDE5NCAyMjFaIi8+CiAgICA8Y2lyY2xlIGN4PSIyMjciIGN5PSIyMDgiIHI9IjIuNSIgZmlsbD0iIzRlMzAyMiIvPgogICAgPHBhdGggZmlsbD0iI2ZmN2I0MiIgZD0iTTIzMiAyMTJMMjQzIDIxNVEyNDAgMjIxIDIzMiAyMThaIi8+CiAgICA8cGF0aCBkPSJNMjA1IDIyNlEyMTQgMjMyIDIyMSAyMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VkOGYzMSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+CiAgPHVzZSBocmVmPSIjc2l0LXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDAgMjIxKSBzY2FsZSguNzgpIiBmaWxsPSIjODVlY2QyIi8+CiAgPGNpcmNsZSBjeD0iMTU0IiBjeT0iMjQwIiByPSIzLjUiIGZpbGw9IiM4NWVjZDIiLz4KICA8ZyBpZD0ic2l0LWdyaXAiPgogICAgPHBhdGggZD0iTTk4IDIwMUM3MiAyMDkgNzkgMjM5IDEwNCAyMzlMMTE2IDIzN1ExMjYgMjM0IDExOSAyMjZRMTI2IDIyMCAxMTggMjE0UTEyMSAyMDkgMTE0IDIwNkwxMDMgMjA1UTEwMiAyMDEgOTggMjAxWiIgZmlsbD0idXJsKCNzaXQtc2tpbikiLz4KICAgIDxwYXRoIGQ9Ik0xMTggMjE0TDExMSAyMTNNMTE5IDIyNkwxMTEgMjI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNzk2NjgiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+CiAgPHVzZSBocmVmPSIjc2l0LWdyaXAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2MCkgc2NhbGUoLTEgMSkiLz4KPC9zdmc+Cg==","toddler":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRvZC10aXRsZSI+CiAgPHRpdGxlIGlkPSJ0b2QtdGl0bGUiPuiDjOedgOiWhOiNt+e7v+Wwj+S5puWMheeahOW5vOWEv+epv+edgOm7hOiJsuadoee6ueihq++8jOeskeedgOWQkeS9oOaMpeaJizwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InRvZC1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InRvZC1ibHVzaCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjg4NzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkxNzMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idG9kLWhhaXIiIHgxPSIuMiIgeDI9Ii42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNjRjNTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTJmMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRvZC1zdW4iIHgyPSIuMTUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idG9kLW1pbnQiIHgxPSIuMiIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNTBkMmFmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxYWIzOTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTg0NzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cGF0aCBpZD0idG9kLXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNiOWVkZGEiIGQ9Ik00MiAxNDZDMzUgMTA5IDYwIDY1IDEwNSA2NkMxMzkgNjcgMTYwIDg4IDE5NCA4OEMyMjAgODggMjI4IDYzIDI1MSA2OEMyODMgNzUgMjY4IDEwOCAzMDYgMTM5QzM0NCAxNzEgMzE5IDI1MiAyNTkgMjU4QzIwNSAyNjMgMTg2IDIwMiAxMjggMjQ0Qzg3IDI3NCAyNiAyNTEgMzIgMjEzQzM1IDE4OSA1MiAxODEgNDIgMTQ2WiIvPgogIDxlbGxpcHNlIGN4PSIxNjIiIGN5PSIyOTkiIHJ4PSIxMDgiIHJ5PSIxMSIgZmlsbD0iIzE2ODg3NCIgb3BhY2l0eT0iLjEzIi8+CiAgPHVzZSBocmVmPSIjdG9kLXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OSA1Mikgc2NhbGUoMS4yKSIgZmlsbD0iI2ZmYjMzOSIvPgogIDx1c2UgaHJlZj0iI3RvZC1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcwIDM4KSBzY2FsZSguNzQpIiBmaWxsPSIjZmZiMzM5Ii8+CiAgPHVzZSBocmVmPSIjdG9kLXNwYXJrIiB4PSIyOTAiIHk9IjIwMyIgZmlsbD0iI2ZmZiIvPgogIDx1c2UgaHJlZj0iI3RvZC1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjIgMTE5KSBzY2FsZSguNykiIGZpbGw9IiNmZmYiLz4KICA8dXNlIGhyZWY9IiN0b2Qtc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1OCAyNjkpIHNjYWxlKC44KSIgZmlsbD0iI2ZmYjMzOSIvPgogIDxjaXJjbGUgY3g9IjEwMyIgY3k9IjIyIiByPSI0IiBmaWxsPSIjM2RhZjliIi8+CiAgPGNpcmNsZSBjeD0iNDkiIGN5PSIyNTYiIHI9IjUiIGZpbGw9IiNmZmIzMzkiLz4KICA8Y2lyY2xlIGN4PSIzMDUiIGN5PSIxNjIiIHI9IjUiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMTM0IDIyOUwxNDEgMjc4TTE5MCAyMzJMMTk4IDI3OCIgc3Ryb2tlPSIjZmNiOThiIiBzdHJva2Utd2lkdGg9IjMyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8ZyBpZD0idG9kLWJvb3QiIHRyYW5zZm9ybT0icm90YXRlKC01IDE0MiAyNzkpIj4KICAgIDxwYXRoIGQ9Ik0xMjMgMjYxUTE0MiAyNjQgMTU5IDI2MEwxNTggMjg1TDEyNiAyODdaIiBmaWxsPSIjZmZmOGRkIi8+CiAgICA8cGF0aCBkPSJNMTIzIDI2NlExNDIgMjY5IDE1OSAyNjUiIHN0cm9rZT0iI2ZmYjI0MyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBmaWxsPSIjMDk1ZjVhIiBkPSJNMTIxIDI3OVE5NCAyODIgOTggMjk2UTk5IDMwMyAxMTYgMzAzSDE1NFExNjMgMzAzIDE2MyAyOTdMMTYxIDI4M1oiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmY1ZDgiIGQ9Ik0xMTUgMjgzUTk2IDI4NSA5OCAyOTNROTggMjk4IDExMiAyOThIMTU5UTE2NCAyOTYgMTYyIDI4OFoiLz4KICAgIDxwYXRoIGZpbGw9InVybCgjdG9kLW1pbnQpIiBkPSJNMTAxIDI5M1E5NCAyNzkgMTIyIDI3N1ExMjcgMjcxIDEzNSAyNzRRMTQ2IDI4MiAxNTUgMjc0UTE2MSAyNzEgMTYyIDI4M1YyOTNaIi8+CiAgICA8cGF0aCBmaWxsPSJub25lIiBkPSJNMTE2IDI3OEwxMTkgMjg0TTEyNCAyNzdMMTI3IDI4MyIgc3Ryb2tlPSIjZmFmZmViIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM0MCAtNSkgc2NhbGUoLTEgMSkiPjx1c2UgaHJlZj0iI3RvZC1ib290Ii8+PC9nPgogIDxwYXRoIGZpbGw9IiMxNzUzNTQiIGQ9Ik0xMTMgMjA1TDIxMCAyMDNMMjE5IDI0MVExOTAgMjUyIDE3MyAyNDZMMTY2IDIzNEwxNTkgMjQ3UTEzMiAyNTUgMTA5IDI0OFoiLz4KICA8cGF0aCBkPSJNMTA5IDI0NlExMzUgMjUyIDE1OSAyNDRNMTc0IDI0M1ExOTggMjQ4IDIxOCAyMzgiIHN0cm9rZT0iIzMwNzg3OCIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIi8+CiAgPHBhdGggZmlsbD0iIzA3N2Y3MyIgZD0iTTE0MyAxNDNRODkgMTMxIDc5IDE1OVE3MCAxOTMgNzQgMjE4UTc2IDIzNyAxMDEgMjM3TDEzOSAyMzBaIi8+CiAgPHBhdGggZmlsbD0idXJsKCN0b2QtbWludCkiIGQ9Ik0xMTggMTQyUTg4IDEzNiA3OSAxNTlRNzMgMTc1IDc0IDIwMFE3MSAyMjMgOTUgMjI4TDExNCAyMjZaIi8+CiAgPHJlY3QgeD0iNjUiIHk9IjE4MyIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTMiIGZpbGw9IiMwYThkN2QiLz4KICA8cmVjdCB4PSI2NSIgeT0iMTgzIiB3aWR0aD0iNDAiIGhlaWdodD0iMTkiIHJ4PSI5IiBmaWxsPSIjNDFjOGE2Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSIxOTkiIHI9IjQuNiIgZmlsbD0iI2ZmZGM2NiIvPgogIDxwYXRoIGZpbGw9InVybCgjdG9kLXNraW4pIiBkPSJNMjExIDE0OFEyNDkgMTQ4IDI1OCAxMTVMMjgwIDEyMFEyNzcgMTY4IDIyNyAxNzdaIi8+CiAgPHBhdGggZmlsbD0idXJsKCN0b2Qtc2tpbikiIGQ9Ik0yNTggMTE5UTI0MCAxMTYgMjQ0IDEwMUMyNDYgOTcgMjUzIDEwMCAyNTcgMTA1TDI1MSA4OVEyNDkgODEgMjU1IDgxUTI1OSA4MSAyNjQgOTVMMjY0IDc5UTI2NCA3MyAyNjkgNzNRMjc0IDczIDI3NCA5M0wyNzkgODFRMjgyIDc0IDI4NyA3OFEyOTEgODEgMjgzIDEwMEwyOTAgOTFRMjk1IDg2IDI5OCA5MkMzMDAgOTYgMjkyIDExNiAyODEgMTIyUTI2NyAxMzEgMjU4IDExOVoiLz4KICA8cGF0aCBkPSJNMjU3IDEwNVEyNzEgMTAzIDI3MCAxMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U5OWE3MCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjUwIDcwTDI0MyA2MU0zMDAgNjlMMzA5IDU3TTMxMSA4NUwzMjQgODEiIHN0cm9rZT0iIzA2OTM4MyIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI3RvZC1zdW4pIiBkPSJNOTggMTg1UTkwIDE1NiAxMjUgMTQwUTE0MCAxMzIgMTYzIDEzM1EyMDMgMTMyIDIzNCAxNDNRMjQ2IDE2NiAyMzUgMTgwTDIxNCAxNzdMMjE3IDIxN1ExNjggMjMzIDEwOCAyMTlMMTEzIDE4OVoiLz4KICA8cGF0aCBkPSJNMTA4IDE2NVExNzAgMTgwIDIzOSAxNTdNMTE1IDE4OFExNjIgMTk5IDIxNSAxODVNMTExIDIwOFExNjUgMjIxIDIxNiAyMDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjJjZiIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0xMjkgMTQwUTExMCAxNjAgMTE5IDIxNk0yMDEgMTM5UTIxNiAxNDkgMjE1IDE4NSIgc3Ryb2tlPSIjMGI4YjdiIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBmaWxsPSJub25lIiBkPSJNMTI0IDE0NFExMTIgMTY4IDExNyAxODdNMjA1IDE0NlEyMTMgMTU2IDIxMyAxNzIiIHN0cm9rZT0iIzU0ZDdiNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBmaWxsPSIjZmZmNGQyIiBkPSJNMTM3IDEzOFExNjMgMTg5IDE5MyAxMzhaIi8+CiAgPHBhdGggZmlsbD0idXJsKCN0b2Qtc2tpbikiIGQ9Ik05NyAxODBRNzkgMjAyIDEwMSAyMTRRMTIwIDIyMyAxMzUgMTk2UTE0OSAxODMgMTM5IDE3NlExMzMgMTcxIDEyOCAxNzdRMTI5IDE2NCAxMjEgMTY3UTExMCAxNjggMTExIDE4NVoiLz4KICA8cGF0aCBkPSJNMTE2IDE4MkwxMjQgMTg1TTExNSAxOTBMMTIyIDE5MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5YTcwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKC01IDE2NSA4MykiPgogICAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iOTIiIHI9IjE1LjUiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxjaXJjbGUgY3g9IjIzMCIgY3k9IjkyIiByPSIxNS41IiBmaWxsPSIjZmZiZDkyIi8+CiAgICA8cGF0aCBkPSJNOTQgOTVROTUgODQgMTAzIDkxTTIzNiA5NVEyMzUgODQgMjI3IDkxIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNzhjNjgiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI3RvZC1za2luKSIgZD0iTTEwMCA4MEMxMDAgMzkgMTMwIDIxIDE2NSAyMVMyMzAgMzkgMjMwIDgwQzIzMCA5MiAyMzYgMTAyIDIyOCAxMTlDMjEwIDE1OCAxMjEgMTU4IDEwMiAxMTlDOTQgMTAyIDEwMCA5MiAxMDAgODBaIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI3RvZC1oYWlyKSIgZD0iTTEwMSA5NVE5MyA4NyA5NCA3OEM4MyA2OSA4NiA1MiA5NCA0N0M5MSAyOSAxMTMgMTcgMTI1IDIxUTE0MiAxIDE2OCAxMFExOTIgMSAyMDcgMjNDMjI0IDIxIDIzNiAzOCAyMzMgNTBDMjQ2IDYzIDIzNyA3OSAyMzAgOTRRMjIzIDkxIDIyMiA3M1EyMDcgNjkgMjA4IDUxUTE5NiA2MiAxODIgNTNDMTczIDY4IDE0MiA2NSAxNDMgNDdRMTM0IDU3IDEyMSA1MlExMjEgNjggMTA5IDc0WiIvPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPHBhdGggZD0iTTExMiA0MFExMjAgMzIgMTMwIDM1TTE0MiAyN1ExNTMgMTggMTY0IDIzIiBzdHJva2U9IiM0NzY3NmEiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgICA8cGF0aCBkPSJNMTI0IDcyUTEzMSA2NiAxMzkgNjlNMTkxIDY5UTE5OSA2NiAyMDYgNzIiIHN0cm9rZT0iIzc5NDMzOCIgc3Ryb2tlLXdpZHRoPSIzLjciLz4KICAgICAgPHBhdGggZD0iTTE2MSA5OVExNjUgMTAzIDE2OSA5OSIgc3Ryb2tlPSIjZWE5NTY5IiBzdHJva2Utd2lkdGg9IjMuNCIvPgogICAgPC9nPgogICAgPGcgZmlsbD0iIzQ5MzEyZCI+PGVsbGlwc2UgY3g9IjEzNiIgY3k9Ijg5IiByeD0iNi44IiByeT0iOSIvPjxlbGxpcHNlIGN4PSIxOTQiIGN5PSI4OSIgcng9IjYuOCIgcnk9IjkiLz48L2c+CiAgICA8ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIxMzQiIGN5PSI4NiIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMTkyIiBjeT0iODYiIHI9IjIuNSIvPjwvZz4KICAgIDxnIGZpbGw9InVybCgjdG9kLWJsdXNoKSI+PGVsbGlwc2UgY3g9IjExOSIgY3k9IjEwNiIgcng9IjIxIiByeT0iMTYiLz48ZWxsaXBzZSBjeD0iMjExIiBjeT0iMTA2IiByeD0iMjEiIHJ5PSIxNiIvPjwvZz4KICAgIDxwYXRoIGZpbGw9IiM3OTM4MzAiIGQ9Ik0xNDUgMTA5UTE2NSAxMTIgMTg1IDEwOUMxODQgMTM2IDE0NiAxMzYgMTQ1IDEwOVoiLz4KICAgIDxwYXRoIGZpbGw9IiNmZjdhNmUiIGQ9Ik0xNTIgMTI1UTE2NSAxMTQgMTc4IDEyNVExNjUgMTM1IDE1MiAxMjUiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNTUgMTEwSDE3NVYxMTRRMTY1IDExNyAxNTUgMTE0WiIvPgogIDwvZz4KPC9zdmc+Cg==","duck":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImR1Yy10aXRsZSI+CiAgPHRpdGxlIGlkPSJkdWMtdGl0bGUiPuezu+edgOiWhOiNt+e7v+Wwj+aWueW3vueahOWwj+m7hOm4reato+ecqOecvOedm++8jOaKrOi1t+e/heiGgOWQkeS9oOmXruWlvTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImR1Yy1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImR1Yy1ibHVzaCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjg4NzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkxNzMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZHVjLWhhaXIiIHgxPSIuMiIgeDI9Ii42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNjRjNTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTJmMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImR1Yy1zdW4iIHgyPSIuMTUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZHVjLW1pbnQiIHgxPSIuMiIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNTBkMmFmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxYWIzOTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTg0NzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cGF0aCBpZD0iZHVjLXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgPC9kZWZzPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJkdWMtZ29sZCIgY3g9Ii40MiIgY3k9Ii4zMiIgcj0iLjY1Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjJhMCIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNmZmRmNjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmJjMzkiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxlbGxpcHNlIGN4PSIxODEiIGN5PSIyOTAiIHJ4PSIxMTAiIHJ5PSIxNSIgZmlsbD0iIzE2ODg3NCIgb3BhY2l0eT0iLjEzIi8+CiAgPHBhdGggZmlsbD0iI2ZmOTI0YSIgZD0iTTEzMiAyNTVRMTI2IDI2OSAxMDggMjc5UTk5IDI4NCAxMDYgMjkwUTExNiAyOTggMTUzIDI5MEwxNjYgMjYzWk0yMTkgMjU1UTIyNiAyNjkgMjQ0IDI3OVEyNTMgMjg0IDI0NiAyOTBRMjM2IDI5OCAxOTkgMjkwTDE4NiAyNjNaIi8+CiAgPHBhdGggZmlsbD0idXJsKCNkdWMtc3VuKSIgZD0iTTIxMCAxODFRMjM1IDE4MCAyNTIgMTU4QzI3NSAxMzAgMjgyIDExOCAzMDQgMTEyQzMxNyAxMDkgMzIwIDEyMyAzMDYgMTM2QzMyNSAxMjkgMzM1IDE1MiAzMDggMTY2QzMyNSAxNjggMzEzIDE5MCAyOTAgMjAyUTI2MiAyMTUgMjI2IDIwOFoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2R1Yy1nb2xkKSIgZD0iTTEwOCAxNzZDNzUgMjE1IDgzIDI4MSAxNjcgMjg0QzIzMCAyODYgMjc0IDI1MyAyNjYgMjE1UTI2MiAxODkgMjI0IDE2M1oiLz4KICA8cGF0aCBmaWxsPSIjZmZmNWJjIiBkPSJNMTIxIDI2NEMxMDcgMjI2IDEzMiAxOTEgMTc1IDE5NUMyMjQgMTk1IDI0NSAyMzMgMjIyIDI2NkMyMDEgMjkwIDE0MyAyODYgMTIxIDI2NFoiLz4KICA8cGF0aCBmaWxsPSIjZTk5ZTI1IiBkPSJNMTIyIDIxOVE5OCAyNjAgNjYgMjUwQzMzIDI0MCA3MiAxOTEgMTAxIDE4NFoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2R1Yy1zdW4pIiBkPSJNMTE5IDIwNkMxMDcgMjQ2IDc1IDI2MSA3MyAyNDJDNTQgMjUzIDQ1IDIzOCA1OSAyMjVRNDIgMjI0IDU3IDIwNVE4MCAxNzYgMTAxIDE4MFoiLz4KICA8cGF0aCBmaWxsPSIjMGE4ODc4IiBkPSJNMjEyIDE4MFEyNDYgMTY1IDI4MCAyMDBRMjU1IDIxOCAyMTYgMjAyUTI1NCAyMTQgMjQyIDI1M1EyMTYgMjM4IDIwNSAyMDNaIi8+CiAgPHBhdGggZmlsbD0idXJsKCNkdWMtbWludCkiIGQ9Ik0xMDMgMTYzUTE3NSAxOTYgMjM5IDE2NEMyNTggMTc5IDI0MSAyMDAgMjA1IDIwNlExNzcgMjE1IDE2NSAyMzJRMTQyIDIxNSAxMTUgMjA1UTkxIDE5NSAxMDMgMTYzWiIvPgogIDxwYXRoIGQ9Ik0xMTIgMTg5UTE0NCAyMDYgMTY1IDIyMlExODEgMjA3IDIyNCAxOTQiIHN0cm9rZT0iI2EwZjZkNiIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2R1Yy1nb2xkKSIgZD0iTTc4IDExOUM3OCA2OSAxMTIgNDAgMTUxIDM1QzEzMCA2IDE1OSAzIDE3NCAyNkMxNzgtNSAyMTUgMyAxOTQgMzRDMjQ0IDQzIDI2OSA3MSAyNjkgMTIxQzI2OSAxNjUgMjE3IDE5MCAxNzMgMTkwQzExOSAxOTAgNzggMTYzIDc4IDExOVoiLz4KICA8cGF0aCBmaWxsPSJub25lIiBkPSJNMTExIDc0UTEyMCA2MiAxMzYgNjAiIHN0cm9rZT0iI2ZmZjRhZSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNSAxNzEgMTE4KSI+CiAgICA8ZWxsaXBzZSBjeD0iMTA5IiBjeT0iMTI4IiByeD0iMzAiIHJ5PSIyMSIgZmlsbD0idXJsKCNkdWMtYmx1c2gpIi8+CiAgICA8ZWxsaXBzZSBjeD0iMjMzIiBjeT0iMTI4IiByeD0iMzAiIHJ5PSIyMSIgZmlsbD0idXJsKCNkdWMtYmx1c2gpIi8+CiAgICA8ZWxsaXBzZSBjeD0iMTI2IiBjeT0iMTA1IiByeD0iMTAuNSIgcnk9IjE0IiBmaWxsPSIjNDkzMTJkIi8+CiAgICA8Y2lyY2xlIGN4PSIxMjMiIGN5PSIxMDAiIHI9IjQiIGZpbGw9IiNmZmYiLz4KICAgIDxwYXRoIGQ9Ik0yMDIgMTA2UTIxNSA4OSAyMjkgMTA1IiBzdHJva2U9IiM0OTMxMmQiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBmaWxsPSIjZGY2OTM1IiBkPSJNMTM2IDEzMFExNDUgMTY1IDE3MSAxNjRRMTk2IDE2NSAyMDYgMTMwWiIvPgogICAgPHBhdGggZmlsbD0iI2ZmOTQ2NCIgZD0iTTE0OCAxNDdRMTcxIDEzNiAxOTQgMTQ3UTE3MSAxNzAgMTQ4IDE0N1oiLz4KICAgIDxwYXRoIGZpbGw9IiNmZjhlM2IiIGQ9Ik0xNDEgMTIwUTE3MSA5OCAyMDAgMTIwQzIzMiAxMzAgMjA5IDE0MyAxNzEgMTQ0QzEzMyAxNDMgMTEwIDEzMSAxNDEgMTIwWiIvPgogICAgPHBhdGggZD0iTTE1NCAxMjNRMTYzIDExNyAxNzMgMTE4IiBzdHJva2U9IiNmZmJkNjgiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPC9nPgogIDx1c2UgaHJlZj0iI2R1Yy1zcGFyayIgeD0iNTEiIHk9IjEyNCIgZmlsbD0iIzQwYzJhMyIvPgogIDx1c2UgaHJlZj0iI2R1Yy1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkxIDI0Nikgc2NhbGUoLjgpIiBmaWxsPSIjZmZiZTU1Ii8+CiAgPHBhdGggZmlsbD0iI2ZmOTY3NSIgZD0iTTI4NCA1N0MyOTMgMzEgMzI2IDU1IDI3OSA4M0MyNDEgNDUgMjc2IDMxIDI4NCA1N1oiLz4KICA8cGF0aCBkPSJNMjk0IDk4TDI5MyA5MU0zMTggMTAyTDMyNyA5MyIgc3Ryb2tlPSIjMTU5Nzg1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K"};
+;
+function renderPlan(root, api) {
+  const {model, profile, showVaccine, applyPlan, art} = api
+  const {presets, groups} = model
+  let draft = {...profile.opts}, costs = {...profile.costs}
+  const combo = groups.find(g => g.key === 'combo')
+  const counts = s => `${s.shots} 针 · ${s.oral} 次口服`
+  const price = s => `${s.needPrice ? '小计 ' : ''}¥${s.total}`
+  const el = name => root.querySelector('.p-' + name)
+  const detail = (key, text) => `<button type="button" class="p-link" data-info="${key}">${text} ›</button>`
+  const comboNotes = {
+    basic: '百白破与脊灰分开接种，Hib 可另选。',
+    quad: '四联合并百白破与 Hib，脊灰另接种。',
+    penta: '五联合并百白破、脊灰与 Hib。'
+  }
+  function optionSet(key, value) {
+    const next = {...draft, [key]: value}
+    if (next.combo !== 'basic') next.hib = false
+    return next
+  }
+
+  root.classList.add('plans')
+  root.innerHTML = `
+    <div class="p-head"><h2>选一套参考方案</h2><span class="p-muted">日历 · ${model.title(profile.opts)}</span></div>
+    <p class="p-muted">比较 0–3 岁的针数和自费预算，再按需调整。点击应用才会更新日历。</p>
+    <div class="p-presets" role="group" aria-label="参考方案">
+      ${presets.map((p, i) => `<button type="button" data-preset="${i}">
+        <b>${p.title}</b><span class="p-muted"></span><strong></strong>
+        <img alt="" src="${art(p.icon)}">
+      </button>`).join('')}
+    </div>
+    <div class="p-explain"></div>
+    <p class="p-muted">组合只供比较。示例价来自广州兴华街社卫中心 2024 年 3 月公示，含服务费。可在下方改成深圳门诊实价。</p>
+
+    <h2>常规、四联还是五联？</h2>
+    <p class="p-muted">保留其他选择，比较三种搭配的全程用量和预算。</p>
+    <div class="p-box">
+      <div class="p-choices" role="group" aria-label="百白破与脊灰搭配">
+        ${combo.values.map((value, i) => `<button type="button" data-group="combo" data-n="${i}">
+          <b>${combo.labels[i]}</b><span class="p-muted"></span><strong></strong>
+        </button>`).join('')}
+      </div>
+      <p class="p-combo-note"></p>
+      <div class="p-more">${detail('quad', '四联详解')}${detail('penta', '五联详解')}</div>
+      <div class="p-hib"></div>
+    </div>
+    <h2>其他疫苗自己选</h2>
+    <div class="p-box p-options"></div>
+    <div class="p-head"><h2>自费明细</h2><strong class="p-total"></strong></div>
+    <p class="p-muted">全程估算包含已接种的剂次。可填写每剂含服务费的总价，清空恢复示例价。</p>
+    <div class="p-box p-fees"></div>
+    <details class="p-box p-preview">
+      <summary>预览接种时间表</summary>
+      <div class="p-rows"></div>
+    </details>
+    <div class="p-notes p-muted"></div>
+    <p class="p-warning" hidden></p>
+    <div class="p-dock">
+      <div class="p-result" aria-live="polite" aria-atomic="true"></div>
+      <button type="button" class="p-apply"></button>
+    </div>`
+
+  for (const g of groups) {
+    if (g.key === 'combo') continue
+    el(g.key === 'hib' ? 'hib' : 'options').insertAdjacentHTML('beforeend', `
+      <div class="p-field" role="group" aria-label="${g.name}">
+        <div class="p-head"><b>${g.name}</b>${detail(g.link, '了解')}</div>
+        <div class="p-switch">${g.labels.map((label, i) =>
+          `<button type="button" data-group="${g.key}" data-n="${i}">${label}</button>`
+        ).join('')}</div>
+      </div>`)
+  }
+
+  function update(editing = false) {
+    const s = model.snapshot({...profile, opts: draft, costs})
+    const dirty = groups.some(g => draft[g.key] !== profile.opts[g.key]) ||
+      Object.keys({...profile.costs, ...costs}).some(k => profile.costs[k] !== costs[k])
+    const current = presets.find(p => p.title === s.scheme)
+    function compare(button, options, selected) {
+      const trial = model.summarize(options, costs)
+      button.setAttribute('aria-pressed', selected)
+      button.querySelector('span').textContent = counts(trial)
+      button.querySelector('strong').textContent = price(trial)
+    }
+    root.querySelectorAll('[data-preset]').forEach((button, i) => {
+      compare(button, presets[i].options, current === presets[i])
+    })
+    root.querySelectorAll('[data-group="combo"]').forEach((button, i) => {
+      const value = combo.values[i]
+      compare(button, optionSet('combo', value), value === draft.combo)
+    })
+    if (!editing) {
+      el('explain').innerHTML = current ? `<b>${current.why}</b><p>${current.limit}</p>` :
+        '<b>我的搭配</b><p>正在按你的选择试算。点上方任一方案可重新搭配。</p>'
+      el('combo-note').textContent = comboNotes[draft.combo]
+      el('hib').hidden = draft.combo !== 'basic'
+      root.querySelectorAll('.p-switch button').forEach(button => {
+        const {group, n} = button.dataset
+        const field = groups.find(g => g.key === group)
+        button.setAttribute('aria-pressed', draft[group] === field.values[n])
+      })
+      el('fees').innerHTML = s.charges.map(c => `
+        <div class="p-fee">
+          <div><b>${c.title}</b><p class="p-muted">${c.maker} · 示例 ¥${c.amount ?? '待填'}/剂</p></div>
+          <div class="p-calc">¥<input type="text" inputmode="decimal" autocomplete="off"
+            aria-label="${c.title}每剂含费价格（元）" data-price="${c.key}"
+            value="${c.edited ? Number(c.price) : ''}" placeholder="${c.amount ?? '待填'}">
+            × ${c.count} 剂<strong></strong></div>
+      </div>`).join('') || '<p class="p-muted">当前组合无自费剂次。深圳水痘免费接种资格请向社康确认。</p>'
+      el('rows').innerHTML = s.rows.map(r => `
+        <div><span>${r.age}</span><span>${r.name}${r.needsReview ? '<small>先核对记录和间隔</small>' : ''}</span>
+        <span>第 ${r.dose} 剂</span></div>`).join('')
+      el('notes').innerHTML = s.notes.map(n => `<p>${n}</p>`).join('')
+      el('warning').hidden = !s.orphan.length
+      el('warning').textContent = `${s.orphan.length} 条旧记录将单独保留，不自动计入新方案。换苗前请带接种证到社康核对。`
+    }
+    root.querySelectorAll('.p-calc strong').forEach((cell, i) => {
+      const c = s.charges[i]
+      cell.textContent = c.price == null ? '待填' : '¥' + c.subtotal
+    })
+    el('total').textContent = price(s)
+    el('result').innerHTML = `<span class="p-muted">${counts(s)}</span><div>${s.scheme} <strong>${price(s)}</strong></div>`
+    el('apply').textContent = dirty ? '应用到日历' : '查看日历'
+  }
+
+  root.oninput = event => {
+    const input = event.target
+    if (!input.matches('[data-price]')) return
+    const value = input.value.trim(), key = input.dataset.price
+    if (value && !/^\d{1,5}(\.\d{0,2})?$/.test(value)) {
+      input.setCustomValidity('请填非负金额，最多五位整数、两位小数。')
+      input.reportValidity()
+      return
+    }
+    input.setCustomValidity('')
+    if (value) costs[key] = Number(value)
+    else delete costs[key]
+    update(true)
+  }
+  root.onclick = event => {
+    const button = event.target.closest('button')
+    if (!button) return
+    const {info, preset, group, n} = button.dataset
+    if (info) return showVaccine(info)
+    const invalid = root.querySelector('input:invalid')
+    if (invalid) return invalid.reportValidity()
+    if (preset != null) draft = {...presets[preset].options}
+    else if (group) draft = optionSet(group, groups.find(g => g.key === group).values[n])
+    else if (button === el('apply')) return applyPlan({...draft}, {...costs})
+    else return
+    update()
+  }
+  update()
 }
-let mode=0;
-const aliases={hb:'乙型肝炎',bcg:'结核',men:'ACWY ACYW135 四价流脑',ev:'手足口 EV-71',pcv:'十三价 肺炎球菌',dtp:'百日咳 白喉 破伤风',rota:'五轮 五价轮状 5价轮状 腹泻',quad:'四联 4联',penta:'五联 5联',polio:'小儿麻痹症',hib:'b型流感嗜血杆菌'};
-function row(id,desc='',i='vial'){
-return '<button class="row" data-vax="'+id+'"><span class="badge">'+icon(id==='rota'?'drop':i,22)+'</span><span class="label"><strong>'+VAX[id].name+'</strong>'+(desc?'<small>'+desc+'</small>':'')+'</span><span class="arrow">'+icon('next',18)+'</span></button>';
+
+;
+async function makeSheet(snapshot, art, withDetails = false) {
+  const rows = snapshot && snapshot.rows
+  if (!Array.isArray(rows) || !rows.length) throw new Error('请先选择接种方案')
+  const details = withDetails === true
+  const illustration = await new Promise(resolve => {
+    const timer = setTimeout(() => resolve(null), 2000)
+    const finish = img => { clearTimeout(timer); resolve(img) }
+    try {
+      const src = art('sitter')
+      if (!/^data:image\//i.test(src)) return finish(null)
+      const img = new Image()
+      img.onload = () => finish(img)
+      img.onerror = () => finish(null)
+      img.src = src
+    } catch { finish(null) }
+  })
+
+  // 长图按实际剂数定高，限制输出像素，避免手机浏览器创建过大的画布。
+  const width = 1080, top = 306, head = 78, line = details ? 98 : 86
+  const bottom = top + head + rows.length * line
+  const height = bottom + (details ? 224 : 174)
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(width * Math.min(1, 4096 / height))
+  canvas.height = Math.min(height, 4096)
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('当前浏览器暂不支持生成长图')
+  ctx.scale(canvas.width / width, canvas.height / height)
+  ctx.textBaseline = 'middle'
+  ctx.lineCap = 'round'
+  const ink = '#173f38', green = '#107864', muted = '#486961', orange = '#ffbc55'
+  function text(value, x, y, size, color, maxWidth, bold = false, align = 'left') {
+    ctx.font = (bold ? 'bold ' : '') + size + 'px "PingFang SC","Microsoft YaHei",sans-serif'
+    ctx.textAlign = align
+    ctx.fillStyle = color
+    ctx.fillText(value, x, y, maxWidth)
+  }
+  function rect(x, y, w, h, color, r = 0) {
+    ctx.fillStyle = color
+    if (!r) return ctx.fillRect(x, y, w, h)
+    ctx.beginPath()
+    ctx.moveTo(x + r, y)
+    ctx.arcTo(x + w, y, x + w, y + h, r)
+    ctx.arcTo(x + w, y + h, x, y + h, r)
+    ctx.arcTo(x, y + h, x, y, r)
+    ctx.arcTo(x, y, x + w, y, r)
+    ctx.fill()
+  }
+
+  rect(0, 0, width, height, '#f1f8ef')
+  rect(56, 40, 201, 58, '#ffe3a3', 29)
+  text('深圳 · 0–3 岁', 157, 70, 30, ink, 172, true, 'center')
+  text('宝宝疫苗', 54, 161, 76, ink, 304, true)
+  text('接种计划', 358, 161, 76, green, 304, true)
+  ctx.beginPath()
+  ctx.moveTo(369, 211)
+  ctx.quadraticCurveTo(486, 191, 647, 204)
+  ctx.strokeStyle = orange
+  ctx.lineWidth = 10
+  ctx.stroke()
+  text(snapshot.scheme || '我的搭配', 60, 257, 40, green, 300, true)
+  if (details) {
+    const done = rows.filter(row => row.done).length
+    text('已登记 ' + done + ' / ' + rows.length + ' 剂', 275, 257, 34, ink, 388)
+  }
+  if (illustration) {
+    const scale = Math.min(340 / illustration.width, 288 / illustration.height)
+    const w = illustration.width * scale, h = illustration.height * scale
+    ctx.drawImage(illustration, 877 - w / 2, top - h, w, h)
+  }
+
+  rect(32, top, 1016, bottom - top + 15, '#fff', 30)
+  rect(32, top, 1016, head, green, 30)
+  rect(32, top + head / 2, 1016, head / 2, green)
+  const cy = top + head / 2, doseX = details ? 720 : 783, endX = details ? 915 : 949
+  text('参考年龄', 64, cy, 32, '#fff', 150, true)
+  text('疫苗名称', 240, cy, 32, '#fff', 350, true)
+  text(details ? '剂次与方式' : '剂次', doseX, cy, 31, '#fff', 155, true, 'center')
+  text(details ? '家庭登记' : '方式', endX, cy, 32, '#fff', 180, true, 'center')
+
+  let shaded = false
+  rows.forEach((row, i) => {
+    const y = top + head + line * i, mid = y + line / 2
+    const sameAge = i > 0 && row.age === rows[i - 1].age
+    if (i && !sameAge) shaded = !shaded
+    if (shaded) rect(32, y, 1016, line, '#edf8f4')
+    if (i) rect(sameAge ? 240 : 56, y, sameAge ? 784 : 968, 2, '#d7ebe2')
+    if (!sameAge) text(row.age, 64, mid, 36, green, 155, true)
+    text(row.name, 240, mid, details ? 36 : 38, ink, details ? 399 : 450, true)
+    text('第 ' + row.dose + ' 剂', doseX, details ? mid - 18 : mid, 34, ink, 145, false, 'center')
+    const oral = row.route === '口服'
+    if (oral && !details) rect(endX - 59, mid - 26, 118, 52, '#fff0cd', 26)
+    text(row.route, details ? doseX : endX, details ? mid + 21 : mid,
+      details ? 30 : 34, oral ? '#8b4c05' : muted, 120, oral, 'center')
+    // 仅明确选择时使用登记状态和实种日期。参考日期可能直接等于生日。
+    if (!details) return
+    if (row.done) {
+      text('已登记', endX, row.actual ? mid - 19 : mid, 32, green, 210, true, 'center')
+      if (row.actual) text(row.actual, endX, mid + 20, 31, ink, 210, false, 'center')
+    } else {
+      text(row.needsReview ? '先核对' : '未登记', endX, mid, 32,
+        row.needsReview ? '#8b4c05' : muted, 210, row.needsReview, 'center')
+    }
+  })
+  rect(57, bottom + 56, 10, 35, orange, 5)
+  text('换苗或补种前，请带接种证到社康核对剂次和间隔。', 87, bottom + 74, 35, ink, 940, true)
+  text('按常规程序举例，同月可分次安排，具体以接种门诊为准。', 57, bottom + 126, 32, muted, 966)
+  if (details) text('未登记不等于未接种。图中日期为家庭记录，请核对接种证。', 57, bottom + 175, 32, muted, 966)
+  const url = canvas.toDataURL('image/png')
+  canvas.width = canvas.height = 0
+  if (!url.startsWith('data:image/png')) throw new Error('长图生成失败，请稍后重试')
+  return url
 }
-function group(items,opt){
-const empty=opt?'这个节点没有单列的自费项目。满 1 个月时，可以提前了解口服五价轮状疫苗的时间。':'满 1 岁当月通常没有新增免费常规剂次。之前有推迟接种的，请和社康核对。';
-return '<div class="panel"><div class="group-head '+(opt?'opt':'')+'">'+icon(opt?'spark':'shield')+(opt?'自费可选 · 按需了解':'免费常规接种')+'</div>'+(items.length?items.map(([id,desc])=>row(id,desc,desc.includes('口服')?'drop':'vial')).join(''):'<p class="help">'+empty+'</p>')+'</div>';
+
+;
+const $=q=>document.querySelector(q), art=name=>artMap[name]
+const M=model, storeKey='sz-vax-guide:home:v2', shareURL='https://iceoyb.github.io/sz-vax-guide/?v=2'
+const water={url:'https://wjw.sz.gov.cn/wzx/content/post_10449821.html',source:'深圳市卫健委 · 适龄儿童水痘免费项目'}
+const gd={url:'https://cdcp.gd.gov.cn/zwgk/tzgg/content/post_4921212.html',source:'广东省疾控中心 · 非免疫规划疫苗接种方案（2026 年版）'}
+vaccines.var.note='深圳有适龄儿童免费接种项目，请向社康确认资格和供应。满 4 岁再核对第 2 剂。'
+Object.assign(vaccines.var,water)
+vaccines.hb.note='如妈妈乙肝表面抗原阳性或情况不明，分娩时就告诉产科医生，宝宝应在出生后 12 小时内尽早接种首剂，由医生安排母婴阻断。'
+const sources=[water,gd,...engine.planSources.map(o=>({source:o.title,url:o.url})),...careSources,priceSource]
+const heading=['接种日历','选方案','疫苗百科','接种本'], glyph=['calendar','compare','book','pin']
+const range=[[0,5],[6,11],[12,23],[24,36]]
+const popup=$('#popup'), content=$('#content'), mask=$('#mask')
+const valid=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&M.at(d)===d&&d<=M.today()
+const review=r=>r.past||r.needsReview
+const action=(a,t,c='link')=>`<button class="${c}" data-act="${a}">${t}</button>`
+const ref=r=>`<a class="ref" href="${r.url}" rel="noopener noreferrer" target="_blank">${r.source} ↗</a>`
+const doseName=r=>`${r.name} · 第 ${r.dose} 剂`
+const info=(key,label)=>`<button class="vlink" data-vax="${key}">${label} ${icon('next',16)}</button>`
+let tab=0,filter=0,group='全部',q='',timer,focusEl,onBack,epoch=0
+let profile=M.defaults(), saved=false
+// Only restore fields in this version's dose catalog. Raw stored text is never rendered.
+const catalog={}
+for(const g of M.groups) for(const value of g.values) {
+  const opts={...profile.opts,[g.key]:value}
+  for(const r of M.snapshot({...profile,opts}).rows)catalog[r.id]=r
 }
-function selectAge(index,info=''){
-document.querySelectorAll('[data-age]').forEach((el,j)=>el.setAttribute('aria-pressed',j===index));
-const [free,opt,tip]=schedule[index];
-const compare=[1,2,3,4,5,9].includes(index);
-$('#result').innerHTML='<div class="enter">'+(info?'<div class="hint">'+icon('calendar')+'<span>'+info+'</span></div>':'')+'<div class="eyebrow">'+(index===0?'出生时':index===9?'1 岁半 · 18 月龄':labels[index])+'<span></span></div><div class="cols">'+group(free,false)+group(opt,true)+'</div><div class="hint">'+icon('info',18)+'<span>'+tip+'</span></div>'+(compare?'<button class="next" data-tab="compare">'+icon('compare')+'对比常规、四联和五联'+icon('arrow')+'</button>':'')+'<div class="endline"><button class="link" '+(index<11?'data-age-next="'+(index+1)+'">下个节点 · '+labels[index+1]:'data-tab="library">查阅全部疫苗')+icon('arrow',18)+'</button></div></div>';
+function loadLocal(){
+  const raw=localStorage.getItem(storeKey)
+  if(!raw)return
+  const x=JSON.parse(raw), p=M.defaults()
+  if(!x||!valid(x.birth))throw Error()
+  p.birth=x.birth
+  for(const g of M.groups) if(g.values.includes(x.opts[g.key])) p.opts[g.key]=x.opts[g.key]
+  for(const k of Object.keys(prices)){
+    const n=x.costs[k]
+    if(Number.isFinite(n)&&n>=0&&n<=99999.99)p.costs[k]=n
+  }
+  for(const [id,r] of Object.entries(catalog)){
+    const d=x.records[id]?.date
+    if(valid(d)&&d>=p.birth)p.records[id]={name:r.name,dose:r.dose,key:r.key,date:d}
+  }
+  profile=p;saved=true
 }
-const combos=[
-['常规方案','百白破和脊灰分开接种',['百白破','脊灰'],'百白破在 2、4、6、18 月龄各 1 剂。脊灰在 2、3、4 月龄各 1 剂，之后 4 岁还有 1 剂。','免费常规方案不含 Hib。想增加这项防护，可以另外接种 Hib 疫苗。',['dtp','polio','hib']],
-['四联','四联把两种疫苗合在一起',['百白破','Hib'],VAX.quad.timing,'仍要单独接种脊灰疫苗。建议满 2 个月就和门诊商量，确认脊灰和百白破的接种时间。',['quad','polio']],
-['五联','这三种成分，合在一针里',['百白破','脊灰','Hib'],VAX.penta.timing,'对应的百白破、脊灰及 Hib 剂次不用重复接种。口服五价轮状病毒疫苗属于另一种疫苗。',['penta','rota']]
-];
-function doseRail(v){
-const doses=[[2,4,6,18],[3,4,5,18],[2,3,4,18]][v];
-const name=['百白破','四联','五联'][v];
-return '<div class="rail-label">'+name+'示例 · 数字为月龄</div><div class="rail">'+[2,3,4,5,6,18].map(age=>{
-const n=doses.indexOf(age);
-return '<span class="'+(n===3?'mark boost':n>=0?'mark':'')+'"><i>'+age+'</i>'+(n<0?'—':n===3?'加强':'第'+(n+1)+'剂')+'</span>';
-}).join('')+'</div>';
+function toast(s){
+  const el=$('#toast')
+  el.textContent=s;el.hidden=false; clearTimeout(timer)
+  timer=setTimeout(()=>el.hidden=true,2800)
 }
-function renderCombo(v){
-mode=v;
-document.querySelectorAll('[data-combo]').forEach((el,i)=>el.setAttribute('aria-pressed',v===i));
-const [name,title,pills,timing,note,ids]=combos[v];
-$('#combo').innerHTML='<div class="cols enter"><div class="panel"><div class="diagram"><p>'+(v?'自费联合疫苗':'免费常规接种')+'</p><h3>'+title+'</h3><div class="pills">'+pills.map(x=>'<b>'+x+'</b>').join(v?'<span style="align-self:center">＋</span>':'')+'</div><p>'+(v?'百白破预防三种病，Hib 指 b 型流感嗜血杆菌。':'脊灰也叫小儿麻痹症，百白破预防三种病。')+'</p></div><div class="pad"><p><b>常见时间</b><br>'+timing+'</p><p><b>还要单独打吗？</b><br>'+note+'</p></div></div><div class="panel"><div class="group-head">'+icon('book')+'点开看详细说明</div>'+ids.map(id=>row(id,VAX[id].protect)).join('')+'</div></div><div class="hint">'+icon('info',18)+'<span>三种方案按需选一种。中途换苗、接种延迟或产品不同，请先让社康核对已有剂次。</span></div>';
-$('#combo .pad').insertAdjacentHTML('afterbegin',doseRail(v));
+try{loadLocal()}catch{toast('未能读取本机资料，当前仅临时使用。')}
+let month=Math.min(M.age(profile.birth),36)
+function save(p,remember=saved){
+  try{
+    if(remember)localStorage.setItem(storeKey,JSON.stringify(p))
+    else if(saved)localStorage.removeItem(storeKey)
+  }catch{toast('浏览器限制了存储，请检查设置后重试。');return false}
+  profile=p;saved=remember
+  return true
 }
-function search(){
-const term=$('#query').value.toLowerCase().replace(/\s/g,'');
-const ids=Object.keys(VAX).filter(id=>[VAX[id].name,VAX[id].protect,aliases[id]||''].join(' ').toLowerCase().replace(/\s/g,'').includes(term));
-$('#list').innerHTML=ids.map(id=>row(id,VAX[id].protect,'book')).join('')||'<div class="panel pad">没有找到匹配项。可以试试“肺炎”或“轮状”。<button class="link" id="clear">查看全部 16 类疫苗</button></div>';
+function dialog(title,html,back){
+  epoch++;onBack=back
+  $('#back').hidden=!back
+  $('#popupTitle').textContent=title;content.innerHTML=html
+  if(!popup.hasAttribute('open')){
+    focusEl=document.activeElement
+    document.body.classList.add('locked')
+    if(popup.showModal)popup.showModal()
+    else{mask.hidden=false;popup.setAttribute('open','')}
+  }
+  content.scrollTop=0
+  $('#close').focus({preventScroll:true})
 }
-function showTab(tab){
-tabs.forEach(([id])=>$('#'+id).hidden=id!==tab);
-document.querySelectorAll('.tabs button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.tab===tab));
-if(tab==='compare')renderCombo(mode);
-if(tab==='library')search();
-if($('nav').getBoundingClientRect().top<=0)$('main').scrollIntoView({block:'start'});
+function closeDialog(){
+  epoch++
+  if(popup.close)popup.close()
+  popup.removeAttribute('open');mask.hidden=true;content.innerHTML=''
+  document.body.classList.remove('locked')
+  if(focusEl?.isConnected)focusEl.focus({preventScroll:true})
+  focusEl=null;onBack=null
 }
-function pop(title,html){
-$('#modalTitle').textContent=title;$('#inside').innerHTML=html;
-modal.showModal();modal.scrollTop=0;
+popup.addEventListener('cancel',e=>{e.preventDefault();closeDialog()})
+$('#close').innerHTML=icon('x');$('#close').onclick=mask.onclick=closeDialog
+$('#back').innerHTML=icon('next',19);$('#back').onclick=()=>onBack?.()
+function error(s){$('#error').textContent=s}
+const legal=`<p>生日用来算月龄和参考日，疫苗名称、剂次及实种日期用来核对进度。接种记录属于儿童敏感信息，请只由监护人填写。</p>
+  <p>默认只在本页临时使用。可选保存在当前浏览器，使用同一浏览器的人可能看到。不会上传填写内容，也不会同步至小程序或其他手机。清理浏览器数据会丢失记录。</p>
+  <p>在「接种本」可修改记录或清除全部资料。已保存的图片、日历事项需另行删除。只按月龄浏览，无需填写。</p>`
+function birth(after){
+  dialog(profile.birth?'修改出生日期':'按生日排日历',`<form id="birthForm" autocomplete="off">
+    ${legal}
+    <label class="check"><input type="checkbox" id="agree" required>我是宝宝的监护人，同意按上述方式处理宝宝的出生日期与接种信息。</label>
+    <fieldset disabled id="fields"><label>出生日期<input required type="date" min="2000-01-01" max="${M.today()}" id="day" value="${profile.birth}"></label>
+    <label class="check"><input id="keep" type="checkbox" ${saved?'checked':''}>在本机记住资料，方便下次继续</label>
+    <small>一个浏览器记录一个宝宝。修改生日不会调整实际接种日。取消记住并保存后会删除浏览器里的副本。</small>
+    <p id="error" role="alert"></p><button class="primary wide">确认并查看</button></fieldset></form>`)
+  $('#agree').onchange=e=>$('#fields').disabled=!e.target.checked
+  $('#birthForm').onsubmit=e=>{
+    e.preventDefault()
+    if(!$('#agree').checked)return
+    const b=$('#day').value
+    if(!valid(b)||b<'2000-01-01')return error('请填写有效的出生日期。')
+    if(Object.values(profile.records).some(r=>r.date<b))return error('已有接种记录早于这个生日，请先核对。')
+    if(!save({...profile,birth:b},$('#keep').checked))return error('无法保存，请检查浏览器的存储权限。')
+    closeDialog();month=Math.min(36,M.age(b));go(0)
+    if(after)after()
+    else toast(saved?'已保存在当前浏览器':'本次临时使用，刷新后会清除')
+  }
 }
-function source(url,label){return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'}
-function detail(id){
-const v=VAX[id];
-pop(v.name,'<h3>预防什么？</h3><p>'+v.protect+'</p><h3>什么时候接种？</h3><p>'+v.timing+'</p><div class="note"><strong>爸妈请留意</strong>'+v.note+'</div>'+source(v.url,v.source));
+function go(i){
+  tab=i;filter=0
+  render()
+  if(window.scrollY>0)window.scrollTo(0,0)
 }
-function birth(){
-const now=new Date();
-const today=[now.getFullYear(),('0'+(now.getMonth()+1)).slice(-2),('0'+now.getDate()).slice(-2)].join('-');
-pop('按生日查月龄','<form id="birthday" autocomplete="off"><label for="birthdayInput">宝宝的出生日期</label><input type="date" id="birthdayInput" autocomplete="off" max="'+today+'" required><p class="sub">日期只用于本次计算，不上传、不保存。按年龄定位常规节点，不判断宝宝是否漏种。</p><p id="error" role="alert"></p><button class="save" type="submit">查看对应阶段</button></form>');
-$('#birthday').onsubmit=e=>{
-e.preventDefault();
-const [y,m,d]=$('#birthdayInput').value.split('-').map(Number);
-const delta=(now.getFullYear()-y)*12+now.getMonth()+1-m;
-const passed=now.getDate()>=Math.min(d,new Date(now.getFullYear(),now.getMonth()+1,0).getDate());
-const full=delta-(passed?0:1);
-if(full<0||full>36){$('#error').textContent='这份手册适用于出生至满 36 个月的宝宝。';return}
-const ix=months.filter(n=>n<=full).length-1;
-const weeks=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(y,m-1,d))/604800000);
-let msg=(full?'宝宝已满 '+full+' 个月。':'宝宝还未满月。')+(months[ix]!==full?'先回看 '+labels[ix]+' 的安排，下个节点是 '+labels[ix+1]+'。':'这里列出对应的常规安排。');
-if(full<=3)msg+='目前满 '+weeks+' 周，五价轮状首剂请按 6～12 周龄核对。';
-if(full===7)msg+='若上月已开始接种 EV71 或流感疫苗，记得核对第 2 剂的预约日期。';
-if(full===5)msg+='若选择四联，记得核对接种证上的下一剂日期。';
-modal.close();selectAge(ix,msg);jumpAge();
-};
+function render(){
+  const s=M.snapshot(profile)
+  $('#tabs').innerHTML=heading.map((h,i)=>`<button data-tab="${i}" aria-pressed="${tab===i}">${icon(glyph[i],19)}${h}</button>`).join('')
+  $('#heroArt').innerHTML=`<img src="${art([M.art(month),'duck','sitter','toddler'][tab])}" alt="">`
+  $('#intro').textContent=s.birth?(s.months>36?'已超过手册范围，可回看记录':s.months?'宝宝已满 '+s.months+' 个月':'宝宝还未满月'):'按月龄查时间，点疫苗看详情'
+  $('#birthCtl').innerHTML=action('birth',icon('calendar',17)+(s.birth?'修改生日':'按生日排日历'),'primary')
+  $('#main').innerHTML='<section id="view"></section>'
+  const root=$('#view')
+  if(tab===0)home(root,s)
+  if(tab===1)renderPlan(root,{model:M,profile,showVaccine,applyPlan,toast,art})
+  if(tab===2)book(root)
+  if(tab===3)ledger(root,s)
 }
-function jumpAge(){if($('.ages').getBoundingClientRect().top<60)$('#age').scrollIntoView({block:'start'})}
+function applyPlan(opts,costs){
+  const p={...profile,opts,costs}, next=M.snapshot(p)
+  if(next.orphan.length&&!confirm(`旧方案的 ${next.orphan.length} 条记录会单独保留。换苗、补种请先让社康核对，确定应用吗？`))return
+  if(!save(p))return
+  go(0);toast(saved?'已更新本机日历':'已应用到本页，刷新后会清除')
+}
+const questions={
+  0:['rota','五价轮状第一剂什么时候问？'],1:['rota','五价轮状首剂有周龄限制吗？'],
+  2:['pcv','13 价肺炎球菌疫苗要打几剂？'],3:['penta','五联和五价轮状一样吗？'],
+  4:['quad','打四联还要另外打脊灰吗？'],5:['hib','单独接种 Hib 怎么安排？'],
+  6:['ev','EV71 能预防所有手足口病吗？'],7:['flu','第一次打流感疫苗要几剂？'],
+  8:['je','乙脑和流脑可以互相替代吗？'],9:['men','流脑疫苗有哪些选择？'],
+  12:['var','深圳水痘疫苗可以免费打吗？'],18:['ha','甲肝的两种程序怎么选？'],
+  24:['ha','什么情况要核对甲肝第二剂？'],36:['men','3 岁还要核对哪种流脑疫苗？']
+}
+function home(root,s){
+  const [a,b]=range.find(([a,b])=>a<=month&&month<=b)
+  const rows=s.rows.filter(r=>r.bucket===month)
+  const later=s.rows.find(r=>r.bucket>month)
+  const [k,text]=questions[month]||['flu','流感疫苗每年都需要核对吗？']
+  const n=s.rows.filter(review).length
+  const optional=[...new Set(engine.makePlan(M.presets[2].options).filter(r=>r.bucket===month&&r.paid&&!rows.some(x=>x.key===r.key)).map(r=>r.key))]
+  root.innerHTML=`
+    ${s.birth?`<div class="status"><div><b>当前方案已记 ${s.finished} / ${s.count} 剂</b><small>${s.next?'下次参考 '+s.next.date+' · '+s.next.name:'请带接种证到社康核对'} · ${saved?'本机保存':'临时使用'}</small></div><button class="link" data-tab="3">${n?n+' 项待核对':'看记录'} ›</button></div>`:''}
+    <div class="bar title"><h2>宝宝多大了？</h2><button data-tab="1" class="link">${s.scheme} · 换方案 ›</button></div>
+    <div class="stages">${range.map(([min,max])=>`<button data-month="${min}" aria-pressed="${min===a}">${min}–${max} 月</button>`).join('')}</div>
+    <div class="months ${b===36?'last':''}">${Array.from({length:b-a+1},(_,i)=>{
+      const m=i+a,list=s.rows.filter(r=>r.bucket===m)
+      return `<button aria-label="${M.label(m)}" data-month="${m}" aria-pressed="${m===month}" class="${!list.length?'':list.every(r=>r.done)?'ok':'dot'}">${m||'出生'}</button>`
+    }).join('')}</div>
+    <div class="bar subhead"><h3>${M.label(month)}${s.birth?' · '+M.at(s.birth,month):''}</h3><small>圆点代表当月有安排</small></div>
+    <div class="list">${rows.map(r=>`<div class="dose">
+      <div class="symbol ${r.paid?'gold':''}">${icon(r.route==='口服'?'drop':'vial',22)}</div>
+      <div class="grow">${info(r.key,r.name)}
+      <small>${r.key==='var'?'深圳免费项目':r.paid?'自费':'免费'} · 第 ${r.dose} 剂${r.week?' · '+r.age:''}${r.date?' · '+(r.done?'实种 '+r.actual:'参考 '+r.date):''}</small>
+      <p>${r.detail}</p></div>
+      <button class="mini ${review(r)?'gold':''}" data-row="${r.id}">${r.done?'已记录':review(r)?'核对':'登记'}</button>
+    </div>`).join('')||'<p class="empty">当前方案这个月没有列出新剂次。如有延迟或换苗，请带接种证到社康核对。</p>'}</div>
+    ${optional.length?`<div class="optional"><b>也可了解</b>${optional.map(key=>info(key,vaccines[key].name)).join('')}<small>联合疫苗可替代对应剂次，请先核对，避免重复。</small></div>`:''}
+    <div class="prompt">${icon('spark',19)}${info(k,text)}</div>
+    <div class="bar more">${action('care','去社康前看一看')}${later?`<button class="link" data-month="${later.bucket}">下个节点 · ${later.age} →</button>`:action('records','查看接种本 →')}</div>
+    <small>这是按时起种的参考安排，含满 3 岁节点。同月项目可分次完成，实际间隔请按接种证和门诊意见核对。</small>`
+}
+
+function ledger(root,s){
+  const old=s.orphan.map(r=>({...r,old:true,done:true,actual:r.date}))
+  const done=s.rows.filter(r=>r.done).concat(old).sort((a,b)=>b.actual.localeCompare(a.actual))
+  const checks=s.rows.filter(review)
+  const list=[s.rows.concat(old),done,checks,s.rows.filter(r=>!r.done&&!review(r))][filter]
+  root.innerHTML=`<div class="bar title"><h2>${s.scheme} · 接种本</h2>${action('privacy',saved?'本机已保存':'仅本次使用')}</div>
+    <div class="stats"><div><b>${s.finished} / ${s.count}</b><small>已记 / 计划剂次</small></div><div><b>${checks.length}</b><small>待核对</small></div><div><b>¥${s.total}</b><small>${s.needPrice?'已知价格小计':'全程估算'}</small></div></div>
+    <div class="bar more">${action('sheet','生成计划长图','primary')}<a href="guide.pdf" class="link" target="_blank" rel="noopener">两页手册 PDF ↗</a></div>
+    <small>仅供家庭核对，不能代替接种证。预算使用广州 2024 年示例价或手填价。${s.birth?'待核对含参考日已过或换苗等情况，未登记不代表漏种。':'设置生日后可登记实种日期。'}</small>
+    ${old.length?`<p class="notice">另有 ${old.length} 条旧方案记录，已保留在「已记录」中，未折算进新方案。</p>`:''}
+    <div class="stages logtabs">${['全部','已记录','待核对','计划中'].map((t,i)=>`<button aria-pressed="${i===filter}" data-filter="${i}">${t}</button>`).join('')}</div>
+    <div class="list">${list.map(r=>`<button class="item" data-row="${r.id}"><span class="grow"><b>${doseName(r)}</b><small>${r.done?'实种 '+r.actual:'参考 '+(r.date||r.age)}</small></span><span class="tag ${review(r)?'gold':''}">${r.old?'旧方案':r.done?'已记录':review(r)?'待核对':'计划中'}</span>${icon('next',15)}</button>`).join('')||'<div class="empty">这里暂时没有对应的记录。</div>'}</div>
+    <div class="bar more">${action('birth',s.birth?'修改生日与保存方式':'设置出生日期')}${action('wipe','清除本机资料','danger')}</div>`
+}
+function record(id){
+  const s=M.snapshot(profile),prev=s.orphan.find(o=>o.id===id)
+  const r=s.rows.find(o=>o.id===id)||(prev?{...prev,actual:prev.date,done:true,old:true}:null)
+  if(!r)return
+  const title=doseName(r)
+  if(!s.birth){
+    dialog(title,`<p>${r.age} · ${r.detail}</p><p>设置宝宝生日后，可以记下接种证上的实际日期，也可以临时使用。</p>${action('startRecord','设置生日并登记','primary wide')}`)
+    $('#content [data-act="startRecord"]').onclick=()=>birth(()=>record(id))
+    return
+  }
+  dialog(title,`<p>${r.old?'这条旧方案记录单独保留。':r.age+' · 参考日 '+r.date+'<br>'+r.detail}</p>
+    ${r.reviewReason?`<p class="notice">${r.reviewReason}</p>`:''}
+    <form id="doseForm" autocomplete="off"><label>接种证上的实际接种日期<input required id="actual" type="date" min="${s.birth}" max="${M.today()}" value="${r.actual||''}"></label>
+    <small>${saved?'保存在当前浏览器':'本次临时记录，刷新后会清除'}，与微信小程序分开。</small>
+    <p id="error" role="alert"></p><button class="primary wide">${r.done?'保存修改':'确认已接种并记录'}</button></form>
+    <div class="bar">${info(r.key,'了解这种疫苗')}${r.done?action('remove','撤销这条记录','danger'):action('remind','日历提醒')}</div>`)
+  const commit=(remove=false)=>{
+    const records={...profile.records}
+    if(remove){
+      if(!confirm('撤销这条实种记录？'))return
+      delete records[id]
+    }else{
+      const date=$('#actual').value
+      if(!valid(date)||date<s.birth)return error('请核对实际日期。')
+      const warn=M.orderWarning(records,r,date)||r.reviewReason
+      if(warn&&!confirm(warn+'\n已确认接种证上的日期和剂次吗？'))return
+      records[id]={name:r.name,dose:r.dose,key:r.key,date}
+    }
+    if(!save({...profile,records}))return error('保存失败，请检查当前浏览器的存储权限。')
+    closeDialog();render();toast(remove?'已撤销':saved?'已保存在本机':'已在本页记录')
+  }
+  $('#doseForm').onsubmit=e=>{e.preventDefault();commit()}
+  if(r.done)$('[data-act="remove"]').onclick=()=>commit(true)
+  else $('[data-act="remind"]').onclick=()=>reminder(r)
+  content.querySelector('[data-vax]').onclick=e=>{e.stopPropagation();showVaccine(r.key,()=>record(id))}
+}
+function reminder(r){
+  dialog('添加核对提醒',`<p>选择与门诊确认过的时间。日历文件只写入「核对接种安排」，不含姓名及疫苗信息。</p>
+    <form id="reminder"><label>提醒日期<input id="when" type="date" value="${!review(r)&&r.date>=M.today()?r.date:''}" min="${M.today()}" required></label>
+    <label>本地时间<input id="time" type="time" value="09:00" required></label><p id="error" role="alert"></p>
+    <button class="primary wide">导出日历文件</button></form><p>打开 .ics 文件并在手机日历确认导入。若微信限制下载，可用系统浏览器打开，或自行设置提醒。手册不会自动预约。</p>`,()=>record(r.id))
+  $('#reminder').onsubmit=e=>{
+    e.preventDefault()
+    const date=new Date($('#when').value+'T'+$('#time').value)
+    if(!(date>Date.now()))return error('请选择未来的时间。')
+    const iso=d=>d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
+    const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SZ Baby//Calendar//ZH','BEGIN:VEVENT','UID:'+Date.now()+'@sz-vax-guide','DTSTAMP:'+iso(new Date()),'DTSTART:'+iso(date),'DTEND:'+iso(new Date(+date+900000)),'SUMMARY:核对接种安排','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:核对接种安排','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));a.download='核对接种安排.ics'
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+}
+function book(root){
+  root.innerHTML=`<div class="bar title"><h2>查疫苗，读懂接种证</h2>${action('care','深圳预约 ›')}</div>
+    <label class="search">${icon('search')}<input id="query" type="search" placeholder="搜五轮、肺炎、手足口…" aria-label="搜索疫苗" autocomplete="off"></label>
+    <div id="cats" class="bar"></div><div id="hits" class="list"></div>`
+  function update(){
+    const hits=findEntries(q,group)
+    $('#cats').innerHTML=`<div>${['全部','免费','自费'].map(t=>`<button class="chip" data-cat="${t}" aria-pressed="${t===group}">${t}</button>`).join('')}</div><small>共 ${hits.length} 类</small>`
+    $('#hits').innerHTML=hits.map(r=>`<button class="item" data-vax="${r.id}"><span class="grow"><b>${r.name}</b><small>${r.hint}</small></span><span class="tag ${r.type==='自费'?'gold':''}">${r.type==='两种'?'两种可选':r.type}</span>${icon('next',16)}</button>`).join('')||'<p class="empty">没有匹配结果，请试试其他名称或选择「全部」。</p>'
+  }
+  $('#query').value=q
+  $('#query').oninput=e=>{q=e.target.value;update()}
+  $('#cats').onclick=e=>{if(e.target.dataset.cat){group=e.target.dataset.cat;update()}}
+  update()
+}
+function showVaccine(id,back){
+  const v=vaccinePage(id)
+  dialog(v.title,`<span class="tag">${id==='var'?'深圳免费项目':v.type}</span>
+    <p>${v.intro}</p><h3>什么时候接种？</h3><p>${v.item.timing}</p>
+    ${id==='rota'?rotaOptions.map(x=>`<p><b>${x.name} · ${x.start}</b><br>${x.schedule}</p>`).join(''):''}
+    <p class="notice">${v.item.note}</p>
+    ${v.options.length?`<h3>每剂费用举例</h3><small>广州兴华街 2024 年 3 月含费价，深圳收费以社康为准。</small>${v.options.map(x=>`<p><b>${x.title} · ${x.amount==null?'向门诊询价':'¥'+x.amount}</b><br>${x.note}</p>`).join('')}`:''}
+    ${v.also?`<button id="related" class="link">对照了解 · ${v.also.name} ›</button>`:''}
+    <h3>资料来源</h3>${ref(v.item)}${v.options.length?ref(gd)+ref(priceSource):''}`,back)
+  if(v.also)$('#related').onclick=()=>showVaccine(v.also.key,()=>showVaccine(id,back))
+}
+function care(){
+  dialog('去社康前后',`<h3>预约和查库存</h3><p>在「深圳疾控」公众号或「社康通」小程序找到「打疫苗」，按提示预约。也可用「深小苗」查询门诊和疫苗供应。</p>
+    ${ref(careSources[1])}<h3>出发前逐项核对</h3>${packList.map(t=>`<label class="check"><input type="checkbox">${t}</label>`).join('')}
+    <h3>接种后留观 30 分钟</h3><p>留在接种门诊陪着宝宝。如有异常，立即告诉现场医护人员。离开前核对下次时间。</p>${ref(careSources[0])+ref(careSources[3])}`)
+}
+function share(){
+  dialog('分享给家人',`<p>把手册链接发给家人，点开就能查。链接不含宝宝生日、方案或记录。微信里也可以点右上角「···」转发。</p><input id="url" aria-label="手册链接" readonly value="${shareURL}">
+    ${action('copy','复制手册链接','primary wide')}<p id="copyState" role="status"></p>
+    <div class="bar">${action('sheet','生成计划长图 ›')}${action('poster','速查原图 ›')}</div><a class="ref" target="_blank" rel="noopener" href="guide.pdf">打开两页手册 PDF ↗</a>`)
+  $('#content [data-act="copy"]').onclick=async()=>{
+    const out=$('#copyState'),el=$('#url')
+    try{await navigator.clipboard.writeText(shareURL);out.textContent='链接已复制，可以粘贴给家人了。'}
+    catch{el.focus();el.select();el.setSelectionRange(0,shareURL.length);out.textContent='请长按上方链接复制。'}
+  }
+}
 function sheet(){
-pop('深圳宝宝疫苗速查','<p class="sub">向下滑动查看完整长图，长按图片可保存或转发。</p><a href="'+sheetSrc+'" target="_blank" rel="noopener" class="save">'+icon('download')+'查看高清原图</a><img src="'+sheetSrc+'" alt="深圳宝宝疫苗速查长图，常规与常见自费疫苗安排" style="display:block;width:100%;margin-top:14px;border-radius:12px">');
+  dialog('家庭计划长图',`<p>长按下图保存或转发。默认只展示方案与月龄安排，不含个人日期和进度。</p>
+    ${profile.birth?'<label class="check"><input id="details" type="checkbox">我同意在长图显示登记进度和实际接种日期，仅供家庭核对。</label>':''}
+    <p id="imageState" role="status"></p><img id="generated" alt="家庭计划长图" class="sheet" hidden>`,share)
+  async function draw(){
+    const token=++epoch,out=$('#generated'),state=$('#imageState')
+    out.hidden=true;state.textContent='正在生成…'
+    try{
+      const src=await makeSheet(M.snapshot(profile),art,!!$('#details')?.checked)
+      if(epoch!==token)return
+      out.src=src;out.hidden=false;state.textContent=''
+    }catch{state.textContent='长图暂时无法生成，可以查看速查原图。'}
+  }
+  if($('#details'))$('#details').onchange=draw
+  draw()
 }
-function sources(){
-pop('资料来源与使用说明','<h3>这份手册怎么用？</h3><p>月龄页展示免费常规程序和部分自费选项。自费按常见产品举例，不代表必须在该月接种。点击疫苗名称可看具体说明。</p><h3>去社康之前</h3><p>先看接种证上写的疫苗全名、日期和剂次，特别是联合疫苗。深圳家长也可在“深圳疾控”微信公众号或“社康通”小程序里找“打疫苗”，核对记录与门诊。</p><h3>主要参考资料</h3>'+source(VAX.hb.url,VAX.hb.source)+source(VAX.polio.url,VAX.polio.source)+source(VAX.rota.url,'广东省非免疫规划疫苗接种方案（2024 年版）')+source(VAX.flu.url,VAX.flu.source)+source('https://wjw.sz.gov.cn/ztzl/ymjz/xgzc/content/post_12771097.html','深圳市卫健委 · 预防接种查询')+'<p class="sub">手册整理于 2026 年 12 月。仅供科普，具体适用年龄、间隔及剂次以最新产品说明书与接种门诊评估为准。</p>');
+const actions={birth:()=>birth(),care,share,sheet,records:()=>go(3),
+  poster:()=>dialog('深圳宝宝疫苗速查',`<p>长按下图保存。</p><img src="poster.png" class="sheet" alt="深圳宝宝疫苗速查">`,share),
+  refs:()=>dialog('资料来源与范围',`<p>供深圳家长了解从出生到满 3 岁的常规安排及部分自选产品。从出生按时起种举例，无法判断能否接种、是否漏种或如何补种。</p>${sources.map(ref).join('')}`),
+  privacy:()=>dialog('本机数据与儿童隐私',`<h3>${saved?'已选择在当前浏览器保存':'本页仅临时使用'}</h3>${legal}<p>网页由 GitHub Pages 托管，打开网页会产生正常的网络访问记录。站内无广告或统计脚本。外部资料由相应网站提供。</p>${action('wipe','清除本机资料','danger')}`),
+  wipe:()=>{
+    if(!confirm('清除本页及本浏览器保存的生日、方案、价格和记录？清除后无法撤销。'))return
+    try{localStorage.removeItem(storeKey)}catch{if(saved){toast('无法清除，检查浏览器权限后重试');return}}
+    profile=M.defaults();saved=false;month=0;q='';group='全部'
+    closeDialog();go(0);toast('已清除')
+  }
 }
-$('.tabs').innerHTML=tabs.map(([id,k,label])=>'<button data-tab="'+id+'" aria-pressed="'+(id==='age')+'">'+icon(k)+label+'</button>').join('');
-$('.ages').innerHTML=labels.map((label,i)=>'<button data-age="'+i+'">'+label+'</button>').join('');
-$('.switch').innerHTML=combos.map(([name],i)=>'<button data-combo="'+i+'">'+name+'</button>').join('');
-$('#birth').innerHTML=icon('calendar',18)+'按生日查';
-$('.close').innerHTML=icon('x');
-$('#glass').innerHTML=icon('search');
-if(sheetSrc){$('#sheet').hidden=false;$('#sheet').innerHTML=icon('image',17)+'速查长图'}
-$('#query').oninput=search;
-$('#sources').onclick=sources;
-$('#birth').onclick=birth;
-$('#sheet').onclick=sheet;
-$('.close').onclick=()=>modal.close();
-modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 document.addEventListener('click',e=>{
-const b=e.target.closest('button');if(!b)return;
-const d=b.dataset;
-if(d.tab)showTab(d.tab);
-if(d.age!=null)selectAge(Number(d.age));
-if(d.ageNext!=null){selectAge(Number(d.ageNext));jumpAge()}
-if(d.combo!=null)renderCombo(Number(d.combo));
-if(d.vax)detail(d.vax);
-if(b.id==='clear'){$('#query').value='';search()}
-});
-selectAge(0);
-$('#static').hidden=true;
-</script>
+  const btn=e.target.closest('button')
+  if(!btn)return
+  const d=btn.dataset
+  if(d.act&&Object.hasOwnProperty.call(actions,d.act))actions[d.act]()
+  else if(d.tab!=null)go(+d.tab)
+  else if(d.month!=null){month=+d.month;render();if($('#main').getBoundingClientRect().top<43)$('#main').scrollIntoView()}
+  else if(d.filter!=null){filter=+d.filter;render()}
+  else if(d.vax)showVaccine(d.vax)
+  else if(d.row)record(d.row)
+})
+window.addEventListener('storage',e=>{
+  if(saved&&(e.key===storeKey||e.key===null)){
+    closeDialog();profile=M.defaults();saved=false
+    try{loadLocal()}catch{}
+    month=Math.min(M.age(profile.birth),36);go(0);toast('本机资料已在另一页面更新')
+  }
+})
+render()
+
+})();</script>
 </body></html>
