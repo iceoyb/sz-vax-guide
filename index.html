@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8fbf7">
+<meta name="theme-color" content="#fffbf3">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -13,7 +13,7 @@
 <meta property="og:title" content="深圳宝宝疫苗接种指南 · 0–3 岁">
 <meta property="og:description" content="看懂每一剂，按宝宝的出生日期生成家庭接种计划。">
 <title>深圳宝宝疫苗接种指南 · 0–3 岁</title>
-<style>:root{--green:#107864;--muted:#546e68;--rule:#dfebe5;--mint:#e4f5ed;--paper:#f7f9f6;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#173f38;background:var(--paper);-webkit-text-size-adjust:100%}
+<style>:root{--green:#076b60;--muted:#506c68;--rule:#dde8de;--mint:#ddf5ea;--paper:#fffbf3;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#153f42;background:var(--paper);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
 *{box-sizing:border-box;margin:0}
 [hidden],dialog:not([open]){display:none!important}
 button,input,fieldset{border:none;padding:0;background:none;color:inherit;font:inherit;min-width:0}
@@ -25,32 +25,38 @@ svg{vertical-align:middle;flex-shrink:0}
 h2{font-size:21px;line-height:1.4;letter-spacing:-.02em}
 h3{font-size:17px}
 small{display:block;color:var(--muted);font-size:13px}
-.shell{max-width:940px;width:calc(100% - 32px);margin-inline:auto}
+.shell{max-width:1072px;width:calc(100% - 48px);margin-inline:auto}
 .bar,.mast,.brand,.primary,.prompt,.item,.dose,.check,.search,.status,.stats,.optional,.vlink{display:flex;align-items:center;gap:10px}
 .bar,.mast,.status{justify-content:space-between}
-.mast{height:70px}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.mast{height:71px}
 .brand{font-size:19px;letter-spacing:.03em;font-weight:750;gap:7px}
 .brand span{color:var(--green);margin-left:-5px}
 .soft,.mini,.chip,.tag{border-radius:24px;padding:8px 14px;background:var(--mint);font-size:14px;color:#0b6b59;font-weight:600}
 .soft{border:1px solid #c5e4d8;background:white}
-.hero{position:relative;background:linear-gradient(110deg,#e1f6eb 5%,#e2f6ef 58%,#fef5d9);isolation:isolate;overflow:hidden;border-radius:26px}
+.hero{position:relative;background:linear-gradient(105deg,#d2f4e4 0%,#c9f3e8 50%,#ffefc6);isolation:isolate;overflow:hidden;border-radius:28px;margin-top:24px}
 .sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.copy{padding:32px 5%}
+.copy{padding:30px 5% 32px}
 .kicker{display:flex;align-items:center;gap:9px;font-size:14px;color:#30695a;font-weight:650}
 .kicker span{border-radius:9px;background:#fff9;padding:2px 9px;color:var(--green)}
 h1{font-size:clamp(37px,5.8vw,54px);line-height:1.18;margin:13px 0 10px;letter-spacing:-.035em}
 h1 span{position:relative;color:var(--green);display:inline-block}
 h1 svg{position:absolute;bottom:-7px;left:0;width:100%;height:16px;z-index:-1}
 #intro{color:#3b635b;font-size:16px;margin:14px 0 18px}
-.primary{display:inline-flex;justify-content:center;gap:7px;border-radius:13px;background:var(--green);color:white;font-weight:650;padding:11px 17px;min-height:44px}
-#heroArt{position:absolute;z-index:-1;right:3%;top:1%;bottom:0;width:42%}
-#heroArt img{width:100%;height:100%;object-fit:contain;object-position:center}
-nav{position:sticky;top:0;z-index:5;background:var(--paper);margin-top:8px;border-bottom:1px solid var(--rule)}
+.primary{display:inline-flex;justify-content:center;gap:7px;border-radius:35px;background:var(--green);color:white;font-weight:650;padding:11px 19px;min-height:44px}
+#heroArt{position:absolute;z-index:-1;right:4%;top:2%;bottom:0;width:41%}
+#heroArt img{position:absolute;left:4%;bottom:0;width:78%;height:100%;object-fit:contain;object-position:bottom}
+#heroArt img.pal{left:auto;right:1%;bottom:3%;width:35%;height:56%}
+#birthCtl,.set-birth,.price-link,.forms span,.quick button{display:flex;align-items:center;gap:7px}
+#birthCtl{gap:20px}
+#birthCtl .primary{box-shadow:0 3px 0 #09564c}
+#birthCtl .link{display:flex;align-items:center;color:#14494a}
+nav{width:54%}
 #tabs,.stages,.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 #tabs button{height:55px;display:flex;gap:7px;align-items:center;justify-content:center;font-size:16px;position:relative;font-weight:600;color:var(--muted)}
 #tabs button[aria-pressed=true]{color:var(--green)}
 #tabs button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;background:var(--green);width:55px;height:4px;border-radius:5px}
-#main{padding-top:22px;scroll-margin-top:53px}
+#main{padding-top:24px;scroll-margin-top:78px}
 .title{margin-bottom:12px;flex-wrap:wrap;gap:2px}
 .link,.danger,.vlink{font-size:14px;font-weight:650;color:var(--green);padding:6px 0;min-height:36px}
 .danger,#error{color:#ac3b20}
@@ -89,9 +95,9 @@ nav{position:sticky;top:0;z-index:5;background:var(--paper);margin-top:8px;borde
 .status small{margin-top:4px}
 .more{margin:13px 0;flex-wrap:wrap}
 .stats{padding:18px 8px;text-align:center;gap:0}
-.stats div{flex:1}
+.stats button{flex:1}
 .stats b{font-size:20px;color:var(--green);overflow-wrap:anywhere}
-.stats div+div{border-left:1px solid var(--rule)}
+.stats button+button{border-left:1px solid var(--rule)}
 .logtabs{margin:18px 0 12px}
 .search{padding:11px 15px;color:var(--muted);border-radius:14px}
 .search input{flex:1;font-size:16px;color:#173f38}
@@ -131,15 +137,79 @@ fieldset:disabled{opacity:.5}
  #hits .item:nth-child(even){border-left:1px solid var(--rule)}
  #hits .item:nth-child(2){border-top:0}
 }
-@media(max-width:650px){
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.schedule{scroll-margin-top:88px}
+.family-budget,.quick{padding:18px 20px;background:#fff;border:1px solid var(--rule);border-radius:21px;box-shadow:0 4px 0 #233f3206}
+.family-budget h2{font-size:19px}
+.family-budget .link{display:flex;gap:2px;align-items:center}
+.estimate{margin:9px 0 11px;flex-wrap:wrap}
+.estimate strong{display:block;line-height:1.25;font-size:clamp(26px,3.8vw,36px);color:#09695e;overflow-wrap:anywhere}
+.forms{font-size:14px;font-weight:650;line-height:1.85;flex:none}
+.forms svg{color:#137366}
+.price-link{color:#144a45;font-weight:bold;background:#ffdb7c;border-radius:16px;min-height:45px;margin-top:15px;justify-content:center;width:100%;font-size:14px;padding:6px 9px}
+.quick{margin-top:17px;padding-bottom:8px}
+.quick h3{margin-bottom:6px}
+.quick button{gap:10px;min-height:48px;width:100%;text-align:left;font-weight:600;font-size:14px}
+.quick button+button{border-top:1px solid var(--rule)}
+.quick button svg:first-child{color:var(--green)}
+.quick button svg:last-child{margin-left:auto}
+.upcoming{display:block;font-size:14px;text-align:left;padding:5px 0;color:var(--green);font-weight:600}
+.dose-fee{color:var(--green);font-size:13px;min-height:34px;font-weight:bold}
+.set-birth{border:1px solid #b0dccc;background:#fff;padding:6px 13px;border-radius:25px;min-height:39px}
+.dose .mini{min-height:40px}
+.dose .vlink{min-height:34px}
+.home-grid .title{margin-bottom:14px}
+.home-grid .stages{background:#e9eee5}
+.home-grid .months button{min-height:49px}
+.home-grid .months button[aria-pressed=true]{box-shadow:0 3px 0 #07493e}
+.home-grid .list{box-shadow:0 4px 0 #233f3206}
+@media(min-width:761px) and (max-width:960px){
+ .home-grid{gap:18px;grid-template-columns:260px minmax(0,1fr)}
+ .family-budget,.quick{padding:13px}.forms{font-size:13px}
+ .mast .brand{font-size:16px}.mast #tabs button{font-size:14px}
+ .months:has(button:nth-child(7)){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .months.last:has(button:nth-child(13)){grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+@media(hover:hover){
+ .quick button:hover,.link:hover,.item:hover,.vlink:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+ .mini:hover,.primary:hover,.price-link:hover{filter:brightness(.96)}
+}
+@media(max-width:760px){
+ :root{--bottom:calc(62px + env(safe-area-inset-bottom))}
+ body{padding-bottom:var(--bottom)}
+ .shell{width:calc(100% - 30px)}
+ .top{position:static;border:none}
+ .home-grid{display:flex;flex-direction:column;gap:18px}
+ .schedule{scroll-margin-top:10px}
+ .home-grid aside{display:contents}
+ .family-budget{padding:12px 16px 14px}
+ .family-budget h2{font-size:17px}
+ .family-budget .estimate{margin:2px 0 6px}
+ .family-budget .price-link{margin-top:9px;min-height:40px}
+ .quick{order:3;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:14px;margin-top:0}
+ .quick h3{grid-column:span 2}
+ .quick button{gap:4px;font-size:13px}
+ .quick button+button{border-top:0}
+ .home-grid .title{margin-bottom:9px}
+ .forms{font-size:13px}.forms span{display:inline-flex}.forms span+span{margin-left:8px}
+ .home-grid .months button{min-height:44px}
  .mast{height:57px}.brand{font-size:16px}.brand svg{width:25px}.soft{font-size:13px;padding:6px 12px}
- .hero{border-radius:21px}.copy{padding:19px 17px}.kicker{font-size:12px;gap:5px}.kicker span{padding:1px 6px}
+ .hero{border-radius:21px;margin-top:0}.copy{padding:19px 17px}.kicker{font-size:12px;gap:5px}.kicker span{padding:1px 6px}
  h1{font-size:34px;line-height:1.1;margin:10px 0 8px}
  h1 span{display:block;width:max-content}h1 svg{bottom:-8px}
- #intro{font-size:13px;margin:12px 0}#heroArt{width:49%;right:-1%;top:0;bottom:9%}
+ #intro{font-size:13px;margin:12px 0;max-width:56%}#heroArt{width:48%;right:0;top:5%;bottom:20%}
+ #heroArt img{left:2%;top:3%;width:92%;height:94%}
+ #heroArt img.pal{width:39%;height:46%;top:auto;bottom:-2%}
+ #birthCtl{gap:14px}
  #birthCtl .primary{padding:9px 14px;min-height:40px;font-size:14px}
- #tabs button{gap:5px;font-size:14px;height:54px;flex-direction:column;line-height:1.1}
- nav{margin-top:5px}#main{padding-top:15px}
+ nav{position:fixed;width:100%;bottom:0;left:0;z-index:6;background:#fffffc;box-shadow:0 -1px 0 #dfe8de;padding-bottom:env(safe-area-inset-bottom)}
+ #tabs button{gap:4px;font-size:13px;height:62px;flex-direction:column;line-height:1.2}
+ #tabs button svg{width:22px;height:22px}
+ #tabs button[aria-pressed=true]:after{bottom:auto;top:0;height:3px;width:43px}
+ body #main .plans .p-dock{bottom:var(--bottom);padding-bottom:0}
+ body #main .plans [tabindex]{scroll-margin-top:10px}
+ body #main .plans input{scroll-margin-bottom:calc(170px + var(--bottom))}
+ #main{padding-top:14px}
  h2{font-size:19px}.link{font-size:13px}.title{margin-bottom:7px}
  .months{gap:6px;margin:10px 0 13px}.months.last{grid-template-columns:repeat(7,minmax(0,1fr))}
  .dose,.item{padding:13px;gap:9px}.symbol{height:34px;width:34px;border-radius:12px}
@@ -151,28 +221,32 @@ fieldset:disabled{opacity:.5}
 }
 @media(max-width:370px){
  .symbol{display:none}.copy{padding:16px 13px}.stages button{font-size:12px}
+ .forms span{display:flex}.forms span+span{margin-left:0}
  #heroArt{right:-3%;width:46%}#intro{font-size:12px}
  .months button{font-size:14px}.stats b{font-size:17px}
  .brand{font-size:15px}.brand svg{width:22px}.kicker{font-size:11px}
 }
 @media(prefers-reduced-motion:no-preference){#view,dialog[open]{animation:appear .18s ease-out}@keyframes appear{from{opacity:.65;transform:translateY(3px)}}}
 
-.plans { --plan-muted:#516f68; --plan-green:#107864; --plan-rule:#e0eae3; line-height:1.6; font-variant-numeric:tabular-nums }
+.plans { --plan-muted:#506c68; --plan-green:#086d66; --plan-rule:#dce6dd; line-height:1.6; font-variant-numeric:tabular-nums }
 .plans h2 { font-size:19px; letter-spacing:.01em; line-height:1.45 }
 .plans > h2, .plans > .p-head:not(:first-child) { margin-top:28px }
 .plans > .p-head, .plans > h2 { margin-bottom:6px }
-.plans .p-head, .plans .p-dock, .plans .p-calc { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.plans .p-head, .plans .p-calc, .plans .p-change { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .plans .p-head { flex-wrap:wrap }
+.plans .p-intro { font-size:14px; color:var(--plan-muted) }
+.plans .p-compare { display:inline-flex; align-items:center; gap:7px; font-weight:700; min-height:44px; padding:7px 15px; background:#ffd568; border-radius:22px; color:#153f45; box-shadow:0 2px 0 #e4aa42 }
 .plans .p-muted, .plans .p-notes { font-size:13px; color:var(--plan-muted) }
 .plans strong { color:var(--plan-green); font-size:18px; line-height:1.3; overflow-wrap:anywhere }
 .plans .p-box, .plans .p-presets button { background:#fff; border:1px solid var(--plan-rule); border-radius:18px }
 .plans .p-box { margin-top:12px; padding:15px }
 .plans .p-presets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:15px 0 12px }
-.plans .p-presets button { position:relative; text-align:left; padding:13px; line-height:1.4; isolation:isolate }
-.plans .p-presets b { font-size:16px }
-.plans .p-presets span { display:block; margin:4px 0 9px }
-.plans .p-presets strong { display:block; max-width:calc(100% - 39px) }
-.plans .p-presets img { width:46px; height:44px; object-fit:contain; position:absolute; right:5px; bottom:4px; z-index:-1 }
+.plans .p-presets button { display:flex; flex-direction:column; position:relative; text-align:left; padding:13px 13px 8px; line-height:1.4; box-shadow:0 3px 0 #1838180a }
+.plans .p-presets b { font-size:16px; padding-right:22px }
+.plans .p-presets span { display:block; margin:4px 0 }
+.plans .p-presets button div { display:flex; align-items:center; justify-content:space-between; gap:2px; width:100%; margin-top:auto }
+.plans .p-presets strong { font-size:21px; min-width:0 }
+.plans .p-presets img { width:31%; max-width:55px; height:43px; object-fit:contain }
 .plans .p-presets button[aria-pressed=true], .plans .p-choices button[aria-pressed=true] {
   background:#e8f7ef; border-color:var(--plan-green); box-shadow:inset 0 0 0 1px var(--plan-green)
 }
@@ -181,41 +255,58 @@ fieldset:disabled{opacity:.5}
   border-radius:50%; font-size:13px; font-weight:bold
 }
 .plans .p-presets button[aria-pressed=true]::after { position:absolute; right:10px; top:12px }
-.plans .p-explain, .plans .p-warning { padding:13px 15px; margin:10px 0; background:#fff1da; color:#71451c; border-radius:14px; font-size:14px }
+.plans .p-explain, .plans .p-warning { padding:12px 15px; margin:10px 0; background:#fff1da; color:#71451c; border-radius:14px; font-size:14px }
+.plans .p-explain { color:#285f54; background:#e3f5ed }
 .plans .p-explain p { margin-top:3px }
+.plans .p-shortcuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--plan-rule); border-bottom:1px solid var(--plan-rule); margin-top:13px }
+.plans .p-shortcuts button { min-height:46px; color:var(--plan-green); font-size:14px; font-weight:650 }
+.plans .p-shortcuts button + button { border-left:1px solid var(--plan-rule) }
 .plans .p-choices { display:grid; gap:7px }
-.plans .p-choices button { display:grid; grid-template-columns:19px 1fr auto; gap:0 10px; align-items:center; text-align:left; padding:9px 12px; border-radius:13px; border:1px solid #d7e5df }
+.plans .p-choices button { display:grid; grid-template-columns:19px minmax(0,1fr) auto; gap:0 10px; align-items:center; text-align:left; padding:9px 12px; border-radius:13px; border:1px solid #d7e5df }
 .plans .p-choices button::before { grid-row:1/3 }
 .plans .p-choices button[aria-pressed=false]::before { content:""; background:white; box-shadow:inset 0 0 0 1.5px #78938a }
-.plans .p-choices strong { grid-column:3; grid-row:1/3; font-size:16px; max-width:8em }
+.plans .p-choices strong { grid-column:3; grid-row:1/3; font-size:16px; max-width:7em; text-align:right }
 .plans .p-combo-note { margin-top:14px; font-size:14px }
 .plans .p-more { display:flex; gap:17px }
-.plans .p-link { color:var(--plan-green); font-weight:600; font-size:14px; min-height:34px }
+.plans .p-link { color:var(--plan-green); font-weight:600; font-size:14px; min-height:42px; min-width:44px }
 .plans .p-field + .p-field, .plans .p-hib { margin-top:13px; border-top:1px solid var(--plan-rule); padding-top:9px }
-.plans .p-switch { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; padding:4px; background:#f2f6f3; border-radius:13px; margin-top:5px }
-.plans .p-switch button { border-radius:10px; font-size:14px; min-height:38px; padding:6px 1px; line-height:1.35 }
+.plans .p-switch { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; padding:4px; background:#f2f6f3; border-radius:13px; margin-top:4px }
+.plans .p-switch button { border-radius:10px; font-size:14px; min-height:52px; padding:6px 1px; line-height:1.35; overflow-wrap:anywhere }
+.plans .p-switch span { display:block; margin-top:2px; font-size:13px; color:var(--plan-muted) }
+.plans .p-switch button[aria-pressed=true] span { color:inherit }
 .plans .p-switch button[aria-pressed=true], .plans .p-apply { background:var(--plan-green); color:#fff; font-weight:600 }
 .plans .p-fee { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px 15px }
 .plans .p-fee + .p-fee { margin-top:15px; border-top:1px solid var(--plan-rule); padding-top:15px }
 .plans .p-calc { justify-content:flex-start; flex:1 1 255px; max-width:310px; font-size:14px; gap:6px; flex-wrap:wrap }
 .plans .p-calc strong { margin-left:auto; font-size:16px }
-.plans input { background:#f9fcfa; color:inherit; font:inherit; font-size:16px; width:93px; min-height:40px; padding:6px; text-align:right; border:1px solid #829f95; border-radius:9px }
+.plans .p-fee-state { flex-basis:100%; margin-top:-4px; font-size:13px; color:var(--plan-green); text-align:right }
+.plans .p-fee-state:empty { display:none }
+.plans .p-error { color:#a33b1f }
+.plans input { background:#f9fcfa; color:inherit; font:inherit; font-size:16px; width:95px; min-height:44px; padding:6px; text-align:right; border:1px solid #689183; border-radius:9px }
 .plans input::placeholder { color:#577069; opacity:1 }
 .plans input:invalid { border-color:#ad4222; background:#fff1e9 }
-.plans input, .plans button, .plans summary { scroll-margin-block:75px 118px }
-.plans .p-preview summary { cursor:pointer; font-weight:bold }
+.plans input, .plans button, .plans summary, .plans [tabindex] { scroll-margin-block:75px calc(170px + env(safe-area-inset-bottom)) }
+.plans [tabindex]:focus-visible, .plans summary:focus-visible { outline:2px solid var(--plan-green); outline-offset:3px }
+.plans .p-preview { padding-block:2px }
+.plans .p-preview summary { cursor:pointer; font-weight:bold; padding:12px 0 }
 .plans .p-rows > div { display:grid; grid-template-columns:4.5em 1fr max-content; gap:7px; padding:10px 0; font-size:14px; border-bottom:1px solid var(--plan-rule) }
 .plans .p-rows small { display:block; font-size:13px; color:#8a4514 }
 .plans .p-notes { margin:17px 0 }
 .plans .p-notes p + p { margin-top:6px }
 .plans .p-dock {
-  position:sticky; z-index:2; bottom:0; padding:12px 15px calc(12px + env(safe-area-inset-bottom));
-  background:#fff; border:1px solid #d3e6dc; border-radius:18px 18px 0 0; box-shadow:0 -6px 24px #1545360d
+  position:sticky; z-index:2; bottom:0; padding:0 15px env(safe-area-inset-bottom);
+  background:#fffef9; border:1px solid #c6dcd3; border-radius:18px 18px 0 0; box-shadow:0 -6px 24px #15453610
 }
-.plans .p-result { font-weight:600; font-size:14px; min-width:0 }
-.plans .p-result strong { display:inline-block; max-width:100% }
-.plans .p-apply { padding:12px 18px; border-radius:13px; flex-shrink:0 }
-@media (min-width:640px) {
+.plans .p-change { padding-block:1px; border-bottom:1px solid #f3dfae; color:#75420b; font-size:13px; font-weight:600 }
+.plans .p-impact { overflow-wrap:anywhere; text-wrap:pretty }
+.plans .p-counts { text-wrap:balance }
+.plans .p-revert, .plans .p-edit { min-height:40px; min-width:44px; font-size:14px; color:var(--plan-green); font-weight:650; flex-shrink:0 }
+.plans .p-dock .p-head { flex-wrap:nowrap; padding-block:9px 6px }
+.plans .p-result { font-size:13px; min-width:0; font-weight:600 }
+.plans .p-result strong { display:inline-block; max-width:100%; font-size:22px; vertical-align:middle }
+.plans .p-edit { margin-left:4px; vertical-align:middle }
+.plans .p-apply { min-height:46px; padding:10px 18px; border-radius:24px; flex-shrink:0; box-shadow:0 2px 0 #07554f }
+@media (min-width:700px) {
   .plans .p-presets { grid-template-columns:repeat(4,minmax(0,1fr)) }
   .plans .p-box, .plans .p-dock { padding-inline:21px }
   .plans .p-choices button { grid-template-columns:19px 7em 1fr auto; padding:14px }
@@ -223,39 +314,91 @@ fieldset:disabled{opacity:.5}
   .plans .p-choices strong { grid-column:4 }
   .plans .p-field { display:grid; grid-template-columns:minmax(175px,1fr) 2fr; gap:22px; align-items:center }
   .plans .p-switch { margin:0 }
-  .plans .p-result { display:flex; flex-direction:row-reverse; align-items:baseline; gap:16px; font-size:16px }
-  .plans .p-result strong { margin-left:10px; font-size:21px }
+  .plans .p-result { display:flex; align-items:center; flex-wrap:wrap; gap:2px 14px; font-size:16px }
+  .plans .p-result strong { font-size:23px }
+  .plans .p-dock .p-head { padding-block:14px }
+  .plans .p-change { font-size:14px }
   .plans .p-apply { padding-inline:32px }
 }
-@media (max-width:360px) {
+@media (max-width:380px) {
   .plans .p-presets button, .plans .p-box, .plans .p-choices button, .plans .p-dock { padding-inline:10px }
-  .plans .p-presets img { width:32px; height:31px }
-  .plans .p-presets strong { max-width:calc(100% - 24px); font-size:16px }
+  .plans .p-presets img { width:28%; height:34px }
+  .plans .p-presets strong { font-size:18px }
   .plans .p-choices button { column-gap:6px }
-  .plans .p-apply { padding-inline:12px }
+  .plans .p-apply { padding-inline:12px; font-size:14px }
+  .plans .p-compare { padding-inline:12px; font-size:14px }
+  .plans .p-result strong { font-size:19px }
+  .plans .p-switch { gap:2px }
+  .plans .p-calc { gap:4px }
+}
+
+dialog.compare-open{max-width:600px;max-height:93vh;max-height:93dvh;background:#fffdf8}
+.compare-open #content{padding:0 20px;scroll-padding:150px 0 106px}
+.cmp{font-variant-numeric:tabular-nums}
+.cmp-pair,.cmp-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp>.cmp-pair{position:sticky;top:0;background:#fffdf8;z-index:1;padding:12px 0 7px}
+.cmp-sum{padding:0 15px 12px;border-radius:17px;background:#def4e9;overflow-wrap:anywhere}
+.cmp-sum+.cmp-sum{background:#fff0c9}
+.cmp-sum select{font:inherit;font-weight:bold;display:block;width:100%;line-height:1.4;min-height:44px;border:none;border-bottom:1px solid #193f3424;border-radius:0;color:inherit;background:transparent;cursor:pointer}
+.cmp-total strong{display:block;font-size:clamp(20px,6vw,29px);letter-spacing:-.03em;line-height:1.28;margin:8px 0 3px}
+.cmp-result:not(:empty){color:#096052;font-size:14px;font-weight:700;margin-top:5px}
+.cmp-result.over:not(:empty),#capError{color:#a13924}
+.cmp-diff,.cmp-limit{display:flex;align-items:center;gap:5px 12px;justify-content:space-between;margin:8px 0;flex-wrap:wrap}
+.cmp-diff b{color:var(--green);font-size:17px}
+.cmp-limit{font-size:14px}
+#content #cap{flex:1;width:0;text-align:right;margin:0;padding-inline:12px;max-width:260px}
+#capError:not(:empty){margin:8px 0}
+.cmp-filters{background:#e8efe8;border-radius:13px;padding:4px;gap:2px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:15px}
+.cmp-filters button{font-size:14px;min-height:37px;border-radius:10px;font-weight:600}
+.cmp-filters button[aria-pressed=true]{background:#fff;box-shadow:0 2px 4px #153b3010;color:var(--green)}
+.cmp-row{padding:13px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.cmp-row b{display:block;font-size:14px;margin-bottom:6px}
+.cmp-row .cmp-pair>div{font-size:14px;line-height:1.5;padding-left:12px;border-left:3px solid #78c4ab}
+.cmp-row .cmp-pair>div+div{border-color:#edb54f}
+.cmp-bar{margin-top:6px;border-radius:6px;height:6px;background:#e7eee7;overflow:hidden}
+.cmp-bar i{height:100%;display:block;background:#13957a}
+.cmp-pair>div+div .cmp-bar i{background:#df912a}
+.cmp-note{margin:14px 0}
+.cmp-footer{position:sticky;bottom:0;padding:11px 0 calc(11px + env(safe-area-inset-bottom));background:#fffdf8;box-shadow:0 -1px 0 #dfe9e3;text-align:center}
+.cmp-footer small{margin-top:6px}
+.cmp-footer .primary{padding:9px 4px;font-size:14px}
+.cmp-footer .primary:first-child{background:#ddf4ea;color:#0d6658}
+@media(max-width:480px){
+  dialog.compare-open{margin:auto auto 0;width:100%;max-width:100%;border-radius:24px 24px 0 0}
+  .compare-open #content{padding-inline:14px}
+  .cmp-pair{gap:8px}.cmp-sum{padding-inline:10px}
+  .cmp-footer small,.cmp-total small{font-size:12px}
+  .cmp-limit{gap:7px}
+}
+@media(max-height:560px){.cmp>.cmp-pair,.cmp-footer{position:static}}
+@media(max-width:370px){
+ .cmp-total small{display:flex;flex-wrap:wrap}
+ .cmp-total small span{flex-basis:100%}
+ .cmp-total small i{display:none}
 }
 </style>
 </head>
 <body>
-<header class="shell mast">
+<header class="top"><div class="shell mast">
 <div class="brand"><svg width="31" height="34" viewBox="0 0 32 34" aria-hidden="true"><path d="M16 1Q24 6 30 6v9Q30 27 16 33Q2 27 2 15V6Q9 6 16 1" fill="#107864"/><path d="M16 24C13 21 7 17 7 13C7 8 14 7 16 12C19 7 25 8 25 13Q25 17 16 24" fill="#fff"/></svg>深圳宝宝<span>疫苗手册</span></div>
+<nav aria-label="手册导航"><div id="tabs"></div></nav>
 <button class="soft" data-act="share" id="share">分享手册</button>
-</header>
+</div></header>
 <article class="shell hero" id="hero">
 <svg class="sky" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-<path d="M-50 275 Q220 228 508 290T990 233Q1080 201 1200 197V330H0Z" fill="#bedfca" opacity=".37"/>
-<path d="M534 334 Q766 223 948 276T1250 162V320Z" fill="#83cbb4" opacity=".28"/>
-<path d="M560 29C668 1 733 45 704 81C669 119 630 40 747 61S935 182 1180 28" fill="none" stroke="#33947f" opacity=".34" stroke-width="2.5" stroke-dasharray="6 10" stroke-linecap="round"/>
+<path d="M-50 265 Q214 228 407 277T903 213Q1040 174 1200 188V330H0Z" fill="#abe4ce" opacity=".7"/>
+<path d="M370 320 Q652 215 840 259T1240 213V320Z" fill="#88d5b9" opacity=".69"/>
+<path d="M510 85C697 186 762 30 682 60S867 219 1200 23" fill="none" stroke="#33947f" opacity=".38" stroke-width="2.2" stroke-dasharray="6 10" stroke-linecap="round"/>
+<path d="M0 300H1200V271Q1000 228 834 275Q664 316 458 295T0 300" fill="#f2e7a1" opacity=".48"/>
 </svg>
 <div class="copy">
-<div class="kicker"><span>0–3 岁</span>深圳 · 新手爸妈指南</div>
-<h1>宝宝疫苗<wbr><span>接种指南<svg viewBox="0 0 224 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12Q100 -3 220 9" stroke="#ffbc55" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span></h1>
-<p id="intro">按月龄看时间，按需选疫苗。</p>
+<div class="kicker"><span>0–3 岁</span>深圳 · 家庭接种指南</div>
+<h1>自费疫苗<wbr><span>怎么选？<svg viewBox="0 0 224 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12Q100 -3 220 9" stroke="#ffbc55" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span></h1>
+<p id="intro">看差价、比针数，按自家预算选方案。</p>
 <div id="birthCtl"></div>
 </div>
 <div id="heroArt"></div>
 </article>
-<nav aria-label="手册导航"><div id="tabs" class="shell"></div></nav>
 <main class="shell" id="main"></main>
 <noscript><div class="shell">请开启 JavaScript 使用交互手册，或直接浏览速查图。<img style="width:100%" src="poster.png" alt="深圳宝宝疫苗速查"></div></noscript>
 <footer class="shell"><p>供家庭了解常规接种安排。实际剂次、接种间隔和补种方案，请带接种证到社康核对。</p>
@@ -454,8 +597,10 @@ module.exports = {
     '同表北京民海为 494 元/剂。选定产品后，请按首剂月龄核对剂数并改价。'),
   import: example('进口 13 价肺炎球菌结合疫苗', '辉瑞制药', 729,
     '婴儿早期开始的常见方案含 3 剂基础免疫和 1 剂加强。起种较晚时需另核对。'),
-  ac: example('A+C 群流脑结合疫苗', '两剂程序，向门诊询价', null,
-    '覆盖 A、C 群。起种月龄和产品不同，剂数也可能不同。'),
+  ac: {
+    title:'A+C 群流脑结合疫苗', maker:'两剂程序，向门诊询价', amount:null,
+    note:'按两剂程序举例。产品和起种年龄会影响剂数，请与社康核对后填写每剂含费总价。'
+  },
   acwy: example('四价流脑结合疫苗', '康希诺', 451,
     '覆盖 A、C、Y、W135 群。核对包装上的“结合”字样，四价多糖疫苗的适用年龄不同。'),
   inactive: example('甲肝灭活疫苗', '北京科兴', 174,
@@ -463,9 +608,7 @@ module.exports = {
   ev: example('EV71 手足口病疫苗', '北京科兴', 224,
     '满 6 月龄可接种，主要预防 EV71 引起的手足口病，不能覆盖所有病原。'),
   flu: example('流感灭活疫苗', '上海生物（四价历史样例）', 124,
-    '满 6 月龄可选适龄灭活疫苗。每季产品和价格会变，请改填当季社康每剂总价。'),
-  var: example('水痘疫苗', '长春百克', 191,
-    '深圳建议未患过水痘的儿童在 12–24 月龄接种首剂，4–6 岁再接种第 2 剂。')
+    '满 6 月龄可选适龄灭活疫苗。每季产品和价格会变，请改填当季社康每剂总价。')
 }
 
 return module.exports})({},name=>db[name]);
@@ -723,14 +866,176 @@ module.exports = {
     name: '水痘疫苗',
     protect: '预防水痘，降低患病后出现重症的风险。',
     timing: '深圳疾控建议未患过水痘的孩子在12～24月龄接种第1剂，4～6岁接种第2剂。',
-    note: '3岁前的时间表通常只列首剂。记得保留接种记录，等宝宝满4岁再核对第2剂。',
-    url: 'https://wjw.sz.gov.cn/szcdc/ywdt/jcxx/content/post_13061417.html',
-    source: '深圳市疾控中心 · 水痘预防'
+    note: '深圳有适龄儿童免费接种项目，请向社康确认资格和供应。满 4 岁再核对第 2 剂。',
+    url: 'https://wjw.sz.gov.cn/wzx/content/post_10449821.html',
+    source: '深圳市卫健委 · 适龄儿童水痘免费项目'
   }
 };
 
 return module.exports})({},name=>db[name]);
+db['./compare']=((module,require)=>{
+'use strict'
+const M = require('./model')
+const {makePlan} = require('./engine')
+
+function cents(yuan) {
+  return Math.round(Number(yuan) * 100)
+}
+
+function money(value) {
+  return (value / 100).toFixed(2).replace(/\.00$/, '')
+}
+
+function side(opts, costs) {
+  const summary = M.summarize(opts, costs)
+  const cells = {}
+  for (const {key, values, labels} of M.groups) {
+    const label = labels[values.indexOf(opts[key])] || labels[0]
+    cells[key] = {label, amount:'0', shots:0, oral:0}
+  }
+  if (opts.combo === 'quad' || opts.combo === 'penta') cells.hib.label = cells.combo.label + '已含'
+
+  // 只拆分可选项目。固定项目和满 3 岁的流脑剂次保留在方案总数中。
+  const byPrice = {}
+  for (const d of makePlan(opts)) {
+    if (d.review || d.id === 'men-ac-polysaccharide-1') continue
+    const key = ['dtp', 'polio', 'quad', 'penta'].includes(d.key) ? 'combo' : d.key
+    const cell = cells[key]
+    if (!cell) continue
+    if (d.route === '口服') cell.oral++
+    else cell.shots++
+    if (d.paid) byPrice[d.priceKey || d.key] = cell
+  }
+  // 沿用模型按每剂取整后的费用，每个收费项目只加一次。
+  for (const charge of summary.charges) {
+    const cell = byPrice[charge.key]
+    cell.amount = cell.amount == null || charge.price == null
+      ? null : money(cents(cell.amount) + cents(charge.subtotal))
+  }
+  return {summary:{...summary, count:summary.shots + summary.oral}, cells}
+}
+
+// 差额为右侧减左侧。试算新单价时，可用第四参保留左侧原价。
+function compare(leftOpts, rightOpts, costs = {}, leftCosts = costs) {
+  const {summary:left, cells:a} = side(leftOpts, leftCosts)
+  const {summary:right, cells:b} = side(rightOpts, costs)
+  const rows = M.groups.map(({key, name, link}) => {
+    const changed = a[key].label !== b[key].label || a[key].amount !== b[key].amount
+    return {key, name, link, changed, left:a[key], right:b[key]}
+  })
+  const delta = cents(right.total) - cents(left.total)
+  const difference = {
+    money:left.needPrice || right.needPrice ? null : (delta > 0 ? '+' : '') + money(delta),
+    shots:right.shots - left.shots,
+    oral:right.oral - left.oral
+  }
+  return {left, right, difference, rows, changed:rows.filter(r => r.changed).length}
+}
+
+function differenceText({money, shots, oral}) {
+  if (money === '0' && !shots && !oral) return '费用和剂次与日历相同'
+  const parts = []
+  if (money == null) parts.push('有待填单价，暂不比总价')
+  else if (money === '0') parts.push('比日历费用不变')
+  else parts.push('比日历' + (money[0] === '+' ? '多' : '少') + ' ¥' + money.slice(1))
+  if (shots) parts.push((shots > 0 ? '多 ' : '少 ') + Math.abs(shots) + ' 针')
+  if (oral) parts.push((oral > 0 ? '口服多 ' : '口服少 ') + Math.abs(oral) + ' 次')
+  return parts.join(' · ')
+}
+
+// 仅打开该选项，Hib 单苗按常规分开程序计算。
+function optionPrice(groupKey, value, costs) {
+  const {total, needPrice} = M.summarize({combo:'basic', [groupKey]:value}, costs)
+  return needPrice ? '待填' : '¥' + total
+}
+
+module.exports = {compare, differenceText, optionPrice}
+
+return module.exports})({},name=>db[name]);
+db['./comparison-view']=((module,require)=>{
+'use strict'
+const model = require('./model')
+const { makePlan } = require('./engine')
+const { compare } = require('./compare')
+
+const money = cents => (cents / 100).toFixed(2).replace(/\.00$/, '')
+const cents = yuan => Math.round(Number(yuan) * 100)
+function options(draft) {
+  const choices = model.presets.map(p => ({ title:p.title, opts:{...p.options} }))
+  const name = model.title(draft)
+  if (!choices.some(c=>c.title===name)) choices.push({title:name, opts:{...draft}})
+  const right = choices.findIndex(c=>c.title===name) || 1
+  return {choices, left:0, right}
+}
+
+// 以整剂的分为单位分摊，未询到价的月份只提示待填。
+const stages = ['0–5 月','6–11 月','12–23 月','24–36 月']
+function periods(opts, summary) {
+  const blocks = stages.map(label=>({label, known:0, missing:0, count:0}))
+  for (const d of makePlan(opts)) {
+    if (!d.paid || d.review) continue
+    const cell = blocks[d.month < 6 ? 0 : d.month < 12 ? 1 : d.month < 24 ? 2 : 3]
+    const {price} = summary.charges.find(c=>c.key===(d.priceKey||d.key))
+    if (price == null) cell.missing++
+    else cell.known += cents(price)
+    cell.count++
+  }
+  return blocks
+}
+function priceText(known,missing) {
+  if (!missing) return '¥'+money(known)
+  return known ? '已知 ¥'+money(known) : '单价待填'
+}
+function change(n, unit) {
+  return n === 0 ? unit+'相同' : (n > 0 ? '多 ' : '少 ')+Math.abs(n)+(unit==='针数'?' 针':' 次口服')
+}
+function describe(c) {
+  const count = c.shots + c.oral
+  return {label:c.label, price:c.amount==null?'单价待填':!count?'—':'¥'+c.amount}
+}
+function overview(opts,s) {
+  const known = s.charges.some(c=>c.price!=null)
+  return {name:s.scheme, shots:s.shots, oral:s.oral, hasUnknown:s.needPrice,
+    total:cents(s.total), amount:s.needPrice && !known ? '待填' : '¥'+s.total,
+    caption:s.needPrice ? known ? '已知小计' : '需门诊报价' : '预计自费'}
+}
+function build(leftOpts, rightOpts, costs) {
+  const {left,right,difference,rows,changed} = compare(leftOpts,rightOpts,costs)
+  const a = periods(leftOpts,left), b = periods(rightOpts,right)
+  const maxFee = Math.max(1, ...a.concat(b).map(t=>t.known))
+  const block = c=>({label:priceText(c.known,c.missing), price:c.missing ? c.missing+' 剂待填' : c.count+' 剂自费',
+    percent:Math.round(100*c.known/maxFee)})
+  const diff = difference.money
+  const changeText = diff==null ? '单价待填，暂不算差价'
+    : +diff===0 ? '预计自费相同' : '右侧'+(+diff>0?'多':'少')+' ¥'+diff.replace(/^[+-]/,'')
+  return {
+    pair:[overview(leftOpts,left),overview(rightOpts,right)], changed, changeText,
+    doses:change(difference.shots,'针数')+' · '+change(difference.oral,'口服次数'),
+    rows:rows.map(r=>({key:r.key,name:r.name.replace(' · 深圳免费项目',''),changed:r.changed,
+      left:describe(r.left),right:describe(r.right)})),
+    stages:stages.map((name,i)=>({key:i,name,left:block(a[i]),right:block(b[i])})),
+    edited:left.charges.concat(right.charges).some(c=>c.edited),
+    incomplete:left.needPrice||right.needPrice
+  }
+}
+// 预算上限不持久化，不改报价。小计低于预算时不能推定完整方案也符合。
+function budget(pair, raw) {
+  const value = String(raw).trim()
+  if (!value) return {items:[], error:''}
+  if (!/^\d{1,7}(\.\d{0,2})?$/.test(value)) return {items:[],error:'请填非负金额，最多 7 位整数和 2 位小数'}
+  const limit = cents(value)
+  return {error:'',items:pair.map(s=>{
+    const d = limit-s.total
+    if (d<0) return {over:true, text:(s.hasUnknown?'至少超 ':'超出 ')+'¥'+money(-d)}
+    if (s.hasUnknown) return {over:false,text:'待补价再判断'}
+    return {over:false,text:d ? '余 ¥'+money(d) : '刚好够'}
+  })}
+}
+module.exports={options,build,budget}
+
+return module.exports})({},name=>db[name]);
 const model=db['./model'], vaccines=db['./vaccines'], prices=db['./prices'], engine=db['./engine'];
+const comparePlans=db['./compare'], comparisonView=db['./comparison-view'];
 const entries = [
   ['penta', '自费', '一针包含哪些疫苗？', '5联 五连 联合 dtap ipv hib 百白破 脊灰 巴斯德'],
   ['quad', '自费', '打四联还要单独接种脊灰吗？', '4联 四连 联合 dtap hib 百白破 民海'],
@@ -746,7 +1051,7 @@ const entries = [
   ['ev', '自费', '打完还会得手足口病吗？', 'ev-71 手足口 肠道病毒'],
   ['mmr', '免费', '麻疹、腮腺炎、风疹', '麻风 麻疹 腮腺炎 风疹 mmr'],
   ['je', '两种', '乙脑和流脑能互相替代吗？', '乙型脑炎 蚊子 减毒 灭活'],
-  ['var', '免费', '记住首剂和第二剂的年龄', '水豆 水痘'],
+  ['var', '免费', '深圳适龄儿童免费，资格请咨询社康', '水豆 水痘'],
   ['ha', '两种', '减毒和灭活的接种次数不同', '甲型肝炎 减毒 灭活']
 ].map(([id, type, hint, aliases]) => {
   const name = vaccines[id].name
@@ -754,16 +1059,18 @@ const entries = [
 })
 
 function findEntries(query, group) {
-  const term = query.trim().toLowerCase()
+  const normalize = value=>value.toLowerCase().replace(/[\s·+＋-]/g,'')
+  const term = normalize(query)
   return entries.filter(row =>
-    (group === '全部' || group === row.type || row.type === '两种') && row.words.includes(term)
+    (group === '全部' || group === row.type || row.type === '两种') &&
+    (!term || row.words.split(' ').some(token=>normalize(token).includes(term)) || normalize(row.name).includes(term))
   ).map(({id, name, type, hint}) => ({id, name, type, hint}))
 }
 
 
 const priceKeys = {
   men: ['ac', 'acwy'], ha: ['inactive'], hib: ['hib'], penta: ['penta'], quad: ['quad'],
-  rota: ['mono', 'tri', 'rota'], pcv: ['domestic', 'import'], ev: ['ev'], flu: ['flu'], var: ['var']
+  rota: ['mono', 'tri', 'rota'], pcv: ['domestic', 'import'], ev: ['ev'], flu: ['flu']
 }
 const variants = { ac: 'men', acwy: 'men', inactive: 'ha', mono: 'rota', tri: 'rota', domestic: 'pcv', import: 'pcv' }
 const careSources = [
@@ -806,9 +1113,10 @@ function vaccinePage(key) {
   const also = related[key]
   const keys = priceKeys[key] || []
   const options = keys.map(k => prices[k])
-  const type = ['men', 'je', 'ha'].includes(key) ? '免费 / 自费可选' : options.length ? '自费选择' : '常规免费'
+  const type = key === 'var' ? '深圳免费项目' : ['men', 'je', 'ha'].includes(key) ? '免费 / 自费可选' : options.length ? '自费选择' : '常规免费'
   return {
     key, title: item.name, intro: item.protect, item, type, options,
+    planGroup: key==='quad'||key==='penta'||key==='dtp'||key==='polio' ? 'combo' : (options.length||key==='var'?key:''),
     combo: key === 'quad' || key === 'penta',
     also: also ? { key: also, name: vaccines[also].name } : null,
     sourceGroups: [{ name: '资料依据', refs: [{ source: item.source, url: item.url }].concat(options.length ? [priceSource] : []) }]
@@ -833,16 +1141,19 @@ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>'
 };
 function icon(k,n=21){return '<svg viewBox="0 0 24 24" width="'+n+'" height="'+n+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>'}
 
-delete priceKeys.var; delete prices.var;
 const artMap={"newborn":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9Im5ldy10aXRsZSI+CiAgPHRpdGxlIGlkPSJuZXctdGl0bGUiPuaciOS6ruWSjOaYn+aYn+S4i++8jOWuneWuneijueWcqOiWhOiNt+e7v+ilgeikk+mHjOWuiemdmeWcsOedoeedgOS6hjwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im5ldy1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im5ldy1ibHVzaCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjg4NzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkxNzMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibmV3LWhhaXIiIHgxPSIuMiIgeDI9Ii42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNjRjNTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTJmMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im5ldy1zdW4iIHgyPSIuMTUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibmV3LW1pbnQiIHgxPSIuMiIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNTBkMmFmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxYWIzOTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTg0NzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cGF0aCBpZD0ibmV3LXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNiOWVkZGEiIGQ9Ik0yOCAxNTNDNDMgMTIyIDc1IDExOSA5MiA3OEMxMTkgMTIgMjA5IDUyIDIzOCA5OEMyNjIgMTM2IDMyMCA5OSAzMzcgMTcyQzM1OCAyNjYgMjQ5IDMwOSAxNTUgMjc4QzExMCAyNjMgMTA1IDIzNiA1OCAyMzFDMjIgMjI3IDEyIDE4MyAyOCAxNTNaIi8+CiAgPGVsbGlwc2UgY3g9IjE5OSIgY3k9IjI5NiIgcng9IjExMCIgcnk9IjEyIiBmaWxsPSIjMTY4ODc0IiBvcGFjaXR5PSIuMTMiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI25ldy1zdW4pIiBkPSJNMjYzIDIyQzI0NiA1NyAyODMgOTQgMzIwIDcyQzMxNCAxMDAgMjc4IDExMSAyNTIgOTJTMjI1IDMzIDI2MyAyMloiLz4KICA8dXNlIGhyZWY9IiNuZXctc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5MyA0MCkgc2NhbGUoMS4yMikiIGZpbGw9IiNmZmIzMzkiLz4KICA8dXNlIGhyZWY9IiNuZXctc3BhcmsiIHg9IjQ0IiB5PSI1OCIgZmlsbD0iI2ZmYjMzOSIvPgogIDx1c2UgaHJlZj0iI25ldy1zcGFyayIgeD0iNjEiIHk9IjI1MiIgZmlsbD0iI2ZmYjMzOSIvPgogIDx1c2UgaHJlZj0iI25ldy1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE3IDE2Mikgc2NhbGUoLjg1KSIgZmlsbD0iI2ZmZiIvPgogIDx1c2UgaHJlZj0iI25ldy1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAgMTkzKSBzY2FsZSguNykiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSIyMTgiIGN5PSIyNSIgcj0iNSIgZmlsbD0iIzM3YjM5NiIvPgogIDxjaXJjbGUgY3g9Ijk5IiBjeT0iMjc3IiByPSI1IiBmaWxsPSIjMzdiMzk2Ii8+CiAgPGNpcmNsZSBjeD0iMzIyIiBjeT0iMjMzIiByPSI1IiBmaWxsPSIjZmZiMzM5Ii8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMwIDE4MCAxNjApIj4KICAgIDxwYXRoIGZpbGw9IiMwYjk1N2YiIGQ9Ik04MSAxMDFDNzcgNDcgMTI1IDMgMTgwIDNDMjM3IDMgMjc5IDQ0IDI3OSAxMDBMMjc0IDIxNUMyNzEgMjc2IDIzMiAzMTUgMTgwIDMxNVM4OCAyNzUgODYgMjE1WiIvPgogICAgPHBhdGggZmlsbD0iIzYwZDliYyIgZD0iTTgxIDEwNEM3NyA0NyAxMjUgMyAxODAgM0MyMzcgMyAyNzkgNDQgMjc5IDEwMFEyNjUgMTg0IDE4MCAxODFRODcgMTc5IDgxIDEwNFoiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmY2ZGMiIGQ9Ik05MCAxMTJDODMgNjEgMTIzIDEzIDE4MCAxM1MyNzYgNjAgMjcwIDExMUwyMzkgMTcySDEyMVoiLz4KICAgIDxjaXJjbGUgY3g9IjExMSIgY3k9IjExNCIgcj0iMTUiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxjaXJjbGUgY3g9IjI0OSIgY3k9IjExNCIgcj0iMTUiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxwYXRoIGQ9Ik0xMDQgMTE1UTEwNiAxMDUgMTE0IDExNE0yNTYgMTE1UTI1NCAxMDUgMjQ2IDExNCIgc3Ryb2tlPSIjZTc4YzY4IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZmlsbD0idXJsKCNuZXctc2tpbikiIGQ9Ik0xMDkgMTAyQzEwOSA1NSAxMzkgMzQgMTgwIDM0QzIyMSAzNCAyNTEgNTYgMjUxIDEwMkMyNTEgMTE1IDI1OSAxMjQgMjUwIDE0M0MyMzggMTY2IDIwOSAxNzIgMTgwIDE3MlMxMjAgMTY1IDExMCAxNDNDMTAyIDEyNyAxMDkgMTE5IDEwOSAxMDJaIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI25ldy1oYWlyKSIgZD0iTTEwOSAxMDFDMTA2IDg5IDExMCA3MSAxMTcgNjRRMTE5IDUwIDEzNiA0N1ExNDUgMjkgMTY4IDM0UTE5MCAyMSAyMDMgMzdRMjE2IDMzIDIyNSA0OEMyNDYgNTcgMjUzIDc3IDI1MSAxMDFRMjQyIDk0IDI0MSA3NlEyMjcgNzcgMjIyIDYwUTE5OSA2MiAxOTUgNTFDMTkyIDcyIDE2NiA3OCAxNjIgNjFRMTcyIDY1IDE3MSA1NEMxNTcgNjMgMTQ1IDYzIDE0MCA1OFExMzYgNjkgMTIxIDc0UTEyMCA5MyAxMDkgMTAxWiIvPgogICAgPHBhdGggZD0iTTE0NCA0NlExNTMgNDAgMTYzIDQzIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzY3NmEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8ZyBmaWxsPSJ1cmwoI25ldy1ibHVzaCkiPgogICAgICA8ZWxsaXBzZSBjeD0iMTMyIiBjeT0iMTI4IiByeD0iMjMiIHJ5PSIxNyIvPgogICAgICA8ZWxsaXBzZSBjeD0iMjI4IiBjeT0iMTI4IiByeD0iMjMiIHJ5PSIxNyIvPgogICAgPC9nPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPHBhdGggZD0iTTEzNiA5NlExNDIgOTEgMTUwIDkzTTIxMCA5M1EyMTggOTEgMjI0IDk2IiBzdHJva2U9IiM5YzVlNDUiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMzMgMTA5UTE0NSAxMjEgMTU3IDExME0yMDMgMTEwUTIxNSAxMjEgMjI3IDEwOSIgc3Ryb2tlPSIjNDkzMTJkIiBzdHJva2Utd2lkdGg9IjUuNSIvPgogICAgICA8cGF0aCBkPSJNMTc2IDEyMlExODAgMTI1IDE4NCAxMjIiIHN0cm9rZT0iI2VhOTU2OSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICAgICAgPHBhdGggZD0iTTE2OSAxMzRRMTgwIDE0MiAxOTEgMTM0IiBzdHJva2U9IiM5MDNmMzkiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPC9nPgogICAgPHBhdGggZmlsbD0idXJsKCNuZXctc3VuKSIgZD0iTTk1IDE0N1ExODAgMTgyIDI2NSAxNDdMMjU2IDI0MEgxMDFaIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZmM2M5IiBkPSJNMTE0IDE3MFExODAgMTk4IDI0NiAxNzBMMjM1IDE4NFExODAgMjA2IDEyNSAxODRaIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI25ldy1taW50KSIgZD0iTTgwIDExMlE3OCA5NyA5MiAxMDhRMTQ3IDE2MCAyNDEgMjE4TDI1OCAyNTZDMjM5IDMwMCAxOTYgMzIwIDE1MyAzMTBDMTA4IDI5OSA4NiAyNjIgODQgMjA4WiIvPgogICAgPHBhdGggZD0iTTgyIDExMlExMzAgMTY2IDIyMiAyMTgiIHN0cm9rZT0iIzkwZjFkNyIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBmaWxsPSIjMDg3ODY1IiBvcGFjaXR5PSIuMzYiIGQ9Ik04OSAyMzZRMTk4IDE4NyAyNzIgMTEyTDI3NyAxNDFRMTUyIDIzNyAxMDAgMjY3WiIvPgogICAgPHBhdGggZmlsbD0idXJsKCNuZXctbWludCkiIGQ9Ik05NCAyNDVRMjA1IDE5MSAyNzAgMTEwUTI4MSA5OCAyODEgMTE3TDI3OCAxOTNDMjc1IDI4MSAyMjcgMzIxIDE2MiAzMTJRMTEyIDMwNSA5NCAyNDVaIi8+CiAgICA8cGF0aCBkPSJNOTkgMjQ3UTIxMyAxOTQgMjc3IDExMyIgc3Ryb2tlPSIjOTRmMmRhIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmYyYzQiIGQ9Ik0xOTMgMjI4QzE4MyAyMTMgMTU5IDIyOSAxOTQgMjQ4QzIyNyAyMjYgMjAzIDIxMyAxOTMgMjI4WiIvPgogICAgPGcgZmlsbD0iIzk3ZWFjZiI+CiAgICAgIDx1c2UgaHJlZj0iI25ldy1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE4IDE4Nikgc2NhbGUoLjY1KSIvPgogICAgICA8dXNlIGhyZWY9IiNuZXctc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0NSAxOTkpIHNjYWxlKC42NSkiLz4KICAgICAgPHVzZSBocmVmPSIjbmV3LXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTkgMjc0KSBzY2FsZSguNikiLz4KICAgICAgPGNpcmNsZSBjeD0iMjM2IiBjeT0iMjU5IiByPSI1Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjEzOSIgY3k9IjI0OCIgcj0iNCIvPgogICAgICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIyMDIiIHI9IjQiLz4KICAgICAgPGNpcmNsZSBjeD0iMTk0IiBjeT0iMjg4IiByPSI0Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K","baby":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImJiLXRpdGxlIj4KICA8dGl0bGUgaWQ9ImJiLXRpdGxlIj7nqb/nnYDpu4ToibLmnaHnurnooavnmoTlrp3lrp3mirHnnYDluKbnmb3oibLlr7nli77nmoTnu7/oibLnm77niYzvvIzlvIDlv4PlnLDnrJHnnYA8L3RpdGxlPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiYi1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJiLWJsdXNoIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmODg3NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmOTE3MyIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYi1oYWlyIiB4MT0iLjIiIHgyPSIuNiIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMjY0YzUwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTEyZjM1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYi1zaGlydCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmItc2hpZWxkIiB4MT0iLjIiIHgyPSIuODUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzUwZDJhZiIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjMWFiMzk0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDk4NDc1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdGggaWQ9ImJiLXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgICA8cGF0aCBpZD0iYmItdG9wIiBkPSJNMTQ1IDE2NlE3OCAxNzUgNjAgMjI1QzUyIDI1MyA3NSAyNzUgMTAzIDI2NEwxMDYgMjg1UTE1NyAzMDcgMjM1IDI4M0wyNTIgMjUyUTI5MyAyNDggMjgxIDIxNUMyNzQgMTg1IDIxNSAxNjEgMTQ1IDE2NloiLz4KICAgIDxjbGlwUGF0aCBpZD0iYmItdG9wY2xpcCI+PHVzZSBocmVmPSIjYmItdG9wIi8+PC9jbGlwUGF0aD4KICAgIDxwYXRoIGlkPSJiYi1ndWFyZCIgZD0iTTAtNjlDMTktNTcgNDEtNTEgNjItNDhRNzAtNDcgNjktMzhMNjctMTRDNjQgMjQgNDIgNTQgNSA3MVEwIDc0LTUgNzFDLTQyIDU0LTY0IDI0LTY3LTE0TC02OS0zOFEtNzAtNDctNjItNDhDLTQxLTUxLTE5LTU3IDAtNjlaIi8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNiOWVkZGEiIGQ9Ik02NCAyNDJDMTYgMjE0IDEzIDE1MiA1MyAxMTVDOTAgODAgMTU3IDEzMSAyMzAgNzRDMjgzIDMzIDM0OSA5MCAzMTUgMTUyQzI5MiAxOTUgMzYzIDIzNSAzMDIgMjY1QzI0MSAyOTQgMTM1IDI5MiA2NCAyNDJaIi8+CiAgPHVzZSBocmVmPSIjYmItc3BhcmsiIHg9IjQ4IiB5PSI4MiIgZmlsbD0iI2ZmYjMzOSIvPgogIDx1c2UgaHJlZj0iI2JiLXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODIgNDUpIHNjYWxlKDEuNDUpIiBmaWxsPSIjZmZiYTQwIi8+CiAgPHVzZSBocmVmPSIjYmItc3BhcmsiIHg9IjMyMiIgeT0iMTY4IiBmaWxsPSIjZmZmIi8+CiAgPHVzZSBocmVmPSIjYmItc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzIDIwNSkgc2NhbGUoLjcpIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMzE4IiBjeT0iNjMiIHI9IjUiIGZpbGw9IiM0MmI2OWUiLz4KICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjI1NiIgcj0iNiIgZmlsbD0iI2ZmYmE0NSIvPgogIDxlbGxpcHNlIGN4PSIxODYiIGN5PSIyOTYiIHJ4PSIxMTMiIHJ5PSIxMiIgZmlsbD0iIzE2ODg3NCIgb3BhY2l0eT0iLjEzIi8+CiAgPHVzZSBocmVmPSIjYmItdG9wIiBmaWxsPSJ1cmwoI2JiLXNoaXJ0KSIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNiYi10b3BjbGlwKSIgc3Ryb2tlPSIjZmZmNWQ1IiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGQ9Ik01NSAxNzZRMTA5IDIxNCAxODYgMjEzTTQ5IDIwMVExMTIgMjM3IDE5NCAyMzVNNDggMjI0UTExMCAyNTkgMTk0IDI1N001NyAyNTBRMTE3IDI3OSAxODIgMjc5TTIzNSAyMDNMMjg0IDE3N00yNTYgMjE5TDI5MSAyMDAiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iI2U2OTYyNyIgZD0iTTk0IDI2NlExMDAgMjQ5IDExOSAyMzlMMTY1IDIzMEwxNTQgMjg1UTExNCAyODMgMTAzIDI2NFoiIG9wYWNpdHk9Ii41Ii8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTggMTYxIDExMSkiPgogICAgPGVsbGlwc2UgY3g9IjE1NyIgY3k9IjE4MiIgcng9IjQwIiByeT0iMTgiIGZpbGw9IiNmZmY1ZDUiLz4KICAgIDxlbGxpcHNlIGN4PSIxNTciIGN5PSIxNzkiIHJ4PSIzMCIgcnk9IjE1IiBmaWxsPSIjZTk5NDZhIi8+CiAgICA8Y2lyY2xlIGN4PSI3MyIgY3k9IjExNyIgcj0iMjAiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxjaXJjbGUgY3g9IjI0OSIgY3k9IjExNyIgcj0iMjAiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxwYXRoIHN0cm9rZT0iI2U3OGM2OCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiIGQ9Ik02NCAxMTlRNjYgMTA2IDc4IDExOE0yNTggMTE5UTI1NSAxMDYgMjQ1IDExOCIvPgogICAgPHBhdGggZmlsbD0idXJsKCNiYi1za2luKSIgZD0iTTc1IDk5Qzc2IDUwIDExNCAyNSAxNjAgMjVTMjQ2IDU0IDI0NiA5OUMyNDYgMTEzIDI1NSAxMjMgMjQ4IDE0M0MyMzggMTc2IDE5NiAxODcgMTYwIDE4N0MxMjEgMTg3IDc4IDE3NSA3MSAxNDRDNjcgMTI2IDc1IDExNiA3NSA5OVoiLz4KICAgIDxwYXRoIGZpbGw9InVybCgjYmItaGFpcikiIGQ9Ik03NSAxMTBRNjIgOTMgNzIgNzNDNjQgNTUgODIgMzUgOTggMzVRMTA4IDExIDE0MiAxN0MxNTgtMyAxODkgNSAxOTQgMTlDMjE5IDEyIDI0MCAzNiAyMzggNDdDMjU3IDU3IDI1OSA4NSAyNDYgMTA3QzI0MSAxMDUgMjM4IDg5IDIzNiA3OFEyMjAgNzMgMjIwIDU3QzIwOSA2NyAxOTEgNjIgMTg3IDU0QzE3NSA4MyAxMzEgNzggMTM0IDUyUTEyMiA3MiAxMDIgNjRRMTAwIDgyIDg0IDg1TDgwIDEwNVoiLz4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3Njc2YSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0xMDQgNDNRMTE1IDI4IDEzMSAzMk0xNTEgMjhRMTY0IDE2IDE3NyAyNSIvPgogICAgPGcgZmlsbD0iIzQ5MzEyZCI+CiAgICAgIDxlbGxpcHNlIGN4PSIxMjIiIGN5PSIxMTIiIHJ4PSI4LjQiIHJ5PSIxMS40Ii8+CiAgICAgIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMTIiIHJ4PSI4LjQiIHJ5PSIxMS40Ii8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDgiIHI9IjMiLz48Y2lyY2xlIGN4PSIxOTgiIGN5PSIxMDgiIHI9IjMiLz48L2c+CiAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3OTQzMzgiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTEwIDkxUTExOCA4NCAxMjggODhNMTk0IDg4UTIwNCA4NCAyMTIgOTEiLz4KICAgIDxlbGxpcHNlIGN4PSIxMDMiIGN5PSIxMzUiIHJ4PSIyNyIgcnk9IjIwIiBmaWxsPSJ1cmwoI2JiLWJsdXNoKSIvPgogICAgPGVsbGlwc2UgY3g9IjIxOSIgY3k9IjEzNSIgcng9IjI3IiByeT0iMjAiIGZpbGw9InVybCgjYmItYmx1c2gpIi8+CiAgICA8cGF0aCBkPSJNMTU2IDEyNlExNjEgMTMwIDE2NiAxMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VhOTU2OSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGZpbGw9IiM3OTM4MzAiIGQ9Ik0xNDAgMTM5UTE2MSAxNDIgMTgyIDEzOUMxODEgMTY2IDE0MiAxNjYgMTQwIDEzOSIvPgogICAgPHBhdGggZmlsbD0iI2ZmN2E2ZSIgZD0iTTE0NyAxNTRRMTYwIDE0MiAxNzUgMTU0UTE2MSAxNjUgMTQ3IDE1NCIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE1MyAxNDBIMTY5VjE0M1ExNjggMTQ3IDE2MSAxNDVRMTU0IDE0NyAxNTMgMTQzWiIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSIjZjZhNzc4IiBkPSJNMjUyIDIyMkMyNjkgMjM2IDI3OCAyMTkgMjc5IDIwNVEzMDIgMjIxIDI5NCAyNDFRMjg2IDI2MiAyNTUgMjYwWiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwNyAyMzYpIHJvdGF0ZSg4KSI+CiAgICA8dXNlIGhyZWY9IiNiYi1ndWFyZCIgeT0iNiIgZmlsbD0iIzBhNzM2OSIvPgogICAgPHVzZSBocmVmPSIjYmItZ3VhcmQiIGZpbGw9InVybCgjYmItc2hpZWxkKSIgc3Ryb2tlPSIjMGQ5MDdkIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHVzZSBocmVmPSIjYmItZ3VhcmQiIHRyYW5zZm9ybT0ic2NhbGUoLjg0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTVmOWRjIiBzdHJva2Utd2lkdGg9IjMuNSIgb3BhY2l0eT0iLjgyIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMSIgZD0iTTAtNTZRLTI3LTQzLTU3LTM5US01OSAyNSAwIDYwWiIvPgogICAgPHBhdGggZD0iTS0yNy00TC03IDE2TDI5LTIyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSJ1cmwoI2JiLXNraW4pIiBkPSJNOTYgMjIyUTEwOSAyMjcgMTI2IDIxN0MxMzEgMjA4IDEzNCAyMDMgMTQwIDIwMlExNTEgMjAwIDE0NSAyMTJMMTU4IDIxMUMxNzAgMjEwIDE3MSAyMjIgMTY0IDIyNEMxNzEgMjI5IDE2OSAyMzcgMTYyIDIzOEMxNjYgMjQ1IDE1OSAyNTEgMTUwIDI1MEMxMzUgMjUxIDExOSAyNjYgMTAxIDI2NkM3NSAyNjUgNzcgMjI2IDk2IDIyMloiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlNjk5NmUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTY0IDIyNEwxNTEgMjI1TTE2MiAyMzhMMTUxIDIzOCIvPgogIDxwYXRoIGZpbGw9InVybCgjYmItc2tpbikiIGQ9Ik0yODggMjEwQzI4NCAyMDMgMjgyIDE5OCAyNzYgMjAxTDI3NSAyMTFMMjY1IDIwOUMyNTUgMjA3IDI1MSAyMTYgMjU4IDIyMlEyNDYgMjI4IDI1NSAyMzVDMjQ4IDI0MiAyNTkgMjUxIDI3MyAyNTJDMzAwIDI1NSAzMDYgMjI0IDI4OCAyMTBaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTY5OTZlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI1OCAyMjJMMjY5IDIyNE0yNTUgMjM1TDI2NiAyMzciLz4KPC9zdmc+Cg==","sitter":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InNpdC10aXRsZSI+CiAgPHRpdGxlIGlkPSJzaXQtdGl0bGUiPuWuneWuneWdkOedgOe/u+eci+S4gOacrOacieWwj+m4reWtkOWbvuahiOeahOe7mOacrDwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InNpdC1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InNpdC1ibHVzaCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjg4NzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkxNzMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2l0LWhhaXIiIHgxPSIuMiIgeDI9Ii42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNjRjNTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTJmMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNpdC1zdW4iIHgyPSIuMTUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2l0LW1pbnQiIHgxPSIuMiIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNTBkMmFmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxYWIzOTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTg0NzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cGF0aCBpZD0ic2l0LXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNiOWVkZGEiIGQ9Ik00OCAyMjBDMjkgMTkxIDQ2IDE3NSAzMiAxNTFDOSAxMTEgNTEgNjEgOTggNzRDMTQ4IDg4IDE4OSAxMDMgMjI4IDczQzMwMSAxOCAzNTYgMTAxIDMxOSAxNTJRMjk0IDE4NCAzMTUgMjA5QzM1NSAyODAgMjU5IDI5NiAxOTggMjc1QzE0MiAyNTcgOTEgMjkwIDQ4IDIyMFoiLz4KICA8ZWxsaXBzZSBjeD0iMTgyIiBjeT0iMjkzIiByeD0iMTM1IiByeT0iMTQiIGZpbGw9IiMxNjg4NzQiIG9wYWNpdHk9Ii4xMyIvPgogIDx1c2UgaHJlZj0iI3NpdC1zcGFyayIgeD0iNjkiIHk9IjUxIiBmaWxsPSIjZmZiMzM5Ii8+CiAgPHVzZSBocmVmPSIjc2l0LXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODcgNTEpIHNjYWxlKDEuMTUpIiBmaWxsPSIjZmZiYTQwIi8+CiAgPHVzZSBocmVmPSIjc2l0LXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODkgMTQ4KSBzY2FsZSguOCkiIGZpbGw9IiNmZmYiLz4KICA8dXNlIGhyZWY9IiNzaXQtc3BhcmsiIHg9IjY1IiB5PSIxNzQiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSIzOSIgY3k9Ijg1IiByPSI1IiBmaWxsPSIjNDJiNjllIi8+CiAgPGNpcmNsZSBjeD0iMzIxIiBjeT0iMTgwIiByPSI1IiBmaWxsPSIjZmZiMzM5Ii8+CiAgPHBhdGggZmlsbD0iIzBiODg3NSIgZD0iTTEwMCAyMjdDNTQgMjA4IDM4IDI3MSA4NyAyODJRMTgwIDMwMCAyNzMgMjgyQzMxOSAyNzAgMzA4IDIwOCAyNjAgMjI3TDIyMiAyNDVIMTM4WiIvPgogIDxnIGlkPSJzaXQtZm9vdCI+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI3NpdC1taW50KSIgZD0iTTEwNSAyMzRRNTMgMjAxIDQ3IDIzOEM0MiAyNjUgNzUgMjc5IDEwNyAyNzhaIi8+CiAgICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMjIgODQgMjY5KSI+CiAgICAgIDxlbGxpcHNlIGN4PSI4NCIgY3k9IjI3MSIgcng9IjI2IiByeT0iMzQiIGZpbGw9IiNmZmY5ZTQiLz4KICAgICAgPGVsbGlwc2UgY3g9IjgxIiBjeT0iMjcxIiByeD0iMjEiIHJ5PSIzMCIgZmlsbD0iI2ZmZDlhNCIvPgogICAgICA8cGF0aCBkPSJNNjAgMjY3UTY0IDIzMyA5MSAyNDRRMTAxIDI0OCAxMDIgMjYwUTc5IDI1NCA2MCAyNjdaTTYzIDI4OFE4MiAyNzggMTAxIDI4N1E4MiAzMTYgNjMgMjg4IiBmaWxsPSIjZmZiNDM4Ii8+CiAgICA8L2c+CiAgPC9nPgogIDx1c2UgaHJlZj0iI3NpdC1mb290IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjApIHNjYWxlKC0xIDEpIi8+CiAgPHBhdGggZmlsbD0idXJsKCNzaXQtc3VuKSIgZD0iTTE3OCAxNDFDMTIxIDE0MSA5MSAxNjEgOTAgMjIxUTE3MyAyNjYgMjcyIDIyMUMyNzAgMTYzIDIzNiAxNDEgMTc4IDE0MVoiLz4KICA8cGF0aCBkPSJNMTA2IDE2NlExODAgMjE0IDI1NCAxNjZNOTQgMTkxUTE4MCAyMzggMjY2IDE5MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmMmNiIiBzdHJva2Utd2lkdGg9IjkiLz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSg1IDE4MCA5MykiPgogICAgPGVsbGlwc2UgY3g9IjE4MCIgY3k9IjE0OSIgcng9IjMzIiByeT0iMjAiIGZpbGw9IiNmZmY0ZDQiLz4KICAgIDxlbGxpcHNlIGN4PSIxODAiIGN5PSIxNDkiIHJ4PSIyNiIgcnk9IjE1IiBmaWxsPSIjZjU5MTYwIi8+CiAgICA8Y2lyY2xlIGN4PSIxMDYiIGN5PSIxMDIiIHI9IjE3IiBmaWxsPSIjZmZiZDkyIi8+CiAgICA8Y2lyY2xlIGN4PSIyNTQiIGN5PSIxMDIiIHI9IjE3IiBmaWxsPSIjZmZiZDkyIi8+CiAgICA8cGF0aCBkPSJNOTkgMTA0UTEwMCA5NCAxMTAgMTAxTTI2MSAxMDRRMjYwIDk0IDI1MCAxMDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U3OGM2OCIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZmlsbD0idXJsKCNzaXQtc2tpbikiIGQ9Ik0xMDkgODlDMTA5IDQ4IDEzOCAyNSAxODAgMjVTMjUxIDQ4IDI1MSA4OUMyNTEgMTAyIDI2MSAxMTcgMjQ3IDEzNUMyMjIgMTY4IDEzOCAxNjggMTEzIDEzNUM5OSAxMTcgMTA5IDEwMiAxMDkgODlaIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI3NpdC1oYWlyKSIgZD0iTTEwOCA5N1E5NSA4NCAxMDQgNjRDOTYgNDggMTEwIDMxIDEyNCAzMVExMzMgOSAxNTcgMTZDMTcwIDMgMTk0IDMgMjA1IDE4QzIyNSAxMiAyNDEgMzMgMjQwIDQwQzI2MCA0OCAyNjMgNzcgMjUxIDk2UTI0NCA5MiAyNDQgNzJRMjMwIDY3IDIyOSA1MlEyMTcgNjQgMjAxIDQ5QzE5MSA3MiAxNTEgNjIgMTU2IDQ0UTE0NiA2MCAxMzAgNTdRMTMxIDczIDExNCA3NFoiLz4KICAgIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICAgIDxwYXRoIHN0cm9rZT0iIzQ3Njc2YSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMTI4IDM4UTEzNyAyNCAxNTAgMjlNMTY1IDI2UTE3OCAxNiAxODggMjIiLz4KICAgICAgPHBhdGggc3Ryb2tlPSIjNzk0MzM4IiBzdHJva2Utd2lkdGg9IjMuNyIgZD0iTTEzNyA4MFExNDQgNzQgMTUyIDc3TTIwOCA3N1EyMTYgNzQgMjIzIDgwIi8+CiAgICAgIDxwYXRoIHN0cm9rZT0iI2VhOTU2OSIgc3Ryb2tlLXdpZHRoPSIzLjUiIGQ9Ik0xNzYgMTA4UTE4MCAxMTIgMTg0IDEwOCIvPgogICAgPC9nPgogICAgPGcgZmlsbD0iIzQ5MzEyZCI+PGVsbGlwc2UgY3g9IjE0OSIgY3k9IjEwMCIgcng9IjciIHJ5PSI5LjUiLz48ZWxsaXBzZSBjeD0iMjExIiBjeT0iMTAwIiByeD0iNyIgcnk9IjkuNSIvPjwvZz4KICAgIDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE0NyIgY3k9Ijk3IiByPSIyLjYiLz48Y2lyY2xlIGN4PSIyMDkiIGN5PSI5NyIgcj0iMi42Ii8+PC9nPgogICAgPGcgZmlsbD0idXJsKCNzaXQtYmx1c2gpIj48ZWxsaXBzZSBjeD0iMTMxIiBjeT0iMTE3IiByeD0iMjMiIHJ5PSIxNiIvPjxlbGxpcHNlIGN4PSIyMjkiIGN5PSIxMTciIHJ4PSIyMyIgcnk9IjE2Ii8+PC9nPgogICAgPHBhdGggZmlsbD0iIzc5MzgzMCIgZD0iTTE2NCAxMTlRMTgwIDEyMiAxOTYgMTE5QzE5NCAxMzkgMTY2IDEzOSAxNjQgMTE5WiIvPgogICAgPHBhdGggZmlsbD0iI2ZmN2E2ZSIgZD0iTTE2OSAxMzBRMTgwIDEyMSAxOTEgMTMwUTE4MCAxMzkgMTY5IDEzMCIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE3NCAxMjBIMTg2VjEyM1ExODAgMTI1IDE3NCAxMjNaIi8+CiAgPC9nPgogIDxwYXRoIGZpbGw9IiNmZmY0ZDQiIGQ9Ik0xMDQgMTY5UTE0NSAxNjUgMTgwIDE5MVEyMTUgMTY1IDI1NiAxNjlMMjQ2IDI0NEgxMTRaIi8+CiAgPHBhdGggZmlsbD0iI2ZmZmRmMiIgZD0iTTExMSAxNjFRMTUzIDE2MiAxODAgMTkxUTIwNyAxNjIgMjQ5IDE2MVYxOTVIMTExWiIvPgogIDxwYXRoIGZpbGw9IiMwZTcxNjYiIGQ9Ik0xODAgMTg2TDI1NyAxNzVRMjY2IDE3MyAyNjUgMTg0TDI1MyAyNjRMMTgxIDI4MkwxMDcgMjY0TDk1IDE4NFE5NCAxNzMgMTAzIDE3NVoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI3NpdC1taW50KSIgZD0iTTE4MCAxOTBMMjY0IDE3OEwyNTEgMjU5TDE4MCAyNzdMMTA5IDI1OUw5NiAxNzhaIi8+CiAgPHBhdGggZmlsbD0iIzE1OTc4NiIgZD0iTTE4MCAxOTBMMTgwIDI3N0wxMDkgMjU5TDk2IDE3OFoiLz4KICA8cGF0aCBkPSJNMTgwIDE5MFYyNzYiIHN0cm9rZT0iIzA4Njk1ZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMjE3IDIyMSkiPgogICAgPHBhdGggZmlsbD0idXJsKCNzaXQtc3VuKSIgZD0iTTE5NCAyMjFRMjA0IDIyNSAyMTMgMjIwQzE5NyAxOTAgMjQ1IDE5MSAyMzIgMjIwUTIzOCAyMzggMjE3IDI0MFExOTYgMjQxIDE5NCAyMjFaIi8+CiAgICA8Y2lyY2xlIGN4PSIyMjciIGN5PSIyMDgiIHI9IjIuNSIgZmlsbD0iIzRlMzAyMiIvPgogICAgPHBhdGggZmlsbD0iI2ZmN2I0MiIgZD0iTTIzMiAyMTJMMjQzIDIxNVEyNDAgMjIxIDIzMiAyMThaIi8+CiAgICA8cGF0aCBkPSJNMjA1IDIyNlEyMTQgMjMyIDIyMSAyMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VkOGYzMSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+CiAgPHVzZSBocmVmPSIjc2l0LXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDAgMjIxKSBzY2FsZSguNzgpIiBmaWxsPSIjODVlY2QyIi8+CiAgPGNpcmNsZSBjeD0iMTU0IiBjeT0iMjQwIiByPSIzLjUiIGZpbGw9IiM4NWVjZDIiLz4KICA8ZyBpZD0ic2l0LWdyaXAiPgogICAgPHBhdGggZD0iTTk4IDIwMUM3MiAyMDkgNzkgMjM5IDEwNCAyMzlMMTE2IDIzN1ExMjYgMjM0IDExOSAyMjZRMTI2IDIyMCAxMTggMjE0UTEyMSAyMDkgMTE0IDIwNkwxMDMgMjA1UTEwMiAyMDEgOTggMjAxWiIgZmlsbD0idXJsKCNzaXQtc2tpbikiLz4KICAgIDxwYXRoIGQ9Ik0xMTggMjE0TDExMSAyMTNNMTE5IDIyNkwxMTEgMjI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNzk2NjgiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+CiAgPHVzZSBocmVmPSIjc2l0LWdyaXAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2MCkgc2NhbGUoLTEgMSkiLz4KPC9zdmc+Cg==","toddler":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRvZC10aXRsZSI+CiAgPHRpdGxlIGlkPSJ0b2QtdGl0bGUiPuiDjOedgOiWhOiNt+e7v+Wwj+S5puWMheeahOW5vOWEv+epv+edgOm7hOiJsuadoee6ueihq++8jOeskeedgOWQkeS9oOaMpeaJizwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InRvZC1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InRvZC1ibHVzaCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjg4NzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkxNzMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idG9kLWhhaXIiIHgxPSIuMiIgeDI9Ii42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNjRjNTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTJmMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRvZC1zdW4iIHgyPSIuMTUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idG9kLW1pbnQiIHgxPSIuMiIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNTBkMmFmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxYWIzOTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTg0NzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cGF0aCBpZD0idG9kLXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNiOWVkZGEiIGQ9Ik00MiAxNDZDMzUgMTA5IDYwIDY1IDEwNSA2NkMxMzkgNjcgMTYwIDg4IDE5NCA4OEMyMjAgODggMjI4IDYzIDI1MSA2OEMyODMgNzUgMjY4IDEwOCAzMDYgMTM5QzM0NCAxNzEgMzE5IDI1MiAyNTkgMjU4QzIwNSAyNjMgMTg2IDIwMiAxMjggMjQ0Qzg3IDI3NCAyNiAyNTEgMzIgMjEzQzM1IDE4OSA1MiAxODEgNDIgMTQ2WiIvPgogIDxlbGxpcHNlIGN4PSIxNjIiIGN5PSIyOTkiIHJ4PSIxMDgiIHJ5PSIxMSIgZmlsbD0iIzE2ODg3NCIgb3BhY2l0eT0iLjEzIi8+CiAgPHVzZSBocmVmPSIjdG9kLXNwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OSA1Mikgc2NhbGUoMS4yKSIgZmlsbD0iI2ZmYjMzOSIvPgogIDx1c2UgaHJlZj0iI3RvZC1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcwIDM4KSBzY2FsZSguNzQpIiBmaWxsPSIjZmZiMzM5Ii8+CiAgPHVzZSBocmVmPSIjdG9kLXNwYXJrIiB4PSIyOTAiIHk9IjIwMyIgZmlsbD0iI2ZmZiIvPgogIDx1c2UgaHJlZj0iI3RvZC1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjIgMTE5KSBzY2FsZSguNykiIGZpbGw9IiNmZmYiLz4KICA8dXNlIGhyZWY9IiN0b2Qtc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1OCAyNjkpIHNjYWxlKC44KSIgZmlsbD0iI2ZmYjMzOSIvPgogIDxjaXJjbGUgY3g9IjEwMyIgY3k9IjIyIiByPSI0IiBmaWxsPSIjM2RhZjliIi8+CiAgPGNpcmNsZSBjeD0iNDkiIGN5PSIyNTYiIHI9IjUiIGZpbGw9IiNmZmIzMzkiLz4KICA8Y2lyY2xlIGN4PSIzMDUiIGN5PSIxNjIiIHI9IjUiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMTM0IDIyOUwxNDEgMjc4TTE5MCAyMzJMMTk4IDI3OCIgc3Ryb2tlPSIjZmNiOThiIiBzdHJva2Utd2lkdGg9IjMyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8ZyBpZD0idG9kLWJvb3QiIHRyYW5zZm9ybT0icm90YXRlKC01IDE0MiAyNzkpIj4KICAgIDxwYXRoIGQ9Ik0xMjMgMjYxUTE0MiAyNjQgMTU5IDI2MEwxNTggMjg1TDEyNiAyODdaIiBmaWxsPSIjZmZmOGRkIi8+CiAgICA8cGF0aCBkPSJNMTIzIDI2NlExNDIgMjY5IDE1OSAyNjUiIHN0cm9rZT0iI2ZmYjI0MyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBmaWxsPSIjMDk1ZjVhIiBkPSJNMTIxIDI3OVE5NCAyODIgOTggMjk2UTk5IDMwMyAxMTYgMzAzSDE1NFExNjMgMzAzIDE2MyAyOTdMMTYxIDI4M1oiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmY1ZDgiIGQ9Ik0xMTUgMjgzUTk2IDI4NSA5OCAyOTNROTggMjk4IDExMiAyOThIMTU5UTE2NCAyOTYgMTYyIDI4OFoiLz4KICAgIDxwYXRoIGZpbGw9InVybCgjdG9kLW1pbnQpIiBkPSJNMTAxIDI5M1E5NCAyNzkgMTIyIDI3N1ExMjcgMjcxIDEzNSAyNzRRMTQ2IDI4MiAxNTUgMjc0UTE2MSAyNzEgMTYyIDI4M1YyOTNaIi8+CiAgICA8cGF0aCBmaWxsPSJub25lIiBkPSJNMTE2IDI3OEwxMTkgMjg0TTEyNCAyNzdMMTI3IDI4MyIgc3Ryb2tlPSIjZmFmZmViIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM0MCAtNSkgc2NhbGUoLTEgMSkiPjx1c2UgaHJlZj0iI3RvZC1ib290Ii8+PC9nPgogIDxwYXRoIGZpbGw9IiMxNzUzNTQiIGQ9Ik0xMTMgMjA1TDIxMCAyMDNMMjE5IDI0MVExOTAgMjUyIDE3MyAyNDZMMTY2IDIzNEwxNTkgMjQ3UTEzMiAyNTUgMTA5IDI0OFoiLz4KICA8cGF0aCBkPSJNMTA5IDI0NlExMzUgMjUyIDE1OSAyNDRNMTc0IDI0M1ExOTggMjQ4IDIxOCAyMzgiIHN0cm9rZT0iIzMwNzg3OCIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIi8+CiAgPHBhdGggZmlsbD0iIzA3N2Y3MyIgZD0iTTE0MyAxNDNRODkgMTMxIDc5IDE1OVE3MCAxOTMgNzQgMjE4UTc2IDIzNyAxMDEgMjM3TDEzOSAyMzBaIi8+CiAgPHBhdGggZmlsbD0idXJsKCN0b2QtbWludCkiIGQ9Ik0xMTggMTQyUTg4IDEzNiA3OSAxNTlRNzMgMTc1IDc0IDIwMFE3MSAyMjMgOTUgMjI4TDExNCAyMjZaIi8+CiAgPHJlY3QgeD0iNjUiIHk9IjE4MyIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTMiIGZpbGw9IiMwYThkN2QiLz4KICA8cmVjdCB4PSI2NSIgeT0iMTgzIiB3aWR0aD0iNDAiIGhlaWdodD0iMTkiIHJ4PSI5IiBmaWxsPSIjNDFjOGE2Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSIxOTkiIHI9IjQuNiIgZmlsbD0iI2ZmZGM2NiIvPgogIDxwYXRoIGZpbGw9InVybCgjdG9kLXNraW4pIiBkPSJNMjExIDE0OFEyNDkgMTQ4IDI1OCAxMTVMMjgwIDEyMFEyNzcgMTY4IDIyNyAxNzdaIi8+CiAgPHBhdGggZmlsbD0idXJsKCN0b2Qtc2tpbikiIGQ9Ik0yNTggMTE5UTI0MCAxMTYgMjQ0IDEwMUMyNDYgOTcgMjUzIDEwMCAyNTcgMTA1TDI1MSA4OVEyNDkgODEgMjU1IDgxUTI1OSA4MSAyNjQgOTVMMjY0IDc5UTI2NCA3MyAyNjkgNzNRMjc0IDczIDI3NCA5M0wyNzkgODFRMjgyIDc0IDI4NyA3OFEyOTEgODEgMjgzIDEwMEwyOTAgOTFRMjk1IDg2IDI5OCA5MkMzMDAgOTYgMjkyIDExNiAyODEgMTIyUTI2NyAxMzEgMjU4IDExOVoiLz4KICA8cGF0aCBkPSJNMjU3IDEwNVEyNzEgMTAzIDI3MCAxMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U5OWE3MCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjUwIDcwTDI0MyA2MU0zMDAgNjlMMzA5IDU3TTMxMSA4NUwzMjQgODEiIHN0cm9rZT0iIzA2OTM4MyIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI3RvZC1zdW4pIiBkPSJNOTggMTg1UTkwIDE1NiAxMjUgMTQwUTE0MCAxMzIgMTYzIDEzM1EyMDMgMTMyIDIzNCAxNDNRMjQ2IDE2NiAyMzUgMTgwTDIxNCAxNzdMMjE3IDIxN1ExNjggMjMzIDEwOCAyMTlMMTEzIDE4OVoiLz4KICA8cGF0aCBkPSJNMTA4IDE2NVExNzAgMTgwIDIzOSAxNTdNMTE1IDE4OFExNjIgMTk5IDIxNSAxODVNMTExIDIwOFExNjUgMjIxIDIxNiAyMDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjJjZiIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0xMjkgMTQwUTExMCAxNjAgMTE5IDIxNk0yMDEgMTM5UTIxNiAxNDkgMjE1IDE4NSIgc3Ryb2tlPSIjMGI4YjdiIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBmaWxsPSJub25lIiBkPSJNMTI0IDE0NFExMTIgMTY4IDExNyAxODdNMjA1IDE0NlEyMTMgMTU2IDIxMyAxNzIiIHN0cm9rZT0iIzU0ZDdiNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBmaWxsPSIjZmZmNGQyIiBkPSJNMTM3IDEzOFExNjMgMTg5IDE5MyAxMzhaIi8+CiAgPHBhdGggZmlsbD0idXJsKCN0b2Qtc2tpbikiIGQ9Ik05NyAxODBRNzkgMjAyIDEwMSAyMTRRMTIwIDIyMyAxMzUgMTk2UTE0OSAxODMgMTM5IDE3NlExMzMgMTcxIDEyOCAxNzdRMTI5IDE2NCAxMjEgMTY3UTExMCAxNjggMTExIDE4NVoiLz4KICA8cGF0aCBkPSJNMTE2IDE4MkwxMjQgMTg1TTExNSAxOTBMMTIyIDE5MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg5YTcwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKC01IDE2NSA4MykiPgogICAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iOTIiIHI9IjE1LjUiIGZpbGw9IiNmZmJkOTIiLz4KICAgIDxjaXJjbGUgY3g9IjIzMCIgY3k9IjkyIiByPSIxNS41IiBmaWxsPSIjZmZiZDkyIi8+CiAgICA8cGF0aCBkPSJNOTQgOTVROTUgODQgMTAzIDkxTTIzNiA5NVEyMzUgODQgMjI3IDkxIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNzhjNjgiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI3RvZC1za2luKSIgZD0iTTEwMCA4MEMxMDAgMzkgMTMwIDIxIDE2NSAyMVMyMzAgMzkgMjMwIDgwQzIzMCA5MiAyMzYgMTAyIDIyOCAxMTlDMjEwIDE1OCAxMjEgMTU4IDEwMiAxMTlDOTQgMTAyIDEwMCA5MiAxMDAgODBaIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI3RvZC1oYWlyKSIgZD0iTTEwMSA5NVE5MyA4NyA5NCA3OEM4MyA2OSA4NiA1MiA5NCA0N0M5MSAyOSAxMTMgMTcgMTI1IDIxUTE0MiAxIDE2OCAxMFExOTIgMSAyMDcgMjNDMjI0IDIxIDIzNiAzOCAyMzMgNTBDMjQ2IDYzIDIzNyA3OSAyMzAgOTRRMjIzIDkxIDIyMiA3M1EyMDcgNjkgMjA4IDUxUTE5NiA2MiAxODIgNTNDMTczIDY4IDE0MiA2NSAxNDMgNDdRMTM0IDU3IDEyMSA1MlExMjEgNjggMTA5IDc0WiIvPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPHBhdGggZD0iTTExMiA0MFExMjAgMzIgMTMwIDM1TTE0MiAyN1ExNTMgMTggMTY0IDIzIiBzdHJva2U9IiM0NzY3NmEiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgICA8cGF0aCBkPSJNMTI0IDcyUTEzMSA2NiAxMzkgNjlNMTkxIDY5UTE5OSA2NiAyMDYgNzIiIHN0cm9rZT0iIzc5NDMzOCIgc3Ryb2tlLXdpZHRoPSIzLjciLz4KICAgICAgPHBhdGggZD0iTTE2MSA5OVExNjUgMTAzIDE2OSA5OSIgc3Ryb2tlPSIjZWE5NTY5IiBzdHJva2Utd2lkdGg9IjMuNCIvPgogICAgPC9nPgogICAgPGcgZmlsbD0iIzQ5MzEyZCI+PGVsbGlwc2UgY3g9IjEzNiIgY3k9Ijg5IiByeD0iNi44IiByeT0iOSIvPjxlbGxpcHNlIGN4PSIxOTQiIGN5PSI4OSIgcng9IjYuOCIgcnk9IjkiLz48L2c+CiAgICA8ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIxMzQiIGN5PSI4NiIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMTkyIiBjeT0iODYiIHI9IjIuNSIvPjwvZz4KICAgIDxnIGZpbGw9InVybCgjdG9kLWJsdXNoKSI+PGVsbGlwc2UgY3g9IjExOSIgY3k9IjEwNiIgcng9IjIxIiByeT0iMTYiLz48ZWxsaXBzZSBjeD0iMjExIiBjeT0iMTA2IiByeD0iMjEiIHJ5PSIxNiIvPjwvZz4KICAgIDxwYXRoIGZpbGw9IiM3OTM4MzAiIGQ9Ik0xNDUgMTA5UTE2NSAxMTIgMTg1IDEwOUMxODQgMTM2IDE0NiAxMzYgMTQ1IDEwOVoiLz4KICAgIDxwYXRoIGZpbGw9IiNmZjdhNmUiIGQ9Ik0xNTIgMTI1UTE2NSAxMTQgMTc4IDEyNVExNjUgMTM1IDE1MiAxMjUiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNTUgMTEwSDE3NVYxMTRRMTY1IDExNyAxNTUgMTE0WiIvPgogIDwvZz4KPC9zdmc+Cg==","duck":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImR1Yy10aXRsZSI+CiAgPHRpdGxlIGlkPSJkdWMtdGl0bGUiPuezu+edgOiWhOiNt+e7v+Wwj+aWueW3vueahOWwj+m7hOm4reato+ecqOecvOedm++8jOaKrOi1t+e/heiGgOWQkeS9oOmXruWlvTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImR1Yy1za2luIiBjeD0iLjQyIiBjeT0iLjM4IiByPSIuNjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlNGJlIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZmRhYjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2FlODAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImR1Yy1ibHVzaCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjg4NzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkxNzMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZHVjLWhhaXIiIHgxPSIuMiIgeDI9Ii42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNjRjNTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTJmMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImR1Yy1zdW4iIHgyPSIuMTUiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI3NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWUzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZHVjLW1pbnQiIHgxPSIuMiIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNTBkMmFmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxYWIzOTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTg0NzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cGF0aCBpZD0iZHVjLXNwYXJrIiBkPSJNMC0xN0MzLTUgNC00IDE1IDAgNCAzIDMgNSAwIDE3LTMgNS00IDMtMTUgMC00LTQtMy01IDAtMTdaIi8+CiAgPC9kZWZzPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJkdWMtZ29sZCIgY3g9Ii40MiIgY3k9Ii4zMiIgcj0iLjY1Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjJhMCIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNmZmRmNjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmJjMzkiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxlbGxpcHNlIGN4PSIxODEiIGN5PSIyOTAiIHJ4PSIxMTAiIHJ5PSIxNSIgZmlsbD0iIzE2ODg3NCIgb3BhY2l0eT0iLjEzIi8+CiAgPHBhdGggZmlsbD0iI2ZmOTI0YSIgZD0iTTEzMiAyNTVRMTI2IDI2OSAxMDggMjc5UTk5IDI4NCAxMDYgMjkwUTExNiAyOTggMTUzIDI5MEwxNjYgMjYzWk0yMTkgMjU1UTIyNiAyNjkgMjQ0IDI3OVEyNTMgMjg0IDI0NiAyOTBRMjM2IDI5OCAxOTkgMjkwTDE4NiAyNjNaIi8+CiAgPHBhdGggZmlsbD0idXJsKCNkdWMtc3VuKSIgZD0iTTIxMCAxODFRMjM1IDE4MCAyNTIgMTU4QzI3NSAxMzAgMjgyIDExOCAzMDQgMTEyQzMxNyAxMDkgMzIwIDEyMyAzMDYgMTM2QzMyNSAxMjkgMzM1IDE1MiAzMDggMTY2QzMyNSAxNjggMzEzIDE5MCAyOTAgMjAyUTI2MiAyMTUgMjI2IDIwOFoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2R1Yy1nb2xkKSIgZD0iTTEwOCAxNzZDNzUgMjE1IDgzIDI4MSAxNjcgMjg0QzIzMCAyODYgMjc0IDI1MyAyNjYgMjE1UTI2MiAxODkgMjI0IDE2M1oiLz4KICA8cGF0aCBmaWxsPSIjZmZmNWJjIiBkPSJNMTIxIDI2NEMxMDcgMjI2IDEzMiAxOTEgMTc1IDE5NUMyMjQgMTk1IDI0NSAyMzMgMjIyIDI2NkMyMDEgMjkwIDE0MyAyODYgMTIxIDI2NFoiLz4KICA8cGF0aCBmaWxsPSIjZTk5ZTI1IiBkPSJNMTIyIDIxOVE5OCAyNjAgNjYgMjUwQzMzIDI0MCA3MiAxOTEgMTAxIDE4NFoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2R1Yy1zdW4pIiBkPSJNMTE5IDIwNkMxMDcgMjQ2IDc1IDI2MSA3MyAyNDJDNTQgMjUzIDQ1IDIzOCA1OSAyMjVRNDIgMjI0IDU3IDIwNVE4MCAxNzYgMTAxIDE4MFoiLz4KICA8cGF0aCBmaWxsPSIjMGE4ODc4IiBkPSJNMjEyIDE4MFEyNDYgMTY1IDI4MCAyMDBRMjU1IDIxOCAyMTYgMjAyUTI1NCAyMTQgMjQyIDI1M1EyMTYgMjM4IDIwNSAyMDNaIi8+CiAgPHBhdGggZmlsbD0idXJsKCNkdWMtbWludCkiIGQ9Ik0xMDMgMTYzUTE3NSAxOTYgMjM5IDE2NEMyNTggMTc5IDI0MSAyMDAgMjA1IDIwNlExNzcgMjE1IDE2NSAyMzJRMTQyIDIxNSAxMTUgMjA1UTkxIDE5NSAxMDMgMTYzWiIvPgogIDxwYXRoIGQ9Ik0xMTIgMTg5UTE0NCAyMDYgMTY1IDIyMlExODEgMjA3IDIyNCAxOTQiIHN0cm9rZT0iI2EwZjZkNiIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2R1Yy1nb2xkKSIgZD0iTTc4IDExOUM3OCA2OSAxMTIgNDAgMTUxIDM1QzEzMCA2IDE1OSAzIDE3NCAyNkMxNzgtNSAyMTUgMyAxOTQgMzRDMjQ0IDQzIDI2OSA3MSAyNjkgMTIxQzI2OSAxNjUgMjE3IDE5MCAxNzMgMTkwQzExOSAxOTAgNzggMTYzIDc4IDExOVoiLz4KICA8cGF0aCBmaWxsPSJub25lIiBkPSJNMTExIDc0UTEyMCA2MiAxMzYgNjAiIHN0cm9rZT0iI2ZmZjRhZSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNSAxNzEgMTE4KSI+CiAgICA8ZWxsaXBzZSBjeD0iMTA5IiBjeT0iMTI4IiByeD0iMzAiIHJ5PSIyMSIgZmlsbD0idXJsKCNkdWMtYmx1c2gpIi8+CiAgICA8ZWxsaXBzZSBjeD0iMjMzIiBjeT0iMTI4IiByeD0iMzAiIHJ5PSIyMSIgZmlsbD0idXJsKCNkdWMtYmx1c2gpIi8+CiAgICA8ZWxsaXBzZSBjeD0iMTI2IiBjeT0iMTA1IiByeD0iMTAuNSIgcnk9IjE0IiBmaWxsPSIjNDkzMTJkIi8+CiAgICA8Y2lyY2xlIGN4PSIxMjMiIGN5PSIxMDAiIHI9IjQiIGZpbGw9IiNmZmYiLz4KICAgIDxwYXRoIGQ9Ik0yMDIgMTA2UTIxNSA4OSAyMjkgMTA1IiBzdHJva2U9IiM0OTMxMmQiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBmaWxsPSIjZGY2OTM1IiBkPSJNMTM2IDEzMFExNDUgMTY1IDE3MSAxNjRRMTk2IDE2NSAyMDYgMTMwWiIvPgogICAgPHBhdGggZmlsbD0iI2ZmOTQ2NCIgZD0iTTE0OCAxNDdRMTcxIDEzNiAxOTQgMTQ3UTE3MSAxNzAgMTQ4IDE0N1oiLz4KICAgIDxwYXRoIGZpbGw9IiNmZjhlM2IiIGQ9Ik0xNDEgMTIwUTE3MSA5OCAyMDAgMTIwQzIzMiAxMzAgMjA5IDE0MyAxNzEgMTQ0QzEzMyAxNDMgMTEwIDEzMSAxNDEgMTIwWiIvPgogICAgPHBhdGggZD0iTTE1NCAxMjNRMTYzIDExNyAxNzMgMTE4IiBzdHJva2U9IiNmZmJkNjgiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPC9nPgogIDx1c2UgaHJlZj0iI2R1Yy1zcGFyayIgeD0iNTEiIHk9IjEyNCIgZmlsbD0iIzQwYzJhMyIvPgogIDx1c2UgaHJlZj0iI2R1Yy1zcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkxIDI0Nikgc2NhbGUoLjgpIiBmaWxsPSIjZmZiZTU1Ii8+CiAgPHBhdGggZmlsbD0iI2ZmOTY3NSIgZD0iTTI4NCA1N0MyOTMgMzEgMzI2IDU1IDI3OSA4M0MyNDEgNDUgMjc2IDMxIDI4NCA1N1oiLz4KICA8cGF0aCBkPSJNMjk0IDk4TDI5MyA5MU0zMTggMTAyTDMyNyA5MyIgc3Ryb2tlPSIjMTU5Nzg1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K"};
 ;
+// 只在同一份资料、同一次页面会话内保留试算。提交、清除或更新资料后不再复用。
+const planDrafts = new WeakMap()
 function renderPlan(root, api) {
-  const {model, profile, showVaccine, applyPlan, art} = api
+  const {model, profile, showVaccine, applyPlan, art, onCompare, startGroup} = api
   const {presets, groups} = model
-  let draft = {...profile.opts}, costs = {...profile.costs}
+  const initial = planDrafts.get(profile) || profile
+  let draft = {...initial.opts}, costs = {...initial.costs}
   const combo = groups.find(g => g.key === 'combo')
   const counts = s => `${s.shots} 针 · ${s.oral} 次口服`
-  const price = s => `${s.needPrice ? '小计 ' : ''}¥${s.total}`
+  const price = s => s.needPrice && s.charges.every(c => c.price == null) ? '单价待填' :
+    `${s.needPrice ? '小计 ' : ''}¥${s.total}`
   const el = name => root.querySelector('.p-' + name)
   const detail = (key, text) => `<button type="button" class="p-link" data-info="${key}">${text} ›</button>`
   const comboNotes = {
@@ -858,19 +1169,27 @@ function renderPlan(root, api) {
 
   root.classList.add('plans')
   root.innerHTML = `
-    <div class="p-head"><h2>选一套参考方案</h2><span class="p-muted">日历 · ${model.title(profile.opts)}</span></div>
-    <p class="p-muted">比较 0–3 岁的针数和自费预算，再按需调整。点击应用才会更新日历。</p>
+    <div class="p-head p-start" tabindex="-1"><h2>选一套试算</h2>
+      <button class="p-compare" type="button" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="3" width="6" height="14" rx="1.5"/><rect x="12" y="3" width="6" height="14" rx="1.5"/></svg>并排比较</button>
+    </div>
+    <p class="p-intro">日历正在用「${model.title(profile.opts)}」。点“应用到日历”才会更新。</p>
     <div class="p-presets" role="group" aria-label="参考方案">
       ${presets.map((p, i) => `<button type="button" data-preset="${i}">
-        <b>${p.title}</b><span class="p-muted"></span><strong></strong>
-        <img alt="" src="${art(p.icon)}">
+        <b>${p.title}</b><span class="p-muted"></span>
+        <div><strong></strong><img alt="" src="${art(p.icon)}"></div>
       </button>`).join('')}
     </div>
     <div class="p-explain"></div>
-    <p class="p-muted">组合只供比较。示例价来自广州兴华街社卫中心 2024 年 3 月公示，含服务费。可在下方改成深圳门诊实价。</p>
+    <p class="p-warning p-records" hidden></p>
+    <p class="p-muted">组合只供比较。0–3 岁自费预算含已接种剂次，示例价来自广州兴华街社卫中心 2024 年 3 月公示，含服务费。</p>
+    <div class="p-shortcuts">
+      <button type="button" data-jump="combo">自己搭配</button>
+      <button type="button" data-jump="prices">明细改价</button>
+      <button type="button" data-jump="preview">预览时间表</button>
+    </div>
 
-    <h2>常规、四联还是五联？</h2>
-    <p class="p-muted">保留其他选择，比较三种搭配的全程用量和预算。</p>
+    <h2 class="p-to-combo" tabindex="-1">常规、四联还是五联？</h2>
+    <p class="p-muted">以下是整套方案的针数和自费预算。四联、五联已含 Hib，切换后自动取消 Hib 单苗。</p>
     <div class="p-box">
       <div class="p-choices" role="group" aria-label="百白破与脊灰搭配">
         ${combo.values.map((value, i) => `<button type="button" data-group="combo" data-n="${i}">
@@ -882,36 +1201,49 @@ function renderPlan(root, api) {
       <div class="p-hib"></div>
     </div>
     <h2>其他疫苗自己选</h2>
+    <p class="p-muted">每个选项下方是这一项的全程费用。底部会同步更新整套预算。</p>
     <div class="p-box p-options"></div>
-    <div class="p-head"><h2>自费明细</h2><strong class="p-total"></strong></div>
-    <p class="p-muted">全程估算包含已接种的剂次。可填写每剂含服务费的总价，清空恢复示例价。</p>
+    <div class="p-head p-to-prices" tabindex="-1"><h2>自费明细与改价</h2><strong class="p-total"></strong></div>
+    <p class="p-muted">填深圳门诊每剂含服务费的总价。清空后恢复示例价，没有示例价的项目恢复待填。改价对所有方案生效。</p>
+    <p class="p-warning p-missing" hidden>待填项目暂未计费。补齐每剂单价后才能比较全程费用。</p>
     <div class="p-box p-fees"></div>
     <details class="p-box p-preview">
-      <summary>预览接种时间表</summary>
+      <summary class="p-to-preview">预览接种时间表</summary>
       <div class="p-rows"></div>
     </details>
     <div class="p-notes p-muted"></div>
-    <p class="p-warning" hidden></p>
     <div class="p-dock">
-      <div class="p-result" aria-live="polite" aria-atomic="true"></div>
-      <button type="button" class="p-apply"></button>
+      <div class="p-change" hidden>
+        <span class="p-impact" role="status"></span>
+        <button type="button" class="p-revert">撤销试算</button>
+      </div>
+      <div class="p-head">
+        <div class="p-result">
+          <div class="p-counts"></div>
+          <strong class="p-budget"></strong>
+          <button type="button" class="p-edit" data-jump="prices"></button>
+        </div>
+        <button type="button" class="p-apply"></button>
+      </div>
     </div>`
 
   for (const g of groups) {
     if (g.key === 'combo') continue
     el(g.key === 'hib' ? 'hib' : 'options').insertAdjacentHTML('beforeend', `
-      <div class="p-field" role="group" aria-label="${g.name}">
+      <div class="p-field p-to-${g.key}" role="group" aria-label="${g.name}" tabindex="-1">
         <div class="p-head"><b>${g.name}</b>${detail(g.link, '了解')}</div>
         <div class="p-switch">${g.labels.map((label, i) =>
-          `<button type="button" data-group="${g.key}" data-n="${i}">${label}</button>`
+          `<button type="button" data-group="${g.key}" data-n="${i}">${label}<span></span></button>`
         ).join('')}</div>
       </div>`)
   }
 
   function update(editing = false) {
     const s = model.snapshot({...profile, opts: draft, costs})
-    const dirty = groups.some(g => draft[g.key] !== profile.opts[g.key]) ||
-      Object.keys({...profile.costs, ...costs}).some(k => profile.costs[k] !== costs[k])
+    const changedPrices = Object.keys({...profile.costs, ...costs}).filter(k => profile.costs[k] !== costs[k])
+    const dirty = changedPrices.length > 0 || groups.some(g => draft[g.key] !== profile.opts[g.key])
+    if (dirty) planDrafts.set(profile, {opts: draft, costs})
+    else planDrafts.delete(profile)
     const current = presets.find(p => p.title === s.scheme)
     function compare(button, options, selected) {
       const trial = model.summarize(options, costs)
@@ -926,38 +1258,73 @@ function renderPlan(root, api) {
       const value = combo.values[i]
       compare(button, optionSet('combo', value), value === draft.combo)
     })
+    root.querySelectorAll('.p-switch button').forEach(button => {
+      const {group, n} = button.dataset
+      const value = groups.find(g => g.key === group).values[n]
+      button.setAttribute('aria-pressed', draft[group] === value)
+      button.querySelector('span').textContent = comparePlans.optionPrice(group, value, costs)
+    })
     if (!editing) {
       el('explain').innerHTML = current ? `<b>${current.why}</b><p>${current.limit}</p>` :
         '<b>我的搭配</b><p>正在按你的选择试算。点上方任一方案可重新搭配。</p>'
       el('combo-note').textContent = comboNotes[draft.combo]
       el('hib').hidden = draft.combo !== 'basic'
-      root.querySelectorAll('.p-switch button').forEach(button => {
-        const {group, n} = button.dataset
-        const field = groups.find(g => g.key === group)
-        button.setAttribute('aria-pressed', draft[group] === field.values[n])
-      })
       el('fees').innerHTML = s.charges.map(c => `
         <div class="p-fee">
-          <div><b>${c.title}</b><p class="p-muted">${c.maker} · 示例 ¥${c.amount ?? '待填'}/剂</p></div>
+          <div><b>${c.title}</b><p class="p-muted">${c.maker}${c.amount == null ? '' : ' · 示例 ¥' + c.amount + '/剂'}</p></div>
           <div class="p-calc">¥<input type="text" inputmode="decimal" autocomplete="off"
-            aria-label="${c.title}每剂含费价格（元）" data-price="${c.key}"
-            value="${c.edited ? Number(c.price) : ''}" placeholder="${c.amount ?? '待填'}">
+            aria-label="${c.title}每剂含费价格（元）" data-price="${c.key}" aria-describedby="fee-${c.key}"
+            value="${c.edited && c.price != null ? Number(c.price) : ''}" placeholder="${c.amount ?? '待填'}">
             × ${c.count} 剂<strong></strong></div>
-      </div>`).join('') || '<p class="p-muted">当前组合无自费剂次。深圳水痘免费接种资格请向社康确认。</p>'
+          <div id="fee-${c.key}" class="p-fee-state"></div>
+      </div>`).join('') || `<p>当前组合没有自费剂次。先选一个自费项目，就能在这里填门诊价。</p>
+        <button type="button" class="p-link" data-jump="combo">选择疫苗 ›</button><p class="p-muted">深圳水痘免费接种资格请向社康确认。</p>`
       el('rows').innerHTML = s.rows.map(r => `
         <div><span>${r.age}</span><span>${r.name}${r.needsReview ? '<small>先核对记录和间隔</small>' : ''}</span>
         <span>第 ${r.dose} 剂</span></div>`).join('')
       el('notes').innerHTML = s.notes.map(n => `<p>${n}</p>`).join('')
-      el('warning').hidden = !s.orphan.length
-      el('warning').textContent = `${s.orphan.length} 条旧记录将单独保留，不自动计入新方案。换苗前请带接种证到社康核对。`
+      el('records').hidden = !s.orphan.length
+      el('records').textContent = `${s.orphan.length} 条旧记录将单独保留，不自动计入新方案。换苗前请带接种证到社康核对。`
     }
-    root.querySelectorAll('.p-calc strong').forEach((cell, i) => {
+    root.querySelectorAll('.p-fee').forEach((row, i) => {
       const c = s.charges[i]
-      cell.textContent = c.price == null ? '待填' : '¥' + c.subtotal
+      const error = row.querySelector('input').validationMessage
+      row.querySelector('strong').textContent = error ? '—' : c.price == null ? '待填' : '¥' + c.subtotal
+      const state = row.querySelector('.p-fee-state')
+      state.classList.toggle('p-error', !!error)
+      state.textContent = error || (c.edited && c.price != null ? '已用手填单价' : '')
     })
-    el('total').textContent = price(s)
-    el('result').innerHTML = `<span class="p-muted">${counts(s)}</span><div>${s.scheme} <strong>${price(s)}</strong></div>`
-    el('apply').textContent = dirty ? '应用到日历' : '查看日历'
+    const invalid = root.querySelector('input:invalid')
+    el('missing').hidden = !!invalid || !s.needPrice
+    el('total').textContent = el('budget').textContent = invalid ? '单价有误' : price(s)
+    el('counts').textContent = s.scheme + ' · ' + s.shots + '针 · 口服' + s.oral + '次'
+    el('edit').textContent = s.needPrice ? '补单价 ›' : s.charges.length ? '改价 ›' : '选自费项 ›'
+    el('edit').dataset.jump = s.charges.length ? 'prices' : 'combo'
+    el('change').hidden = !dirty && !invalid
+    const hiddenEdits = changedPrices.filter(key => !s.charges.some(c => c.key === key)).length
+    const impact = dirty ? comparePlans.differenceText(comparePlans.compare(profile.opts, draft, costs, profile.costs).difference) : ''
+    el('impact').textContent = invalid ? '未应用 · 请先检查单价' : !dirty ? '' :
+      '未应用 · ' + impact + (hiddenEdits ? ' · 另有 ' + hiddenEdits + ' 项改价' : '')
+    el('apply').textContent = invalid ? '检查单价' : dirty ? '应用到日历' : '查看日历'
+    if (dirty || invalid) delete el('apply').dataset.tab
+    else el('apply').dataset.tab = '0'
+  }
+
+  function jump(key) {
+    if (key === 'hib' && draft.combo !== 'basic') key = 'combo'
+    if (key === 'preview') el('preview').open = true
+    const target = key === 'start' ? el('start') : el('to-' + key)
+    if (!target) return
+    target.focus({preventScroll:true})
+    target.scrollIntoView({block:'start'})
+  }
+  function openCompare() {
+    onCompare({...draft}, {...costs}, opts => {
+      if (!root.isConnected) return
+      draft = {...opts}
+      update()
+      jump('start')
+    })
   }
 
   root.oninput = event => {
@@ -966,10 +1333,11 @@ function renderPlan(root, api) {
     const value = input.value.trim(), key = input.dataset.price
     if (value && !/^\d{1,5}(\.\d{0,2})?$/.test(value)) {
       input.setCustomValidity('请填非负金额，最多五位整数、两位小数。')
-      input.reportValidity()
-      return
+      input.setAttribute('aria-invalid', 'true')
+      return update(true)
     }
     input.setCustomValidity('')
+    input.removeAttribute('aria-invalid')
     if (value) costs[key] = Number(value)
     else delete costs[key]
     update(true)
@@ -979,13 +1347,102 @@ function renderPlan(root, api) {
     if (!button) return
     const {info, preset, group, n} = button.dataset
     if (info) return showVaccine(info)
+    if (button === el('revert')) {
+      draft = {...profile.opts}
+      costs = {...profile.costs}
+      update()
+      return jump('start')
+    }
     const invalid = root.querySelector('input:invalid')
     if (invalid) return invalid.reportValidity()
+    if (button.dataset.jump) return jump(button.dataset.jump)
+    if (button === el('compare')) return openCompare()
     if (preset != null) draft = {...presets[preset].options}
     else if (group) draft = optionSet(group, groups.find(g => g.key === group).values[n])
-    else if (button === el('apply')) return applyPlan({...draft}, {...costs})
+    else if (button === el('apply') && button.dataset.tab == null) return applyPlan({...draft}, {...costs})
     else return
     update()
+  }
+  update()
+  if (startGroup) requestAnimationFrame(() => {
+    if (!root.isConnected) return
+    if (startGroup === 'compare') openCompare()
+    else jump(startGroup)
+  })
+}
+
+;
+function showComparison(draft, costs, onPick) {
+  const {choices, left, right} = comparisonView.options(draft)
+  const indexes=[left,right]
+  let data, mode=0
+  dialog('并排比较',`<div class="cmp">
+    <div class="cmp-pair">${[0,1].map(i=>`<div class="cmp-sum">
+      <select aria-label="${i?'右':'左'}侧方案">${choices.map((c,j)=>`<option value="${j}">${c.title}</option>`).join('')}</select>
+      <div class="cmp-total"></div><div class="cmp-result"></div>
+    </div>`).join('')}</div>
+    <div class="cmp-diff" aria-live="polite"></div>
+    <label class="cmp-limit">家庭预算上限<input id="cap" type="text" inputmode="decimal" autocomplete="off" maxlength="12" placeholder="选填，仅本次" aria-describedby="capError">元</label>
+    <small id="capError" role="alert"></small>
+    <div class="cmp-filters" role="group" aria-label="比较方式"></div>
+    <div id="cmpRows"></div>
+    <small class="cmp-note"></small>
+    <div class="cmp-footer"><div class="cmp-pair"></div><small>选一套继续调价和搭配，应用前不会改动日历。</small></div>
+  </div>`)
+  popup.classList.add('compare-open')
+  const selects=Array.from(content.querySelectorAll('.cmp select'))
+  const cap=$('#cap')
+  function budget() {
+    const {items,error}=comparisonView.budget(data.pair,cap.value)
+    $('#capError').textContent=error
+    cap.setAttribute('aria-invalid',String(!!error))
+    content.querySelectorAll('.cmp-result').forEach((el,i)=>{
+      el.textContent=items[i]?.text||''
+      el.classList.toggle('over',!!items[i]?.over)
+    })
+  }
+  function rows() {
+    const periods=mode===2
+    const controls=$('.cmp-filters')
+    const labels=['差异 '+data.changed,'所有选项','分阶段']
+    if(!controls.children.length) controls.innerHTML=labels.map((t,i)=>`<button data-mode="${i}"></button>`).join('')
+    Array.from(controls.children).forEach((btn,i)=>{
+      btn.setAttribute('aria-pressed',String(mode===i))
+      btn.textContent=labels[i]
+    })
+    const cell=v=>`<div><span>${v.label}</span><small>${v.price}</small>${periods?`<div class="cmp-bar"><i style="width:${v.percent}%"></i></div>`:''}</div>`
+    const list=periods?data.stages:data.rows.filter(r=>mode===1||r.changed)
+    $('#cmpRows').innerHTML=list.map(r=>`<div class="cmp-row"><b>${r.name}</b><div class="cmp-pair">${cell(r.left)}${cell(r.right)}</div></div>`).join('')||'<p>两套方案的选择和费用相同。</p>'
+  }
+  function update() {
+    data=comparisonView.build(choices[indexes[0]].opts,choices[indexes[1]].opts,costs)
+    selects.forEach((el,i)=>{el.value=String(indexes[i])})
+    content.querySelectorAll('.cmp-total').forEach((el,i)=>{
+      const s=data.pair[i]
+      el.innerHTML=`<strong>${s.amount}</strong><small><span>${s.caption}</span><i> · </i>${s.shots} 针 · 口服 ${s.oral} 次</small>`
+    })
+    $('.cmp-diff').innerHTML=`<b>${data.changeText}</b><small>${data.doses}</small>`
+    $('.cmp-note').textContent='按出生起种示例估算 0–3 岁全程，已接种的费用也计入。'+(data.edited?'已用自填单价，其他项目参考广州 2024 年示例价。':'采用广州 2024 年示例价，请向深圳社康核实。')+(data.incomplete?'缺价项目未计入小计，请先填门诊单价。':'')+'费用和针数不能判断哪套更适合。'
+    $('.cmp-footer .cmp-pair').innerHTML=data.pair.map((s,i)=>`<button class="primary" data-pick="${i}">试算${s.name}</button>`).join('')
+    budget()
+    rows()
+  }
+  selects.forEach((el,i)=>el.onchange=()=>{
+    const j=Number(el.value)
+    if (j===indexes[1-i]) indexes[1-i]=indexes[i]
+    indexes[i]=j
+    update()
+  })
+  cap.oninput=budget
+  $('.cmp-filters').onclick=e=>{
+    if(e.target.dataset.mode!=null){mode=+e.target.dataset.mode;rows()}
+  }
+  $('.cmp-footer').onclick=e=>{
+    const btn=e.target.closest('[data-pick]')
+    if (!btn) return
+    const opts={...choices[indexes[+btn.dataset.pick]].opts}
+    closeDialog()
+    onPick(opts)
   }
   update()
 }
@@ -1107,13 +1564,10 @@ async function makeSheet(snapshot, art, withDetails = false) {
 ;
 const $=q=>document.querySelector(q), art=name=>artMap[name]
 const M=model, storeKey='sz-vax-guide:home:v2', shareURL='https://iceoyb.github.io/sz-vax-guide/?v=2'
-const water={url:'https://wjw.sz.gov.cn/wzx/content/post_10449821.html',source:'深圳市卫健委 · 适龄儿童水痘免费项目'}
 const gd={url:'https://cdcp.gd.gov.cn/zwgk/tzgg/content/post_4921212.html',source:'广东省疾控中心 · 非免疫规划疫苗接种方案（2026 年版）'}
-vaccines.var.note='深圳有适龄儿童免费接种项目，请向社康确认资格和供应。满 4 岁再核对第 2 剂。'
-Object.assign(vaccines.var,water)
 vaccines.hb.note='如妈妈乙肝表面抗原阳性或情况不明，分娩时就告诉产科医生，宝宝应在出生后 12 小时内尽早接种首剂，由医生安排母婴阻断。'
-const sources=[water,gd,...engine.planSources.map(o=>({source:o.title,url:o.url})),...careSources,priceSource]
-const heading=['接种日历','选方案','疫苗百科','接种本'], glyph=['calendar','compare','book','pin']
+const sources=[vaccines.var,gd,...engine.planSources.map(o=>({source:o.title,url:o.url})),...careSources,priceSource]
+const heading=['接种日历','方案预算','疫苗百科','接种本'], glyph=['calendar','compare','book','pin']
 const range=[[0,5],[6,11],[12,23],[24,36]]
 const popup=$('#popup'), content=$('#content'), mask=$('#mask')
 const valid=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&M.at(d)===d&&d<=M.today()
@@ -1164,6 +1618,7 @@ function save(p,remember=saved){
 }
 function dialog(title,html,back){
   epoch++;onBack=back
+  popup.classList.remove('compare-open')
   $('#back').hidden=!back
   $('#popupTitle').textContent=title;content.innerHTML=html
   if(!popup.hasAttribute('open')){
@@ -1177,6 +1632,7 @@ function dialog(title,html,back){
 }
 function closeDialog(){
   epoch++
+  popup.classList.remove('compare-open')
   if(popup.close)popup.close()
   popup.removeAttribute('open');mask.hidden=true;content.innerHTML=''
   document.body.classList.remove('locked')
@@ -1211,21 +1667,25 @@ function birth(after){
     else toast(saved?'已保存在当前浏览器':'本次临时使用，刷新后会清除')
   }
 }
-function go(i){
-  tab=i;filter=0
-  render()
+function go(i,startGroup='',logFilter=0){
+  tab=i;filter=logFilter
+  render(startGroup)
   if(window.scrollY>0)window.scrollTo(0,0)
 }
-function render(){
+function render(startGroup=''){
   const s=M.snapshot(profile)
+  document.body.dataset.tab=tab
   $('#tabs').innerHTML=heading.map((h,i)=>`<button data-tab="${i}" aria-pressed="${tab===i}">${icon(glyph[i],19)}${h}</button>`).join('')
-  $('#heroArt').innerHTML=`<img src="${art([M.art(month),'duck','sitter','toddler'][tab])}" alt="">`
-  $('#intro').textContent=s.birth?(s.months>36?'已超过手册范围，可回看记录':s.months?'宝宝已满 '+s.months+' 个月':'宝宝还未满月'):'按月龄查时间，点疫苗看详情'
-  $('#birthCtl').innerHTML=action('birth',icon('calendar',17)+(s.birth?'修改生日':'按生日排日历'),'primary')
+  $('#hero').hidden=tab!==0
+  if(tab===0){
+    $('#heroArt').innerHTML=`<img src="${art(s.birth?M.art(s.months):'sitter')}" alt=""><img class="pal" src="${art('duck')}" alt="">`
+    $('#intro').textContent=s.birth?(s.months>36?'已超过手册范围，可回看接种记录':s.months?'宝宝已满 '+s.months+' 个月 · '+s.scheme:'宝宝还未满月 · '+s.scheme):'四套方案，比费用和针数'
+    $('#birthCtl').innerHTML=`<button class="primary" data-plan="compare">${icon('compare',18)}并排比较</button><button class="link" data-plan="combo">自己搭配 ${icon('next',16)}</button>`
+  }
   $('#main').innerHTML='<section id="view"></section>'
   const root=$('#view')
   if(tab===0)home(root,s)
-  if(tab===1)renderPlan(root,{model:M,profile,showVaccine,applyPlan,toast,art})
+  if(tab===1)renderPlan(root,{model:M,profile,showVaccine,applyPlan,toast,art,onCompare:showComparison,startGroup})
   if(tab===2)book(root)
   if(tab===3)ledger(root,s)
 }
@@ -1247,30 +1707,45 @@ const questions={
 function home(root,s){
   const [a,b]=range.find(([a,b])=>a<=month&&month<=b)
   const rows=s.rows.filter(r=>r.bucket===month)
-  const later=s.rows.find(r=>r.bucket>month)
+  const later=s.rows.find(r=>r.bucket>month&&!r.done)
   const [k,text]=questions[month]||['flu','流感疫苗每年都需要核对吗？']
   const n=s.rows.filter(review).length
   const optional=[...new Set(engine.makePlan(M.presets[2].options).filter(r=>r.bucket===month&&r.paid&&!rows.some(x=>x.key===r.key)).map(r=>r.key))]
+  const missing=s.charges.filter(c=>c.price==null).length
+  const price=missing===s.charges.length&&missing?'待填':('¥'+s.total)
+  const current=Math.min(s.months,36)
+  root.className='home-grid'
   root.innerHTML=`
-    ${s.birth?`<div class="status"><div><b>当前方案已记 ${s.finished} / ${s.count} 剂</b><small>${s.next?'下次参考 '+s.next.date+' · '+s.next.name:'请带接种证到社康核对'} · ${saved?'本机保存':'临时使用'}</small></div><button class="link" data-tab="3">${n?n+' 项待核对':'看记录'} ›</button></div>`:''}
-    <div class="bar title"><h2>宝宝多大了？</h2><button data-tab="1" class="link">${s.scheme} · 换方案 ›</button></div>
+    <aside>
+      <div class="family-budget">
+        <div class="bar"><h2>${s.scheme}</h2><button class="link" data-tab="1">换方案 ${icon('next',15)}</button></div>
+        <div class="bar estimate"><div><small>${missing?'已知费用小计':'全程自费估算'}</small><strong>${price}</strong></div>
+        <div class="forms"><span>${icon('vial',17)}注射 ${s.shots} 针</span><span>${icon('drop',17)}口服 ${s.oral} 次</span></div></div>
+        ${s.charges.length?`<small>${missing?missing+' 项单价待填。':''}${s.charges.some(c=>c.price!=null&&!c.edited)?'含广州 2024 年示例价，深圳价格请问社康。':'按自填门诊价估算，含已接种剂次。'}</small>`:'<small>含深圳水痘免费项目，资格和供应请向社康核实。</small>'}
+        <button class="price-link" data-plan="${s.charges.length?'prices':'combo'}">${s.charges.length?'核对明细和门诊单价':'看看加选自费疫苗要花多少'} ${icon('arrow',17)}</button>
+      </div>
+      <div class="quick"><h3>常选自费项目</h3>${[['combo','四联还是五联','vial'],['rota','轮状病毒','drop'],['pcv','13 价肺炎球菌','shield'],['men','流脑结合','vial']].map(([k,title,i])=>`<button data-plan="${k}">${icon(i,18)}${title}${icon('next',15)}</button>`).join('')}</div>
+    </aside>
+    <div class="schedule">
+    <div class="bar title"><h2>按月龄查看</h2>${action('birth',icon('calendar',16)+(s.birth?'修改生日':'按生日排日历'),'link set-birth')}</div>
+    ${s.birth?`<div class="status"><div><b>已记 ${s.finished} / ${s.count} 剂 · ${saved?'本机保存':'临时使用'}</b>${s.next?`<button class="upcoming" data-row="${s.next.id}">下次参考 ${s.next.date} · ${s.next.name} ›</button>`:`<small>${s.finished===s.count?'当前方案均已登记':'请带接种证到社康核对'}</small>`}</div><button class="link" data-log="${n?2:0}">${n?n+' 项待核对':'看记录'} ›</button></div>`:''}
     <div class="stages">${range.map(([min,max])=>`<button data-month="${min}" aria-pressed="${min===a}">${min}–${max} 月</button>`).join('')}</div>
     <div class="months ${b===36?'last':''}">${Array.from({length:b-a+1},(_,i)=>{
       const m=i+a,list=s.rows.filter(r=>r.bucket===m)
       return `<button aria-label="${M.label(m)}" data-month="${m}" aria-pressed="${m===month}" class="${!list.length?'':list.every(r=>r.done)?'ok':'dot'}">${m||'出生'}</button>`
     }).join('')}</div>
-    <div class="bar subhead"><h3>${M.label(month)}${s.birth?' · '+M.at(s.birth,month):''}</h3><small>圆点代表当月有安排</small></div>
+    <div class="bar subhead"><h3>${M.label(month)}${s.birth?' · '+M.at(s.birth,month):''}</h3>${s.birth&&current!==month&&s.months<=36?`<button class="link" data-month="${current}">回到当前月龄</button>`:'<small>圆点表示有安排</small>'}</div>
     <div class="list">${rows.map(r=>`<div class="dose">
       <div class="symbol ${r.paid?'gold':''}">${icon(r.route==='口服'?'drop':'vial',22)}</div>
       <div class="grow">${info(r.key,r.name)}
       <small>${r.key==='var'?'深圳免费项目':r.paid?'自费':'免费'} · 第 ${r.dose} 剂${r.week?' · '+r.age:''}${r.date?' · '+(r.done?'实种 '+r.actual:'参考 '+r.date):''}</small>
-      <p>${r.detail}</p></div>
+      <p>${r.needsReview?'先核对接种证和间隔，点「核对」查看原因。':r.detail}</p>${r.paid?`<button class="dose-fee" data-plan="prices">${r.price?r.price+' / 剂':'单价待填'} · 看预算 ›</button>`:''}</div>
       <button class="mini ${review(r)?'gold':''}" data-row="${r.id}">${r.done?'已记录':review(r)?'核对':'登记'}</button>
     </div>`).join('')||'<p class="empty">当前方案这个月没有列出新剂次。如有延迟或换苗，请带接种证到社康核对。</p>'}</div>
     ${optional.length?`<div class="optional"><b>也可了解</b>${optional.map(key=>info(key,vaccines[key].name)).join('')}<small>联合疫苗可替代对应剂次，请先核对，避免重复。</small></div>`:''}
     <div class="prompt">${icon('spark',19)}${info(k,text)}</div>
     <div class="bar more">${action('care','去社康前看一看')}${later?`<button class="link" data-month="${later.bucket}">下个节点 · ${later.age} →</button>`:action('records','查看接种本 →')}</div>
-    <small>这是按时起种的参考安排，含满 3 岁节点。同月项目可分次完成，实际间隔请按接种证和门诊意见核对。</small>`
+    <small>这是按时起种的参考安排，含满 3 岁节点。同月项目可分次完成，实际间隔请按接种证和门诊意见核对。</small></div>`
 }
 
 function ledger(root,s){
@@ -1279,7 +1754,7 @@ function ledger(root,s){
   const checks=s.rows.filter(review)
   const list=[s.rows.concat(old),done,checks,s.rows.filter(r=>!r.done&&!review(r))][filter]
   root.innerHTML=`<div class="bar title"><h2>${s.scheme} · 接种本</h2>${action('privacy',saved?'本机已保存':'仅本次使用')}</div>
-    <div class="stats"><div><b>${s.finished} / ${s.count}</b><small>已记 / 计划剂次</small></div><div><b>${checks.length}</b><small>待核对</small></div><div><b>¥${s.total}</b><small>${s.needPrice?'已知价格小计':'全程估算'}</small></div></div>
+    <div class="stats"><button data-filter="1"><b>${s.finished} / ${s.count}</b><small>已记 / 计划剂次 ›</small></button><button data-filter="2"><b>${checks.length}</b><small>待核对 ›</small></button><button data-plan="prices"><b>${s.needPrice&&s.charges.every(c=>c.price==null)?'待填':'¥'+s.total}</b><small>${s.needPrice?'已知价格小计':'全程估算'} ›</small></button></div>
     <div class="bar more">${action('sheet','生成计划长图','primary')}<a href="guide.pdf" class="link" target="_blank" rel="noopener">两页手册 PDF ↗</a></div>
     <small>仅供家庭核对，不能代替接种证。预算使用广州 2024 年示例价或手填价。${s.birth?'待核对含参考日已过或换苗等情况，未登记不代表漏种。':'设置生日后可登记实种日期。'}</small>
     ${old.length?`<p class="notice">另有 ${old.length} 条旧方案记录，已保留在「已记录」中，未折算进新方案。</p>`:''}
@@ -1355,11 +1830,12 @@ function book(root){
 }
 function showVaccine(id,back){
   const v=vaccinePage(id)
-  dialog(v.title,`<span class="tag">${id==='var'?'深圳免费项目':v.type}</span>
+  dialog(v.title,`<span class="tag">${v.type}</span>
     <p>${v.intro}</p><h3>什么时候接种？</h3><p>${v.item.timing}</p>
     ${id==='rota'?rotaOptions.map(x=>`<p><b>${x.name} · ${x.start}</b><br>${x.schedule}</p>`).join(''):''}
     <p class="notice">${v.item.note}</p>
     ${v.options.length?`<h3>每剂费用举例</h3><small>广州兴华街 2024 年 3 月含费价，深圳收费以社康为准。</small>${v.options.map(x=>`<p><b>${x.title} · ${x.amount==null?'向门诊询价':'¥'+x.amount}</b><br>${x.note}</p>`).join('')}`:''}
+    ${v.planGroup?`<button class="primary wide" data-plan="${v.planGroup}">在方案里比较费用 ${icon('arrow',17)}</button>`:''}
     ${v.also?`<button id="related" class="link">对照了解 · ${v.also.name} ›</button>`:''}
     <h3>资料来源</h3>${ref(v.item)}${v.options.length?ref(gd)+ref(priceSource):''}`,back)
   if(v.also)$('#related').onclick=()=>showVaccine(v.also.key,()=>showVaccine(id,back))
@@ -1411,9 +1887,16 @@ document.addEventListener('click',e=>{
   if(!btn)return
   const d=btn.dataset
   if(d.act&&Object.hasOwnProperty.call(actions,d.act))actions[d.act]()
-  else if(d.tab!=null)go(+d.tab)
-  else if(d.month!=null){month=+d.month;render();if($('#main').getBoundingClientRect().top<43)$('#main').scrollIntoView()}
-  else if(d.filter!=null){filter=+d.filter;render()}
+  else if(d.plan){if(popup.hasAttribute('open'))closeDialog();go(1,d.plan)}
+  else if(d.log!=null)go(3,'',+d.log)
+  else if(d.tab!=null){if(tab!==+d.tab)go(+d.tab);else window.scrollTo(0,0)}
+  else if(d.month!=null){
+    month=+d.month
+    const top=$('.schedule').getBoundingClientRect().top
+    home($('#view'),M.snapshot(profile))
+    if(top<(innerWidth>760?75:0))$('.schedule').scrollIntoView({block:'start'})
+  }
+  else if(d.filter!=null){filter=+d.filter;ledger($('#view'),M.snapshot(profile));$('.logtabs').scrollIntoView({block:'nearest'})}
   else if(d.vax)showVaccine(d.vax)
   else if(d.row)record(d.row)
 })
